@@ -5,6 +5,7 @@ package register
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"reflect"
@@ -389,14 +390,28 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 		err := errResult.Interface().(error)
 		errMsg := err.Error()
 
-		// Add HTTP status code if available
+		// Add HTTP status if available. Status already starts with the code.
 		statusInfo := ""
 		if httpResp != nil {
-			statusInfo = fmt.Sprintf(" (HTTP %d %s)", httpResp.StatusCode, httpResp.Status)
+			statusInfo = fmt.Sprintf(" (HTTP %s)", httpStatus(httpResp))
 		}
 
-		// Provide helpful hints for common errors
-		if strings.Contains(errMsg, "is required") && strings.Contains(errMsg, "must be specified") {
+		// The SDK keeps the raw body of an error it couldn't decode into a model,
+		// such as a status it has no type for or a body of an unexpected shape.
+		bodyInfo := ""
+		var apiErr interface {
+			Body() []byte
+			Model() interface{}
+		}
+		if errors.As(err, &apiErr) && apiErr.Model() == nil {
+			if body := strings.TrimSpace(string(apiErr.Body())); body != "" {
+				bodyInfo = "\n" + body
+			}
+		}
+
+		// The SDK reports a missing required body before sending anything, so
+		// there is no HTTP response; a server error with the same words isn't one.
+		if httpResp == nil && strings.Contains(errMsg, "is required") && strings.Contains(errMsg, "must be specified") {
 			// Extract field name if possible
 			hint := "\n\nHint: This command requires additional fields in the request body."
 			hint += "\nUse the --request flag with a JSON payload. For example:"
@@ -437,20 +452,20 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 
 				hint := "\n\nHint: The API returned an error response."
 				hint += "\nTry running with --debug to see the full HTTP request and response for details."
-				return fmt.Errorf("API error%s: %s%s", statusInfo, cleanMsg, hint)
+				return fmt.Errorf("API error%s: %s%s%s", statusInfo, cleanMsg, bodyInfo, hint)
 			}
 
 			// Otherwise it's a real unmarshal error with a successful response
 			hint := "\n\nHint: Failed to parse API response."
 			if httpResp != nil {
-				hint += fmt.Sprintf("\nHTTP Status: %d %s", httpResp.StatusCode, httpResp.Status)
+				hint += fmt.Sprintf("\nHTTP Status: %s", httpStatus(httpResp))
 			}
 			hint += "\nThis might indicate an unexpected response format."
 			hint += "\nTry running with --debug to see the raw HTTP request and response."
 			return fmt.Errorf("API error%s: %w%s", statusInfo, err, hint)
 		}
 
-		return fmt.Errorf("API error%s: %w", statusInfo, err)
+		return fmt.Errorf("API error%s: %w%s", statusInfo, err, bodyInfo)
 	}
 
 	// Format and display the result (first return value)
@@ -478,11 +493,20 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 	} else {
 		// Some endpoints might return no content (e.g., DELETE operations)
 		if httpResp != nil && httpResp.StatusCode >= 200 && httpResp.StatusCode < 300 {
-			fmt.Printf("Success (HTTP %d %s)\n", httpResp.StatusCode, httpResp.Status)
+			fmt.Printf("Success (HTTP %s)\n", httpStatus(httpResp))
 		}
 	}
 
 	return nil
+}
+
+// httpStatus returns the response's status line, such as "409 Conflict".
+// http.Response.Status already includes the code, so it isn't added again.
+func httpStatus(resp *http.Response) string {
+	if resp.Status != "" {
+		return resp.Status
+	}
+	return strconv.Itoa(resp.StatusCode)
 }
 
 // getParamNameFromPosition extracts parameter name from method signature

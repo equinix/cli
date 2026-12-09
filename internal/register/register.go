@@ -646,16 +646,18 @@ func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.
 			flagName = prefix + "-" + flagName
 		}
 
-		// Check if the flag was set
-		if !cmd.Flags().Changed(flagName) {
-			continue
-		}
-
 		// Get the field type
 		fieldType := field.Type
 		isPtr := fieldType.Kind() == reflect.Pointer
 		if isPtr {
 			fieldType = fieldType.Elem()
+		}
+
+		// Check if the flag was set. Nested structs have flags only for their
+		// leaf fields, so check for any changed child flag instead.
+		if !cmd.Flags().Changed(flagName) &&
+			(fieldType.Kind() != reflect.Struct || !hasAnyFlagsWithPrefix(cmd, flagName+"-")) {
+			continue
 		}
 
 		// Get value from flag based on type
@@ -677,6 +679,9 @@ func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.
 		case reflect.Struct:
 			// Recursively build nested struct
 			fieldValue = buildStructFromFlags(cmd, flagName, fieldType)
+			if fieldValue.IsZero() {
+				fieldValue = reflect.Value{}
+			}
 		case reflect.Slice:
 			// Parse JSON array from string
 			val, _ := cmd.Flags().GetString(flagName)

@@ -328,7 +328,10 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 		var paramValue reflect.Value
 		if cmd.Flags().Changed(paramName) {
 			// Get value from flag
-			paramValue = getValueFromFlag(cmd, paramName, paramType)
+			paramValue, err = getValueFromFlag(cmd, paramName, paramType)
+			if err != nil {
+				return err
+			}
 		} else if i-2 < len(args) {
 			// Get value from positional argument
 			paramValue = convertStringToType(args[i-2], paramType)
@@ -348,7 +351,10 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 	requestBuilder := builderResult[0]
 
 	// Apply setter method values from expanded flags
-	requestBuilder = applyFlagsToRequestBuilder(cmd, requestBuilder)
+	requestBuilder, err = applyFlagsToRequestBuilder(cmd, requestBuilder)
+	if err != nil {
+		return err
+	}
 
 	// Check if --request flag was provided for JSON payload to set optional fields
 	requestJSON, _ := cmd.Flags().GetString("request")
@@ -609,8 +615,9 @@ func getParamNameFromPosition(method reflect.Method, position int, paramDescript
 	return name
 }
 
-// getValueFromFlag retrieves a flag value and converts it to the target type
-func getValueFromFlag(cmd *cobra.Command, flagName string, targetType reflect.Type) reflect.Value {
+// getValueFromFlag retrieves a flag value and converts it to the target type.
+// It returns an error when a JSON value can't be parsed into the target type.
+func getValueFromFlag(cmd *cobra.Command, flagName string, targetType reflect.Type) (reflect.Value, error) {
 	// Handle pointer types
 	isPtr := targetType.Kind() == reflect.Pointer
 	if isPtr {
@@ -634,7 +641,21 @@ func getValueFromFlag(cmd *cobra.Command, flagName string, targetType reflect.Ty
 		result = reflect.ValueOf(val)
 	case reflect.Struct:
 		// Build struct from expanded flags
-		result = buildStructFromFlags(cmd, flagName, targetType)
+		var err error
+		result, err = buildStructFromFlags(cmd, flagName, targetType)
+		if err != nil {
+			return reflect.Value{}, err
+		}
+	case reflect.Slice, reflect.Map:
+		// These flags are registered as JSON strings
+		val, _ := cmd.Flags().GetString(flagName)
+		if val != "" {
+			var err error
+			result, err = parseJSONToType(val, targetType)
+			if err != nil {
+				return reflect.Value{}, fmt.Errorf("invalid --%s: %w", flagName, err)
+			}
+		}
 	default:
 		// For complex types, try to get as string and parse
 		val, _ := cmd.Flags().GetString(flagName)
@@ -645,14 +666,15 @@ func getValueFromFlag(cmd *cobra.Command, flagName string, targetType reflect.Ty
 	if isPtr && result.IsValid() {
 		ptrValue := reflect.New(result.Type())
 		ptrValue.Elem().Set(result)
-		return ptrValue
+		return ptrValue, nil
 	}
 
-	return result
+	return result, nil
 }
 
-// buildStructFromFlags constructs a struct value from CLI flags
-func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.Type) reflect.Value {
+// buildStructFromFlags constructs a struct value from CLI flags.
+// It returns an error when a JSON-typed flag can't be parsed into its field.
+func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.Type) (reflect.Value, error) {
 	structValue := reflect.New(structType).Elem()
 
 	for i := 0; i < structType.NumField(); i++ {
@@ -711,7 +733,11 @@ func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.
 			fieldValue = reflect.ValueOf(val).Convert(fieldType)
 		case reflect.Struct:
 			// Recursively build nested struct
-			fieldValue = buildStructFromFlags(cmd, flagName, fieldType)
+			var err error
+			fieldValue, err = buildStructFromFlags(cmd, flagName, fieldType)
+			if err != nil {
+				return reflect.Value{}, err
+			}
 			if fieldValue.IsZero() {
 				fieldValue = reflect.Value{}
 			}
@@ -719,13 +745,21 @@ func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.
 			// Parse JSON array from string
 			val, _ := cmd.Flags().GetString(flagName)
 			if val != "" {
-				fieldValue = parseJSONToType(val, fieldType)
+				var err error
+				fieldValue, err = parseJSONToType(val, fieldType)
+				if err != nil {
+					return reflect.Value{}, fmt.Errorf("invalid --%s: %w", flagName, err)
+				}
 			}
 		default:
 			// Try to parse as JSON
 			val, _ := cmd.Flags().GetString(flagName)
 			if val != "" {
-				fieldValue = parseJSONToType(val, fieldType)
+				var err error
+				fieldValue, err = parseJSONToType(val, fieldType)
+				if err != nil {
+					return reflect.Value{}, fmt.Errorf("invalid --%s: %w", flagName, err)
+				}
 			}
 		}
 
@@ -741,21 +775,19 @@ func buildStructFromFlags(cmd *cobra.Command, prefix string, structType reflect.
 		}
 	}
 
-	return structValue
+	return structValue, nil
 }
 
 // parseJSONToType parses a JSON string into a reflect.Value of the target type
-func parseJSONToType(jsonStr string, targetType reflect.Type) reflect.Value {
+func parseJSONToType(jsonStr string, targetType reflect.Type) (reflect.Value, error) {
 	// Create a new instance of the target type
 	newValue := reflect.New(targetType)
 
 	// Try to unmarshal JSON into it
-	if err := json.Unmarshal([]byte(jsonStr), newValue.Interface()); err == nil {
-		return newValue.Elem()
+	if err := json.Unmarshal([]byte(jsonStr), newValue.Interface()); err != nil {
+		return reflect.Value{}, err
 	}
-
-	// If JSON parsing fails, return zero value
-	return reflect.Zero(targetType)
+	return newValue.Elem(), nil
 }
 
 // convertStringToType converts a string to the target type
@@ -787,8 +819,9 @@ func convertStringToType(value string, targetType reflect.Type) reflect.Value {
 	return reflect.Zero(targetType)
 }
 
-// applyFlagsToRequestBuilder applies flag values to request builder using setter methods
-func applyFlagsToRequestBuilder(cmd *cobra.Command, requestBuilder reflect.Value) reflect.Value {
+// applyFlagsToRequestBuilder applies flag values to request builder using setter methods.
+// It returns an error when a flag value can't be converted to the setter's type.
+func applyFlagsToRequestBuilder(cmd *cobra.Command, requestBuilder reflect.Value) (reflect.Value, error) {
 	builderType := requestBuilder.Type()
 
 	// Iterate through all methods to find setters
@@ -824,9 +857,13 @@ func applyFlagsToRequestBuilder(cmd *cobra.Command, requestBuilder reflect.Value
 			}
 
 			// Build value based on type
+			var err error
 			if actualType.Kind() == reflect.Struct {
 				// Build struct from expanded flags
-				paramValue = buildStructFromFlags(cmd, flagName, actualType)
+				paramValue, err = buildStructFromFlags(cmd, flagName, actualType)
+				if err != nil {
+					return requestBuilder, err
+				}
 				if isPtr {
 					ptrValue := reflect.New(actualType)
 					ptrValue.Elem().Set(paramValue)
@@ -834,7 +871,10 @@ func applyFlagsToRequestBuilder(cmd *cobra.Command, requestBuilder reflect.Value
 				}
 			} else if cmd.Flags().Changed(flagName) {
 				// Get simple value from flag
-				paramValue = getValueFromFlag(cmd, flagName, paramType)
+				paramValue, err = getValueFromFlag(cmd, flagName, paramType)
+				if err != nil {
+					return requestBuilder, err
+				}
 			}
 
 			// Call the setter if we have a value
@@ -850,7 +890,7 @@ func applyFlagsToRequestBuilder(cmd *cobra.Command, requestBuilder reflect.Value
 		}
 	}
 
-	return requestBuilder
+	return requestBuilder, nil
 }
 
 // hasAnyFlagsWithPrefix checks if any flags exist with the given prefix

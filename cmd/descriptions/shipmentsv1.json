@@ -1,0 +1,1730 @@
+{
+  "services": {
+    "shipment": {
+      "service_name": "shipment",
+      "service_description": "",
+      "methods": {
+        "GetLocation": {
+          "short_description": "Get Locations(ibx, cage) Details for Shipment  Based on Place Shipment Permission for User",
+          "long_description": "This API is use to check user's permission's \u0026 access to ibx",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GetLocationExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "OutboundShipmentSubmit": {
+          "short_description": "Created Outbound Shipment.",
+          "long_description": "This API is used to submit an Outbound Shipment order.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "OutboundShipmentSubmitExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "ShipmentInbound": {
+          "short_description": "Inbound Shipment Order",
+          "long_description": "This API is used to submit an Inbound Shipment order.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "ShipmentInboundExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "ShipmentPending": {
+          "short_description": "Pending Storage Order",
+          "long_description": "This API is used to submit the Pending Inbound Shipment order.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "ShipmentPendingExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiGetLocationRequest": {
+          "type_name": "ApiGetLocationRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "authorization": {
+              "name": "authorization",
+              "description": ""
+            },
+            "cages": {
+              "name": "cages",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "detail": {
+              "name": "detail",
+              "description": ""
+            },
+            "ibxs": {
+              "name": "ibxs",
+              "description": ""
+            }
+          }
+        },
+        "ApiOutboundShipmentSubmitRequest": {
+          "type_name": "ApiOutboundShipmentSubmitRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "authorization": {
+              "name": "authorization",
+              "description": ""
+            },
+            "body": {
+              "name": "body",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        },
+        "ApiShipmentInboundRequest": {
+          "type_name": "ApiShipmentInboundRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "authorization": {
+              "name": "authorization",
+              "description": ""
+            },
+            "body": {
+              "name": "body",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        },
+        "ApiShipmentPendingRequest": {
+          "type_name": "ApiShipmentPendingRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "authorization": {
+              "name": "authorization",
+              "description": ""
+            },
+            "body": {
+              "name": "body",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Shipment API v1.0\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "ShipmentApi": {
+          "name": "ShipmentApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "Account": {
+      "type_name": "Account",
+      "description": "Account struct for Account",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "IsCreditHold": {
+          "name": "IsCreditHold",
+          "description": "Is credit Hold account",
+          "json_tag": "isCreditHold"
+        },
+        "IsPOBearing": {
+          "name": "IsPOBearing",
+          "description": "Is PO Bearing account",
+          "json_tag": "isPOBearing"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of Account",
+          "json_tag": "name"
+        },
+        "Number": {
+          "name": "Number",
+          "description": "Account Number",
+          "json_tag": "number"
+        }
+      }
+    },
+    "ApiGetLocationRequest": {
+      "type_name": "ApiGetLocationRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "authorization": {
+          "name": "authorization",
+          "description": ""
+        },
+        "cages": {
+          "name": "cages",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "detail": {
+          "name": "detail",
+          "description": ""
+        },
+        "ibxs": {
+          "name": "ibxs",
+          "description": ""
+        }
+      }
+    },
+    "ApiOutboundShipmentSubmitRequest": {
+      "type_name": "ApiOutboundShipmentSubmitRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "authorization": {
+          "name": "authorization",
+          "description": ""
+        },
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "ApiShipmentInboundRequest": {
+      "type_name": "ApiShipmentInboundRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "authorization": {
+          "name": "authorization",
+          "description": ""
+        },
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "ApiShipmentPendingRequest": {
+      "type_name": "ApiShipmentPendingRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "authorization": {
+          "name": "authorization",
+          "description": ""
+        },
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "Attachment": {
+      "type_name": "Attachment",
+      "description": "Attachment struct for Attachment",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Attachment ID",
+          "json_tag": "id"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Attachment filename",
+          "json_tag": "name"
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "Cage": {
+      "type_name": "Cage",
+      "description": "Cage struct for Cage",
+      "fields": {
+        "Accounts": {
+          "name": "Accounts",
+          "description": "List of Accounts",
+          "json_tag": "accounts"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Cage": {
+          "name": "Cage",
+          "description": "Cage",
+          "json_tag": "cage"
+        },
+        "CageTypes": {
+          "name": "CageTypes",
+          "description": "Cage Types",
+          "json_tag": "cageTypes"
+        }
+      }
+    },
+    "ClientErrorType": {
+      "type_name": "ClientErrorType",
+      "description": "ClientErrorType struct for ClientErrorType",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Code": {
+          "name": "Code",
+          "description": "",
+          "json_tag": "code"
+        },
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "ContactInfo": {
+      "type_name": "ContactInfo",
+      "description": "ContactInfo struct for ContactInfo",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ContactType": {
+          "name": "ContactType",
+          "description": "",
+          "json_tag": "contactType"
+        },
+        "Email": {
+          "name": "Email",
+          "description": "Contact Email",
+          "json_tag": "email"
+        },
+        "MobilePhone": {
+          "name": "MobilePhone",
+          "description": "Mobile Phone of the contact",
+          "json_tag": "mobilePhone"
+        },
+        "MobilePhoneCountryCode": {
+          "name": "MobilePhoneCountryCode",
+          "description": "Mobile Phone of the contact",
+          "json_tag": "mobilePhoneCountryCode"
+        },
+        "MobilePhonePrefToCall": {
+          "name": "MobilePhonePrefToCall",
+          "description": "",
+          "json_tag": "mobilePhonePrefToCall"
+        },
+        "MobilePhoneTimeZone": {
+          "name": "MobilePhoneTimeZone",
+          "description": "Mobile Phone TimeZone",
+          "json_tag": "mobilePhoneTimeZone"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Technical Contact Name",
+          "json_tag": "name"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "User Name",
+          "json_tag": "userName"
+        },
+        "WorkPhone": {
+          "name": "WorkPhone",
+          "description": "Primary Phone of the contact",
+          "json_tag": "workPhone"
+        },
+        "WorkPhoneCountryCode": {
+          "name": "WorkPhoneCountryCode",
+          "description": "Primary Phone of the contact",
+          "json_tag": "workPhoneCountryCode"
+        },
+        "WorkPhonePrefToCall": {
+          "name": "WorkPhonePrefToCall",
+          "description": "",
+          "json_tag": "workPhonePrefToCall"
+        },
+        "WorkPhoneTimeZone": {
+          "name": "WorkPhoneTimeZone",
+          "description": "Work Phone TimeZone",
+          "json_tag": "workPhoneTimeZone"
+        }
+      }
+    },
+    "GenericErrorType": {
+      "type_name": "GenericErrorType",
+      "description": "GenericErrorType struct for GenericErrorType",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Code": {
+          "name": "Code",
+          "description": "",
+          "json_tag": "code"
+        },
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "GetLocation200Response": {
+      "type_name": "GetLocation200Response",
+      "description": "GetLocation200Response struct for GetLocation200Response",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Locations": {
+          "name": "Locations",
+          "description": "",
+          "json_tag": "locations"
+        }
+      }
+    },
+    "IbxLocation": {
+      "type_name": "IbxLocation",
+      "description": "IbxLocation struct for IbxLocation",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Cages": {
+          "name": "Cages",
+          "description": "",
+          "json_tag": "cages"
+        },
+        "Ibx": {
+          "name": "Ibx",
+          "description": "",
+          "json_tag": "ibx"
+        }
+      }
+    },
+    "IbxLocationCagesInner": {
+      "type_name": "IbxLocationCagesInner",
+      "description": "IbxLocationCagesInner struct for IbxLocationCagesInner",
+      "fields": {
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Cage": {
+          "name": "Cage",
+          "description": "",
+          "json_tag": "cage"
+        }
+      }
+    },
+    "InboundServiceDetail": {
+      "type_name": "InboundServiceDetail",
+      "description": "InboundServiceDetail struct for InboundServiceDetail",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "DeliverToCage": {
+          "name": "DeliverToCage",
+          "description": "Deliver To cage",
+          "json_tag": "deliverToCage"
+        },
+        "EstimatedDateTime": {
+          "name": "EstimatedDateTime",
+          "description": "estimatedDateTime of Shipment (ISO Date)\u003cbr\u003e Cannot in Past.",
+          "json_tag": "estimatedDateTime"
+        },
+        "InboundRequestDescription": {
+          "name": "InboundRequestDescription",
+          "description": "Scope of work",
+          "json_tag": "inboundRequestDescription"
+        },
+        "ShipmentDetails": {
+          "name": "ShipmentDetails",
+          "description": "",
+          "json_tag": "shipmentDetails"
+        },
+        "StorageId": {
+          "name": "StorageId",
+          "description": "Storage ID",
+          "json_tag": "storageId"
+        }
+      }
+    },
+    "InboundServiceDetailShipmentDetails": {
+      "type_name": "InboundServiceDetailShipmentDetails",
+      "description": "InboundServiceDetailShipmentDetails struct for InboundServiceDetailShipmentDetails",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CarrierName": {
+          "name": "CarrierName",
+          "description": "",
+          "json_tag": "carrierName"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "description of inbound shipment",
+          "json_tag": "description"
+        },
+        "InboundType": {
+          "name": "InboundType",
+          "description": "",
+          "json_tag": "inboundType"
+        },
+        "IsOverSized": {
+          "name": "IsOverSized",
+          "description": "if Box is oversized",
+          "json_tag": "isOverSized"
+        },
+        "NoOfBoxes": {
+          "name": "NoOfBoxes",
+          "description": "No of boxes",
+          "json_tag": "noOfBoxes"
+        },
+        "OtherCarrierName": {
+          "name": "OtherCarrierName",
+          "description": "Other Carrier Name",
+          "json_tag": "otherCarrierName"
+        },
+        "TrackingNumber": {
+          "name": "TrackingNumber",
+          "description": "Tracking number",
+          "json_tag": "trackingNumber"
+        }
+      }
+    },
+    "InboundShipmentRequest": {
+      "type_name": "InboundShipmentRequest",
+      "description": "InboundShipmentRequest struct for InboundShipmentRequest",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "Attachments",
+          "json_tag": "attachments"
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "Use this array to pass ordering contact, notification contacts and technical contact. Only one ordering contact, technical contact is allowed. One or more notification contacts are allowed. Ordering and notification contacts are always registered customers with the customer portal. Only username and contactType are valid for ordering and notification contacts, all other attributes will be ignored. \u003cbr\u003e \u003cbr\u003e Technical contact is optional. workPhoneCountryCode, workPhone and workPhonePrefToCall attributes are mandatory for Technical Contact(when Provided).  \u003cbr\u003e\u003cbr\u003e  If notification contact is not available to pass, please use ordering contact as notification contact also. \u003cbr\u003e",
+          "json_tag": "contacts"
+        },
+        "CustomerReferenceNumber": {
+          "name": "CustomerReferenceNumber",
+          "description": "You may use numbers and text in this field to enter reference information for your records. This will also appear in your reports and details. You may use this information to search for this content on the submitted requests page.",
+          "json_tag": "customerReferenceNumber"
+        },
+        "IbxLocation": {
+          "name": "IbxLocation",
+          "description": "",
+          "json_tag": "ibxLocation"
+        },
+        "PurchaseOrder": {
+          "name": "PurchaseOrder",
+          "description": "",
+          "json_tag": "purchaseOrder"
+        },
+        "ServiceDetails": {
+          "name": "ServiceDetails",
+          "description": "",
+          "json_tag": "serviceDetails"
+        }
+      }
+    },
+    "Location": {
+      "type_name": "Location",
+      "description": "Location struct for Location",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Cages": {
+          "name": "Cages",
+          "description": "List of cage",
+          "json_tag": "cages"
+        },
+        "Ibx": {
+          "name": "Ibx",
+          "description": "Ibx Name",
+          "json_tag": "ibx"
+        }
+      }
+    },
+    "NullableAccount": {
+      "type_name": "NullableAccount",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableAttachment": {
+      "type_name": "NullableAttachment",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCage": {
+      "type_name": "NullableCage",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableClientErrorType": {
+      "type_name": "NullableClientErrorType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactInfo": {
+      "type_name": "NullableContactInfo",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactInfoContactType": {
+      "type_name": "NullableContactInfoContactType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactInfoWorkPhonePrefToCall": {
+      "type_name": "NullableContactInfoWorkPhonePrefToCall",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableGenericErrorType": {
+      "type_name": "NullableGenericErrorType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableGetLocation200Response": {
+      "type_name": "NullableGetLocation200Response",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIbxLocation": {
+      "type_name": "NullableIbxLocation",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIbxLocationCagesInner": {
+      "type_name": "NullableIbxLocationCagesInner",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInboundServiceDetail": {
+      "type_name": "NullableInboundServiceDetail",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInboundServiceDetailShipmentDetails": {
+      "type_name": "NullableInboundServiceDetailShipmentDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInboundServiceDetailShipmentDetailsCarrierName": {
+      "type_name": "NullableInboundServiceDetailShipmentDetailsCarrierName",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInboundServiceDetailShipmentDetailsInboundType": {
+      "type_name": "NullableInboundServiceDetailShipmentDetailsInboundType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInboundShipmentRequest": {
+      "type_name": "NullableInboundShipmentRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableLocation": {
+      "type_name": "NullableLocation",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOutboundServiceDetail": {
+      "type_name": "NullableOutboundServiceDetail",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOutboundServiceDetailShipmentDetails": {
+      "type_name": "NullableOutboundServiceDetailShipmentDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOutboundServiceDetailShipmentDetailsCarrierName": {
+      "type_name": "NullableOutboundServiceDetailShipmentDetailsCarrierName",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOutboundServiceDetailShipmentDetailsOutboundType": {
+      "type_name": "NullableOutboundServiceDetailShipmentDetailsOutboundType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOutboundServiceDetailShipmentDetailsShipToAddress": {
+      "type_name": "NullableOutboundServiceDetailShipmentDetailsShipToAddress",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOutboundShipmentRequest": {
+      "type_name": "NullableOutboundShipmentRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePendingStorageOrderResponseInner": {
+      "type_name": "NullablePendingStorageOrderResponseInner",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePendingStorageRequest": {
+      "type_name": "NullablePendingStorageRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePendingStorageRequestShipmentDetailsInner": {
+      "type_name": "NullablePendingStorageRequestShipmentDetailsInner",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePrice": {
+      "type_name": "NullablePrice",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePurchaseOrder": {
+      "type_name": "NullablePurchaseOrder",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServerErrorType": {
+      "type_name": "NullableServerErrorType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableShipmentOrderResponse": {
+      "type_name": "NullableShipmentOrderResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "OutboundServiceDetail": {
+      "type_name": "OutboundServiceDetail",
+      "description": "OutboundServiceDetail struct for OutboundServiceDetail",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "EstimatedDateTime": {
+          "name": "EstimatedDateTime",
+          "description": "Date and time of received event (ISO Date)\u003cbr\u003e Cannot in Past.",
+          "json_tag": "estimatedDateTime"
+        },
+        "OutboundRequestDescription": {
+          "name": "OutboundRequestDescription",
+          "description": "",
+          "json_tag": "outboundRequestDescription"
+        },
+        "ShipmentDetails": {
+          "name": "ShipmentDetails",
+          "description": "",
+          "json_tag": "shipmentDetails"
+        }
+      }
+    },
+    "OutboundServiceDetailShipmentDetails": {
+      "type_name": "OutboundServiceDetailShipmentDetails",
+      "description": "OutboundServiceDetailShipmentDetails struct for OutboundServiceDetailShipmentDetails",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CarrierName": {
+          "name": "CarrierName",
+          "description": "",
+          "json_tag": "carrierName"
+        },
+        "DeclaredValue": {
+          "name": "DeclaredValue",
+          "description": "",
+          "json_tag": "declaredValue"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "",
+          "json_tag": "description"
+        },
+        "InsureShipment": {
+          "name": "InsureShipment",
+          "description": "",
+          "json_tag": "insureShipment"
+        },
+        "LabelExists": {
+          "name": "LabelExists",
+          "description": "",
+          "json_tag": "labelExists"
+        },
+        "NoOfBoxes": {
+          "name": "NoOfBoxes",
+          "description": "",
+          "json_tag": "noOfBoxes"
+        },
+        "OtherCarrierName": {
+          "name": "OtherCarrierName",
+          "description": "",
+          "json_tag": "otherCarrierName"
+        },
+        "OutboundType": {
+          "name": "OutboundType",
+          "description": "",
+          "json_tag": "outboundType"
+        },
+        "PickUpFromCageSuite": {
+          "name": "PickUpFromCageSuite",
+          "description": "",
+          "json_tag": "pickUpFromCageSuite"
+        },
+        "ShipToAddress": {
+          "name": "ShipToAddress",
+          "description": "",
+          "json_tag": "shipToAddress"
+        },
+        "TrackingNumber": {
+          "name": "TrackingNumber",
+          "description": "",
+          "json_tag": "trackingNumber"
+        },
+        "UploadedLabel": {
+          "name": "UploadedLabel",
+          "description": "",
+          "json_tag": "uploadedLabel"
+        }
+      }
+    },
+    "OutboundServiceDetailShipmentDetailsShipToAddress": {
+      "type_name": "OutboundServiceDetailShipmentDetailsShipToAddress",
+      "description": "OutboundServiceDetailShipmentDetailsShipToAddress struct for OutboundServiceDetailShipmentDetailsShipToAddress",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Address": {
+          "name": "Address",
+          "description": "",
+          "json_tag": "address"
+        },
+        "CarrierAccountNumber": {
+          "name": "CarrierAccountNumber",
+          "description": "",
+          "json_tag": "carrierAccountNumber"
+        },
+        "City": {
+          "name": "City",
+          "description": "",
+          "json_tag": "city"
+        },
+        "Country": {
+          "name": "Country",
+          "description": "",
+          "json_tag": "country"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "",
+          "json_tag": "name"
+        },
+        "PhoneNumber": {
+          "name": "PhoneNumber",
+          "description": "",
+          "json_tag": "phoneNumber"
+        },
+        "State": {
+          "name": "State",
+          "description": "",
+          "json_tag": "state"
+        },
+        "ZipCode": {
+          "name": "ZipCode",
+          "description": "",
+          "json_tag": "zipCode"
+        }
+      }
+    },
+    "OutboundShipmentRequest": {
+      "type_name": "OutboundShipmentRequest",
+      "description": "OutboundShipmentRequest struct for OutboundShipmentRequest",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "Attachments",
+          "json_tag": "attachments"
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "",
+          "json_tag": "contacts"
+        },
+        "CustomerReferenceNumber": {
+          "name": "CustomerReferenceNumber",
+          "description": "You may use numbers and text in this field to enter reference information for your records. This will also appear in your reports and details. You may use this information to search for this content on the submitted requests page.",
+          "json_tag": "customerReferenceNumber"
+        },
+        "IbxLocation": {
+          "name": "IbxLocation",
+          "description": "",
+          "json_tag": "ibxLocation"
+        },
+        "PurchaseOrder": {
+          "name": "PurchaseOrder",
+          "description": "",
+          "json_tag": "purchaseOrder"
+        },
+        "ServiceDetails": {
+          "name": "ServiceDetails",
+          "description": "",
+          "json_tag": "serviceDetails"
+        }
+      }
+    },
+    "PendingStorageOrderResponseInner": {
+      "type_name": "PendingStorageOrderResponseInner",
+      "description": "PendingStorageOrderResponseInner struct for PendingStorageOrderResponseInner",
+      "fields": {
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Cage": {
+          "name": "Cage",
+          "description": "",
+          "json_tag": "cage"
+        },
+        "Ibx": {
+          "name": "Ibx",
+          "description": "",
+          "json_tag": "Ibx"
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Order Id",
+          "json_tag": "Id"
+        },
+        "OrderNumber": {
+          "name": "OrderNumber",
+          "description": "Order Number",
+          "json_tag": "orderNumber"
+        },
+        "OrderReferenceId": {
+          "name": "OrderReferenceId",
+          "description": "Order Reference Id",
+          "json_tag": "OrderReferenceId"
+        },
+        "SRNumber": {
+          "name": "SRNumber",
+          "description": "SR Number",
+          "json_tag": "SRNumber"
+        },
+        "StorageID": {
+          "name": "StorageID",
+          "description": "",
+          "json_tag": "storageID"
+        },
+        "TrackingNumber": {
+          "name": "TrackingNumber",
+          "description": "",
+          "json_tag": "trackingNumber"
+        }
+      }
+    },
+    "PendingStorageRequest": {
+      "type_name": "PendingStorageRequest",
+      "description": "PendingStorageRequest struct for PendingStorageRequest",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "",
+          "json_tag": "contacts"
+        },
+        "ShipmentDetails": {
+          "name": "ShipmentDetails",
+          "description": "",
+          "json_tag": "shipmentDetails"
+        }
+      }
+    },
+    "PendingStorageRequestShipmentDetailsInner": {
+      "type_name": "PendingStorageRequestShipmentDetailsInner",
+      "description": "PendingStorageRequestShipmentDetailsInner struct for PendingStorageRequestShipmentDetailsInner",
+      "fields": {
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalDetails": {
+          "name": "AdditionalDetails",
+          "description": "Scope of work",
+          "json_tag": "additionalDetails"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Cage": {
+          "name": "Cage",
+          "description": "",
+          "json_tag": "cage"
+        },
+        "CustomerReferenceNumber": {
+          "name": "CustomerReferenceNumber",
+          "description": "You may use numbers and text in this field to enter reference information for your records. This will also appear in your reports and details. You may use this information to search for this content on the submitted requests page.",
+          "json_tag": "customerReferenceNumber"
+        },
+        "DeliverToCage": {
+          "name": "DeliverToCage",
+          "description": "",
+          "json_tag": "deliverToCage"
+        },
+        "PurchaseInformation": {
+          "name": "PurchaseInformation",
+          "description": "Purchase Order Number",
+          "json_tag": "purchaseInformation"
+        },
+        "StorageId": {
+          "name": "StorageId",
+          "description": "",
+          "json_tag": "storageId"
+        }
+      }
+    },
+    "Price": {
+      "type_name": "Price",
+      "description": "Price The \\\"amount\\\" attribute denotes how much money the Purchase Order contains. This \\\"amount\\\" is measured in the currency type listed in the customer's account.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Amount": {
+          "name": "Amount",
+          "description": "Price",
+          "json_tag": "amount"
+        }
+      }
+    },
+    "PurchaseOrder": {
+      "type_name": "PurchaseOrder",
+      "description": "PurchaseOrder struct for PurchaseOrder",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "EndDate": {
+          "name": "EndDate",
+          "description": "Purchase Order End Date",
+          "json_tag": "endDate"
+        },
+        "Number": {
+          "name": "Number",
+          "description": "Purchase Order Number",
+          "json_tag": "number"
+        },
+        "Price": {
+          "name": "Price",
+          "description": "",
+          "json_tag": "price"
+        },
+        "StartDate": {
+          "name": "StartDate",
+          "description": "Purchase Order Start Date",
+          "json_tag": "startDate"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerErrorType": {
+      "type_name": "ServerErrorType",
+      "description": "ServerErrorType struct for ServerErrorType",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Code": {
+          "name": "Code",
+          "description": "",
+          "json_tag": "code"
+        },
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "ShipmentOrderResponse": {
+      "type_name": "ShipmentOrderResponse",
+      "description": "ShipmentOrderResponse struct for ShipmentOrderResponse",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Order Id",
+          "json_tag": "Id"
+        },
+        "OrderNumber": {
+          "name": "OrderNumber",
+          "description": "Order Number",
+          "json_tag": "orderNumber"
+        },
+        "OrderReferenceId": {
+          "name": "OrderReferenceId",
+          "description": "Order Reference Id",
+          "json_tag": "OrderReferenceId"
+        },
+        "SRNumber": {
+          "name": "SRNumber",
+          "description": "SR Number",
+          "json_tag": "SRNumber"
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

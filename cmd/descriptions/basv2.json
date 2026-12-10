@@ -1,0 +1,788 @@
+{
+  "services": {
+    "billing-account": {
+      "service_name": "billing-account",
+      "service_description": "",
+      "methods": {
+        "GetBillingAccountByAccountId": {
+          "short_description": "Get Billing account detail by account id",
+          "long_description": "Get billing account detail by account id",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "accountId",
+              "description": "Billing Account Id"
+            }
+          ]
+        },
+        "GetBillingAccountByAccountIdExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "GetBillingAccountByAccountNumber": {
+          "short_description": "Get billing account detail by account number",
+          "long_description": "Get billing account detail by account number",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "accountNumber",
+              "description": "Billing account number"
+            }
+          ]
+        },
+        "GetBillingAccountByAccountNumberExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "SearchBillingAccount": {
+          "short_description": "Get customer's billing accounts",
+          "long_description": "Get customer's billing accounts",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "SearchBillingAccountExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiGetBillingAccountByAccountIdRequest": {
+          "type_name": "ApiGetBillingAccountByAccountIdRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "accountId": {
+              "name": "accountId",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        },
+        "ApiGetBillingAccountByAccountNumberRequest": {
+          "type_name": "ApiGetBillingAccountByAccountNumberRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "accountNumber": {
+              "name": "accountNumber",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        },
+        "ApiSearchBillingAccountRequest": {
+          "type_name": "ApiSearchBillingAccountRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "searchRequest": {
+              "name": "searchRequest",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Platform Billing Account APIs API v2.0.0\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "BillingAccountApi": {
+          "name": "BillingAccountApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "ApiGetBillingAccountByAccountIdRequest": {
+      "type_name": "ApiGetBillingAccountByAccountIdRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "accountId": {
+          "name": "accountId",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "ApiGetBillingAccountByAccountNumberRequest": {
+      "type_name": "ApiGetBillingAccountByAccountNumberRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "accountNumber": {
+          "name": "accountNumber",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "ApiSearchBillingAccountRequest": {
+      "type_name": "ApiSearchBillingAccountRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "searchRequest": {
+          "name": "searchRequest",
+          "description": ""
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "BillingAccount": {
+      "type_name": "BillingAccount",
+      "description": "BillingAccount struct for BillingAccount",
+      "fields": {
+        "AccountId": {
+          "name": "AccountId",
+          "description": "Billing account ID.",
+          "json_tag": "accountId"
+        },
+        "AccountName": {
+          "name": "AccountName",
+          "description": "Billing account name.",
+          "json_tag": "accountName"
+        },
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "Billing account number.",
+          "json_tag": "accountNumber"
+        },
+        "AccountStatus": {
+          "name": "AccountStatus",
+          "description": "",
+          "json_tag": "accountStatus"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "BillingCountry": {
+          "name": "BillingCountry",
+          "description": "Billing account country.",
+          "json_tag": "billingCountry"
+        },
+        "CreatedDatetime": {
+          "name": "CreatedDatetime",
+          "description": "Billing Account created datetime",
+          "json_tag": "createdDatetime"
+        },
+        "Currency": {
+          "name": "Currency",
+          "description": "Billing account currency.",
+          "json_tag": "currency"
+        },
+        "IsGlobal": {
+          "name": "IsGlobal",
+          "description": "Indicator for billing account type. true = Global billing account, false = Local billing account",
+          "json_tag": "isGlobal"
+        },
+        "IsPoRequired": {
+          "name": "IsPoRequired",
+          "description": "Indicator for pucharse order required.",
+          "json_tag": "isPoRequired"
+        },
+        "IsReseller": {
+          "name": "IsReseller",
+          "description": "Indicator for reseller.",
+          "json_tag": "isReseller"
+        },
+        "IsSignatureRequired": {
+          "name": "IsSignatureRequired",
+          "description": "Indicator for signature required.",
+          "json_tag": "isSignatureRequired"
+        },
+        "IsSubCustomer": {
+          "name": "IsSubCustomer",
+          "description": "Indicator for sub customer.",
+          "json_tag": "isSubCustomer"
+        },
+        "LastModifiedDatetime": {
+          "name": "LastModifiedDatetime",
+          "description": "Billing account last modified datetime",
+          "json_tag": "lastModifiedDatetime"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "ErrorAdditionalInfo": {
+      "type_name": "ErrorAdditionalInfo",
+      "description": "ErrorAdditionalInfo struct for ErrorAdditionalInfo",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Property": {
+          "name": "Property",
+          "description": "",
+          "json_tag": "property"
+        },
+        "Reason": {
+          "name": "Reason",
+          "description": "",
+          "json_tag": "reason"
+        }
+      }
+    },
+    "ErrorModel": {
+      "type_name": "ErrorModel",
+      "description": "ErrorModel struct for ErrorModel",
+      "fields": {
+        "AdditionalInfo": {
+          "name": "AdditionalInfo",
+          "description": "",
+          "json_tag": "additionalInfo"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CorrelationId": {
+          "name": "CorrelationId",
+          "description": "Correlation id",
+          "json_tag": "correlationId"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "Error detail",
+          "json_tag": "details"
+        },
+        "ErrorCode": {
+          "name": "ErrorCode",
+          "description": "Error code",
+          "json_tag": "errorCode"
+        },
+        "ErrorMessage": {
+          "name": "ErrorMessage",
+          "description": "Error message",
+          "json_tag": "errorMessage"
+        },
+        "Help": {
+          "name": "Help",
+          "description": "",
+          "json_tag": "help"
+        },
+        "Timestamp": {
+          "name": "Timestamp",
+          "description": "Error timestamp",
+          "json_tag": "timestamp"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "NullableAccountStatus": {
+      "type_name": "NullableAccountStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBillingAccount": {
+      "type_name": "NullableBillingAccount",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorAdditionalInfo": {
+      "type_name": "NullableErrorAdditionalInfo",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorModel": {
+      "type_name": "NullableErrorModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSearchRequest": {
+      "type_name": "NullableSearchRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSearchResponse": {
+      "type_name": "NullableSearchResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSearchResponsePagination": {
+      "type_name": "NullableSearchResponsePagination",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "SearchRequest": {
+      "type_name": "SearchRequest",
+      "description": "SearchRequest struct for SearchRequest",
+      "fields": {
+        "AccountStatus": {
+          "name": "AccountStatus",
+          "description": "List of account status to search.",
+          "json_tag": "accountStatus"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "IbxCode": {
+          "name": "IbxCode",
+          "description": "IBX where billing account can place order.",
+          "json_tag": "ibxCode"
+        },
+        "Limit": {
+          "name": "Limit",
+          "description": "Specifies the page size.",
+          "json_tag": "limit"
+        },
+        "MetroCode": {
+          "name": "MetroCode",
+          "description": "Metro where billing account can place order.",
+          "json_tag": "metroCode"
+        },
+        "Offset": {
+          "name": "Offset",
+          "description": "Specifies where to start a page. It is the starting point of the collection returned from the server.",
+          "json_tag": "offset"
+        },
+        "ProjectId": {
+          "name": "ProjectId",
+          "description": "Project id where billing account associated with.",
+          "json_tag": "projectId"
+        }
+      }
+    },
+    "SearchResponse": {
+      "type_name": "SearchResponse",
+      "description": "SearchResponse struct for SearchResponse",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Data": {
+          "name": "Data",
+          "description": "Search result",
+          "json_tag": "data"
+        },
+        "Pagination": {
+          "name": "Pagination",
+          "description": "",
+          "json_tag": "pagination"
+        }
+      }
+    },
+    "SearchResponsePagination": {
+      "type_name": "SearchResponsePagination",
+      "description": "SearchResponsePagination Pagination info",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Limit": {
+          "name": "Limit",
+          "description": "The page size.",
+          "json_tag": "limit"
+        },
+        "Offset": {
+          "name": "Offset",
+          "description": "It is the starting point of the collection returned fromt the server.",
+          "json_tag": "offset"
+        },
+        "Total": {
+          "name": "Total",
+          "description": "The total number of results.",
+          "json_tag": "total"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

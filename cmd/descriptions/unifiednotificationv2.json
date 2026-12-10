@@ -1,0 +1,960 @@
+{
+  "services": {
+    "events": {
+      "service_name": "events",
+      "service_description": "",
+      "methods": {
+        "GetNotifications": {
+          "short_description": "Search notification",
+          "long_description": "Search events by search criteria",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GetNotificationsExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiGetNotificationsRequest": {
+          "type_name": "ApiGetNotificationsRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "eventSearchRequest": {
+              "name": "eventSearchRequest",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Notifications API API v2.0.1\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "EventsApi": {
+          "name": "EventsApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "AdditionalInfo": {
+      "type_name": "AdditionalInfo",
+      "description": "AdditionalInfo struct for AdditionalInfo",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Key": {
+          "name": "Key",
+          "description": "Name of the key",
+          "json_tag": "key"
+        },
+        "Value": {
+          "name": "Value",
+          "description": "The value of the corresponding key",
+          "json_tag": "value"
+        }
+      }
+    },
+    "ApiGetNotificationsRequest": {
+      "type_name": "ApiGetNotificationsRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "eventSearchRequest": {
+          "name": "eventSearchRequest",
+          "description": ""
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "ContactDetails": {
+      "type_name": "ContactDetails",
+      "description": "ContactDetails struct for ContactDetails",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Type": {
+          "name": "Type",
+          "description": "Name of the type",
+          "json_tag": "type"
+        },
+        "Value": {
+          "name": "Value",
+          "description": "The value of the corresponding type",
+          "json_tag": "value"
+        }
+      }
+    },
+    "Error": {
+      "type_name": "Error",
+      "description": "Error Error with details",
+      "fields": {
+        "AdditionalInfo": {
+          "name": "AdditionalInfo",
+          "description": "",
+          "json_tag": "additionalInfo"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CorrelationId": {
+          "name": "CorrelationId",
+          "description": "",
+          "json_tag": "correlationId"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "ErrorCode": {
+          "name": "ErrorCode",
+          "description": "",
+          "json_tag": "errorCode"
+        },
+        "ErrorMessage": {
+          "name": "ErrorMessage",
+          "description": "",
+          "json_tag": "errorMessage"
+        },
+        "Help": {
+          "name": "Help",
+          "description": "",
+          "json_tag": "help"
+        }
+      }
+    },
+    "ErrorAdditionalInfo": {
+      "type_name": "ErrorAdditionalInfo",
+      "description": "ErrorAdditionalInfo struct for ErrorAdditionalInfo",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Property": {
+          "name": "Property",
+          "description": "",
+          "json_tag": "property"
+        },
+        "Reason": {
+          "name": "Reason",
+          "description": "",
+          "json_tag": "reason"
+        }
+      }
+    },
+    "Event": {
+      "type_name": "Event",
+      "description": "Event struct for Event",
+      "fields": {
+        "AdditionalInfo": {
+          "name": "AdditionalInfo",
+          "description": "Additional info, if any. Available fields: SUPPORT_PLAN_PERCENTAGE, ACCOUNT_NAME, ACCOUNT_NUMBER, START_DATETIME, END_DATETIME, PRIORITY, IS_GLOBAL_NOTIFICATION",
+          "json_tag": "additionalInfo"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Category": {
+          "name": "Category",
+          "description": "",
+          "json_tag": "category"
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "Notification recipient list, if any.",
+          "json_tag": "contacts"
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Time when the notification was sent.",
+          "json_tag": "createdDateTime"
+        },
+        "Ibxs": {
+          "name": "Ibxs",
+          "description": "IBX(s) associated with the notification.",
+          "json_tag": "ibxs"
+        },
+        "NotificationNumber": {
+          "name": "NotificationNumber",
+          "description": "Notification reference number.",
+          "json_tag": "notificationNumber"
+        },
+        "ProductTypes": {
+          "name": "ProductTypes",
+          "description": "Product types associated with the given order notification.",
+          "json_tag": "productTypes"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Summary": {
+          "name": "Summary",
+          "description": "Notification summary.",
+          "json_tag": "summary"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "EventSearchRequest": {
+      "type_name": "EventSearchRequest",
+      "description": "EventSearchRequest Event search request object containing filter, sort and pagination criteria.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Filter": {
+          "name": "Filter",
+          "description": "",
+          "json_tag": "filter"
+        },
+        "Pagination": {
+          "name": "Pagination",
+          "description": "",
+          "json_tag": "pagination"
+        },
+        "Sort": {
+          "name": "Sort",
+          "description": "",
+          "json_tag": "sort"
+        }
+      }
+    },
+    "EventSearchResponse": {
+      "type_name": "EventSearchResponse",
+      "description": "EventSearchResponse struct for EventSearchResponse",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Data": {
+          "name": "Data",
+          "description": "POST Event Search",
+          "json_tag": "data"
+        },
+        "Pagination": {
+          "name": "Pagination",
+          "description": "",
+          "json_tag": "pagination"
+        }
+      }
+    },
+    "Filter": {
+      "type_name": "Filter",
+      "description": "Filter struct for Filter",
+      "fields": {
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Category": {
+          "name": "Category",
+          "description": "",
+          "json_tag": "category"
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "",
+          "json_tag": "createdDateTime"
+        },
+        "NotificationNumber": {
+          "name": "NotificationNumber",
+          "description": "",
+          "json_tag": "notificationNumber"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "NotificationContact": {
+      "type_name": "NotificationContact",
+      "description": "NotificationContact Order notification contact.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "FirstName": {
+          "name": "FirstName",
+          "description": "First name.",
+          "json_tag": "firstName"
+        },
+        "LastName": {
+          "name": "LastName",
+          "description": "Last name.",
+          "json_tag": "lastName"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "NullableAdditionalInfo": {
+      "type_name": "NullableAdditionalInfo",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCategory": {
+      "type_name": "NullableCategory",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactDetails": {
+      "type_name": "NullableContactDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableError": {
+      "type_name": "NullableError",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorAdditionalInfo": {
+      "type_name": "NullableErrorAdditionalInfo",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableEvent": {
+      "type_name": "NullableEvent",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableEventSearchRequest": {
+      "type_name": "NullableEventSearchRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableEventSearchResponse": {
+      "type_name": "NullableEventSearchResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFilter": {
+      "type_name": "NullableFilter",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableNotificationContact": {
+      "type_name": "NullableNotificationContact",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableNotificationContactType": {
+      "type_name": "NullableNotificationContactType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePagination": {
+      "type_name": "NullablePagination",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePaginationRequest": {
+      "type_name": "NullablePaginationRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableProductType": {
+      "type_name": "NullableProductType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSortBy": {
+      "type_name": "NullableSortBy",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSortCriteria": {
+      "type_name": "NullableSortCriteria",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSortDirection": {
+      "type_name": "NullableSortDirection",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableStatus": {
+      "type_name": "NullableStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableType": {
+      "type_name": "NullableType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "Pagination": {
+      "type_name": "Pagination",
+      "description": "Pagination Pagination response information",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Limit": {
+          "name": "Limit",
+          "description": "Maximum number of search results returned per page. Number must be between 1 and 100, and the default is 25.",
+          "json_tag": "limit"
+        },
+        "Next": {
+          "name": "Next",
+          "description": "The offset value relative to the next item in the response.",
+          "json_tag": "next"
+        },
+        "Offset": {
+          "name": "Offset",
+          "description": "Index of the first item returned in the response. The default is 0.",
+          "json_tag": "offset"
+        },
+        "Previous": {
+          "name": "Previous",
+          "description": "The offset value relative to the previous item in the response.",
+          "json_tag": "previous"
+        },
+        "Total": {
+          "name": "Total",
+          "description": "Total number of elements returned.",
+          "json_tag": "total"
+        }
+      }
+    },
+    "PaginationRequest": {
+      "type_name": "PaginationRequest",
+      "description": "PaginationRequest Pagination request information",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Limit": {
+          "name": "Limit",
+          "description": "Number of elements to be requested per page. Number must be between 1 and 100, and the default is 25.",
+          "json_tag": "limit"
+        },
+        "Offset": {
+          "name": "Offset",
+          "description": "Index of the first element.",
+          "json_tag": "offset"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "SortCriteria": {
+      "type_name": "SortCriteria",
+      "description": "SortCriteria struct for SortCriteria",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Direction": {
+          "name": "Direction",
+          "description": "",
+          "json_tag": "direction"
+        },
+        "Property": {
+          "name": "Property",
+          "description": "",
+          "json_tag": "property"
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

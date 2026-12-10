@@ -1,0 +1,765 @@
+{
+  "services": {
+    "smart-hands-support-plans": {
+      "service_name": "smart-hands-support-plans",
+      "service_description": "",
+      "methods": {
+        "RetrieveSmartHandsSupportPlans": {
+          "short_description": "Retrieve Smart Hands support plans",
+          "long_description": "This method retrieves all the available Smart Hands support plans and its remaining minutes to consume for a user with Smart Hands support plans viewing permission.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "RetrieveSmartHandsSupportPlansExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiRetrieveSmartHandsSupportPlansRequest": {
+          "type_name": "ApiRetrieveSmartHandsSupportPlansRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "accountNumbers": {
+              "name": "accountNumbers",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "ibxs": {
+              "name": "ibxs",
+              "description": ""
+            },
+            "limit": {
+              "name": "limit",
+              "description": ""
+            },
+            "offset": {
+              "name": "offset",
+              "description": ""
+            },
+            "planIds": {
+              "name": "planIds",
+              "description": ""
+            },
+            "sorts": {
+              "name": "sorts",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Smarthands Support Plans API v2.0-beta\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "SmartHandsSupportPlansApi": {
+          "name": "SmartHandsSupportPlansApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "ApiRetrieveSmartHandsSupportPlansRequest": {
+      "type_name": "ApiRetrieveSmartHandsSupportPlansRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "accountNumbers": {
+          "name": "accountNumbers",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "ibxs": {
+          "name": "ibxs",
+          "description": ""
+        },
+        "limit": {
+          "name": "limit",
+          "description": ""
+        },
+        "offset": {
+          "name": "offset",
+          "description": ""
+        },
+        "planIds": {
+          "name": "planIds",
+          "description": ""
+        },
+        "sorts": {
+          "name": "sorts",
+          "description": ""
+        }
+      }
+    },
+    "Assignment": {
+      "type_name": "Assignment",
+      "description": "Assignment Customer assignment details. This information's is available for reseller",
+      "fields": {
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "Customer account number of assigned plans",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Eligible": {
+          "name": "Eligible",
+          "description": "When `true`, plans can be assigned to customers",
+          "json_tag": "eligible"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Customer name of assigned plans",
+          "json_tag": "name"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "ErrorDetails": {
+      "type_name": "ErrorDetails",
+      "description": "ErrorDetails struct for ErrorDetails",
+      "fields": {
+        "AdditionalInfo": {
+          "name": "AdditionalInfo",
+          "description": "",
+          "json_tag": "additionalInfo"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CorrelationId": {
+          "name": "CorrelationId",
+          "description": "",
+          "json_tag": "correlationId"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "ErrorCode": {
+          "name": "ErrorCode",
+          "description": "",
+          "json_tag": "errorCode"
+        },
+        "ErrorMessage": {
+          "name": "ErrorMessage",
+          "description": "",
+          "json_tag": "errorMessage"
+        },
+        "Help": {
+          "name": "Help",
+          "description": "",
+          "json_tag": "help"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "NullableAssignment": {
+      "type_name": "NullableAssignment",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableAssignmentStatus": {
+      "type_name": "NullableAssignmentStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorDetails": {
+      "type_name": "NullableErrorDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePagination": {
+      "type_name": "NullablePagination",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRetrieveSmartHandsSupportPlansSortsParameterInner": {
+      "type_name": "NullableRetrieveSmartHandsSupportPlansSortsParameterInner",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSupportPlanResponse": {
+      "type_name": "NullableSupportPlanResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSupports": {
+      "type_name": "NullableSupports",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSupportsPlanFrequency": {
+      "type_name": "NullableSupportsPlanFrequency",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSupportsStatus": {
+      "type_name": "NullableSupportsStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "Pagination": {
+      "type_name": "Pagination",
+      "description": "Pagination Pagination",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Limit": {
+          "name": "Limit",
+          "description": "",
+          "json_tag": "limit"
+        },
+        "Next": {
+          "name": "Next",
+          "description": "",
+          "json_tag": "next"
+        },
+        "Offset": {
+          "name": "Offset",
+          "description": "",
+          "json_tag": "offset"
+        },
+        "Previous": {
+          "name": "Previous",
+          "description": "",
+          "json_tag": "previous"
+        },
+        "Total": {
+          "name": "Total",
+          "description": "",
+          "json_tag": "total"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "SupportPlanResponse": {
+      "type_name": "SupportPlanResponse",
+      "description": "SupportPlanResponse Support plan response",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Pagination": {
+          "name": "Pagination",
+          "description": "",
+          "json_tag": "pagination"
+        }
+      }
+    },
+    "Supports": {
+      "type_name": "Supports",
+      "description": "Supports struct for Supports",
+      "fields": {
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "Account number of the owner of support plan",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "AssignedMinutes": {
+          "name": "AssignedMinutes",
+          "description": "Shows the number of minutes assigned for a specific plan when plan is pro-rated. Plans are pro-rated when they are not purchased on the 1st of the month.",
+          "json_tag": "assignedMinutes"
+        },
+        "Assignment": {
+          "name": "Assignment",
+          "description": "",
+          "json_tag": "assignment"
+        },
+        "ConsumedMinutes": {
+          "name": "ConsumedMinutes",
+          "description": "Shows the number of minutes consumed for a specific plan",
+          "json_tag": "consumedMinutes"
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Shows the date and time when support plan was created in ISO 8601 format",
+          "json_tag": "createdDateTime"
+        },
+        "CurrentConsumedMinutes": {
+          "name": "CurrentConsumedMinutes",
+          "description": "Shows the number of minutes consumed in the current month. This is only  applicable for `MONTHLY` and `MONTHLY_ROLLOVER`",
+          "json_tag": "currentConsumedMinutes"
+        },
+        "EndDate": {
+          "name": "EndDate",
+          "description": "Plan end date `YYYY-MM-DD` format",
+          "json_tag": "endDate"
+        },
+        "IbxSpecific": {
+          "name": "IbxSpecific",
+          "description": "When `true`, support plans can only be used on a specific IBX.",
+          "json_tag": "ibxSpecific"
+        },
+        "Ibxs": {
+          "name": "Ibxs",
+          "description": "List of IBXs where support plans can be used",
+          "json_tag": "ibxs"
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Unique identifier for the specific plan. Note that `id` can be repeated for rollover plans or plan assignment.",
+          "json_tag": "id"
+        },
+        "PlanFrequency": {
+          "name": "PlanFrequency",
+          "description": "",
+          "json_tag": "planFrequency"
+        },
+        "PlanName": {
+          "name": "PlanName",
+          "description": "Name of support plan",
+          "json_tag": "planName"
+        },
+        "PrepaidConsumedMinutes": {
+          "name": "PrepaidConsumedMinutes",
+          "description": "Shows the number of minutes consumed for prepaid plans. This is only applicable if plan frequency is of `ANNUAL`",
+          "json_tag": "prepaidConsumedMinutes"
+        },
+        "PreviousConsumedMinutes": {
+          "name": "PreviousConsumedMinutes",
+          "description": "Shows the number of minutes consumed in the previous month. This is only  applicable for `MONTHLY` and `MONTHLY_ROLLOVER`",
+          "json_tag": "previousConsumedMinutes"
+        },
+        "ProductCode": {
+          "name": "ProductCode",
+          "description": "Equinix product catalog code",
+          "json_tag": "productCode"
+        },
+        "PurchasedMinutes": {
+          "name": "PurchasedMinutes",
+          "description": "Shows the number of minutes purchased for a specific plan",
+          "json_tag": "purchasedMinutes"
+        },
+        "RemainingMinutes": {
+          "name": "RemainingMinutes",
+          "description": "Shows the number of minutes remaining for a specific plan",
+          "json_tag": "remainingMinutes"
+        },
+        "StartDate": {
+          "name": "StartDate",
+          "description": "Plan start date in `YYYY-MM-DD` format",
+          "json_tag": "startDate"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "TransitionMinutes": {
+          "name": "TransitionMinutes",
+          "description": "Shows the number of minutes assigned to your end customer. Applicable to resellers only.",
+          "json_tag": "transitionMinutes"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Shows the date and time when support plan was last updated in ISO 8601 format.",
+          "json_tag": "updatedDateTime"
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

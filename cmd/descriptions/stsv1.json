@@ -1,0 +1,1613 @@
+{
+  "services": {
+    "v1-oidc-provider": {
+      "service_name": "v1-oidc-provider",
+      "service_description": "",
+      "methods": {
+        "CreateOidcProvider": {
+          "short_description": "Create OIDC Provider",
+          "long_description": "Allows a user to register a new OIDC provider for a root project. The OIDC provider is registered in the project which owns the access policy being used. The `idpPrefix` is used to create a unique `idpId` for this usage of the OIDC provider within the root project. The `idpPrefix` cannot be the same as any existing, suspended or non-suspended, OIDC provider records for this root project. This operation creates a trust relationship between the root project and the OIDC provider such that identity tokens from the OIDC provider will be accepted for token exchange. Access control is fine-grained, based on the project in which an OIDC provider is being created. The auth token's access policy must allow `action:use/createOidcProvider`.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "projectId",
+              "description": "Globally unique identifier of a project. Callers may URL encode this value."
+            }
+          ]
+        },
+        "CreateOidcProviderExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "DeleteOidcProvider": {
+          "short_description": "Delete OIDC Provider",
+          "long_description": "Allows a user to permanently remove the trust relationship for an OIDC provider in a root project. This operation cannot be reversed. This operation causes the `idpId` of the OIDC provider to be permanently disabled for this root project. Even if `createOidcProvider` is used to register the same OIDC provider again it will be assigned a unique `idpId` within the root project. This operation applies for the project which owns the access policy being used. Access control is fine-grained based on the project which contains the OIDC provider. The auth token's access policy must allow `action:use/deleteOidcProvider`.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "projectId",
+              "description": "Globally unique identifier of a project. Callers may URL encode this value."
+            },
+            {
+              "name": "idpId",
+              "description": "Uniquely identifies a trusted Identity Provider within a root project. Callers may URL encode this value."
+            }
+          ]
+        },
+        "DeleteOidcProviderExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "PageOidcProviders": {
+          "short_description": "List OIDC Providers",
+          "long_description": "Allows a user to page through all of the OIDC providers which are defined for a root project. The project is identified by the project id or ern provided. Access control is fine-grained, based on the project whose OIDC providers are being listed. The auth token's access policy must allow `action:use/pageOidcProviders`.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "projectId",
+              "description": "Globally unique identifier of a project. Callers may URL encode this value."
+            }
+          ]
+        },
+        "PageOidcProvidersExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "PatchOidcProvider": {
+          "short_description": "Patch OIDC Provider",
+          "long_description": "Modify specific property values of an OIDCProvider, leaving the rest with their current values. Optional properties (e.g. groupMembershipClaims) may be unset by assigning them the value `{\"$unset\": true}`. Access control is fine-grained, based on the project containing the OIDC provider being updated. The auth token's access policy must allow `action:use/patchOidcProvider`.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "projectId",
+              "description": "Globally unique identifier of a project. Callers may URL encode this value."
+            },
+            {
+              "name": "idpId",
+              "description": "Uniquely identifies a trusted Identity Provider within a root project. Callers may URL encode this value."
+            }
+          ]
+        },
+        "PatchOidcProviderExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "ResumeOidcProvider": {
+          "short_description": "Resume OIDC Provider",
+          "long_description": "Allows a user to restore the trust relationship for an OIDC provider in a root project. This operation applies for the project which owns the access policy being used. Access control is fine-grained based on the project which contains the OIDC provider. The auth token's access policy must allow `action:use/resumeOidcProvider`.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "projectId",
+              "description": "Globally unique identifier of a project. Callers may URL encode this value."
+            },
+            {
+              "name": "idpId",
+              "description": "Uniquely identifies a trusted Identity Provider within a root project. Callers may URL encode this value."
+            }
+          ]
+        },
+        "ResumeOidcProviderExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "SuspendOidcProvider": {
+          "short_description": "Suspend OIDC Provider",
+          "long_description": "Allows a user to indicate that an OIDC provider is no longer trusted in a root project. This operation applies for the project which owns the access policy being used. This operation can be reversed via `resumeOidcProvider`. This operation provides a reversible way to turn off token exchange for identity tokens from an OIDC provider. Access control is fine-grained based on the project which contains the OIDC provider. The auth token's access policy must allow `action:use/suspendOidcProvider`.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "projectId",
+              "description": "Globally unique identifier of a project. Callers may URL encode this value."
+            },
+            {
+              "name": "idpId",
+              "description": "Uniquely identifies a trusted Identity Provider within a root project. Callers may URL encode this value."
+            }
+          ]
+        },
+        "SuspendOidcProviderExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiCreateOidcProviderRequest": {
+          "type_name": "ApiCreateOidcProviderRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "createOidcProviderBody": {
+              "name": "createOidcProviderBody",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "projectId": {
+              "name": "projectId",
+              "description": ""
+            }
+          }
+        },
+        "ApiDeleteOidcProviderRequest": {
+          "type_name": "ApiDeleteOidcProviderRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "idpId": {
+              "name": "idpId",
+              "description": ""
+            },
+            "projectId": {
+              "name": "projectId",
+              "description": ""
+            }
+          }
+        },
+        "ApiPageOidcProvidersRequest": {
+          "type_name": "ApiPageOidcProvidersRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "includeSuspended": {
+              "name": "includeSuspended",
+              "description": ""
+            },
+            "pageSize": {
+              "name": "pageSize",
+              "description": ""
+            },
+            "pageToken": {
+              "name": "pageToken",
+              "description": ""
+            },
+            "projectId": {
+              "name": "projectId",
+              "description": ""
+            }
+          }
+        },
+        "ApiPatchOidcProviderRequest": {
+          "type_name": "ApiPatchOidcProviderRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "idpId": {
+              "name": "idpId",
+              "description": ""
+            },
+            "patchOidcProviderBody": {
+              "name": "patchOidcProviderBody",
+              "description": ""
+            },
+            "projectId": {
+              "name": "projectId",
+              "description": ""
+            }
+          }
+        },
+        "ApiResumeOidcProviderRequest": {
+          "type_name": "ApiResumeOidcProviderRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "idpId": {
+              "name": "idpId",
+              "description": ""
+            },
+            "projectId": {
+              "name": "projectId",
+              "description": ""
+            }
+          }
+        },
+        "ApiSuspendOidcProviderRequest": {
+          "type_name": "ApiSuspendOidcProviderRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "idpId": {
+              "name": "idpId",
+              "description": ""
+            },
+            "projectId": {
+              "name": "projectId",
+              "description": ""
+            }
+          }
+        }
+      }
+    },
+    "v1-pre-auth": {
+      "service_name": "v1-pre-auth",
+      "service_description": "",
+      "methods": {
+        "GenerateStsToken": {
+          "short_description": "generate sts token",
+          "long_description": "An OAuth 2.0 token endpoint supporting RFC 8693 token exchange, used to exchange an OIDC ID token issued by a trusted OIDC provider to a trusted client for an access token that can be used access other Equinix product APIs.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GenerateStsTokenExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "GetJwks": {
+          "short_description": "Get JSON Web Key Set",
+          "long_description": "Returns the JSON Web Key Set used to verify tokens issued by this service.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GetJwksExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "GetOpenIdConfiguration": {
+          "short_description": "Get Well-Known OpenID Configuration",
+          "long_description": "Returns the OpenID Connect discovery document for this service.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GetOpenIdConfigurationExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "ListAccessPoliciesGranted": {
+          "short_description": "List Access Policies Granted",
+          "long_description": "Lists the access policies granted to the subject identified by the given token within a project.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "ListAccessPoliciesGrantedExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiGenerateStsTokenRequest": {
+          "type_name": "ApiGenerateStsTokenRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "grantType": {
+              "name": "grantType",
+              "description": ""
+            },
+            "scope": {
+              "name": "scope",
+              "description": ""
+            },
+            "subjectToken": {
+              "name": "subjectToken",
+              "description": ""
+            },
+            "subjectTokenType": {
+              "name": "subjectTokenType",
+              "description": ""
+            }
+          }
+        },
+        "ApiGetJwksRequest": {
+          "type_name": "ApiGetJwksRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        },
+        "ApiGetOpenIdConfigurationRequest": {
+          "type_name": "ApiGetOpenIdConfigurationRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            }
+          }
+        },
+        "ApiListAccessPoliciesGrantedRequest": {
+          "type_name": "ApiListAccessPoliciesGrantedRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "listPoliciesGrantedInput": {
+              "name": "listPoliciesGrantedInput",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Security Token Service API vnot specified\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "V1OidcProviderApi": {
+          "name": "V1OidcProviderApi",
+          "description": ""
+        },
+        "V1PreAuthApi": {
+          "name": "V1PreAuthApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "ApiCreateOidcProviderRequest": {
+      "type_name": "ApiCreateOidcProviderRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "createOidcProviderBody": {
+          "name": "createOidcProviderBody",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "projectId": {
+          "name": "projectId",
+          "description": ""
+        }
+      }
+    },
+    "ApiDeleteOidcProviderRequest": {
+      "type_name": "ApiDeleteOidcProviderRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "idpId": {
+          "name": "idpId",
+          "description": ""
+        },
+        "projectId": {
+          "name": "projectId",
+          "description": ""
+        }
+      }
+    },
+    "ApiGenerateStsTokenRequest": {
+      "type_name": "ApiGenerateStsTokenRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "grantType": {
+          "name": "grantType",
+          "description": ""
+        },
+        "scope": {
+          "name": "scope",
+          "description": ""
+        },
+        "subjectToken": {
+          "name": "subjectToken",
+          "description": ""
+        },
+        "subjectTokenType": {
+          "name": "subjectTokenType",
+          "description": ""
+        }
+      }
+    },
+    "ApiGetJwksRequest": {
+      "type_name": "ApiGetJwksRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "ApiGetOpenIdConfigurationRequest": {
+      "type_name": "ApiGetOpenIdConfigurationRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        }
+      }
+    },
+    "ApiListAccessPoliciesGrantedRequest": {
+      "type_name": "ApiListAccessPoliciesGrantedRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "listPoliciesGrantedInput": {
+          "name": "listPoliciesGrantedInput",
+          "description": ""
+        }
+      }
+    },
+    "ApiPageOidcProvidersRequest": {
+      "type_name": "ApiPageOidcProvidersRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "includeSuspended": {
+          "name": "includeSuspended",
+          "description": ""
+        },
+        "pageSize": {
+          "name": "pageSize",
+          "description": ""
+        },
+        "pageToken": {
+          "name": "pageToken",
+          "description": ""
+        },
+        "projectId": {
+          "name": "projectId",
+          "description": ""
+        }
+      }
+    },
+    "ApiPatchOidcProviderRequest": {
+      "type_name": "ApiPatchOidcProviderRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "idpId": {
+          "name": "idpId",
+          "description": ""
+        },
+        "patchOidcProviderBody": {
+          "name": "patchOidcProviderBody",
+          "description": ""
+        },
+        "projectId": {
+          "name": "projectId",
+          "description": ""
+        }
+      }
+    },
+    "ApiResumeOidcProviderRequest": {
+      "type_name": "ApiResumeOidcProviderRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "idpId": {
+          "name": "idpId",
+          "description": ""
+        },
+        "projectId": {
+          "name": "projectId",
+          "description": ""
+        }
+      }
+    },
+    "ApiSuspendOidcProviderRequest": {
+      "type_name": "ApiSuspendOidcProviderRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "idpId": {
+          "name": "idpId",
+          "description": ""
+        },
+        "projectId": {
+          "name": "projectId",
+          "description": ""
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "CreateOidcProviderBody": {
+      "type_name": "CreateOidcProviderBody",
+      "description": "CreateOidcProviderBody Request body for registering a new OIDC provider.",
+      "fields": {
+        "GroupMembershipClaim": {
+          "name": "GroupMembershipClaim",
+          "description": "Name of the claim in the ID tokens provided by this OIDC issuer whose value the STS should interpret as containing a user's group memberships, for authorization purposes. The value of the group membership claim in an ID token must be an array of strings, where each string is a unique, non-reassignable identifier for a group. When this property is not set, the STS does not interpret any claim from this provider as a group membership claim.",
+          "json_tag": "groupMembershipClaim"
+        },
+        "IdpPrefix": {
+          "name": "IdpPrefix",
+          "description": "",
+          "json_tag": "idpPrefix\" validate:\"regexp=^[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0"
+        },
+        "IssuerLocation": {
+          "name": "IssuerLocation",
+          "description": "The OIDC issuer location URL.",
+          "json_tag": "issuerLocation"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "A human-friendly name for the identity provider.",
+          "json_tag": "name"
+        },
+        "TrustedClientIds": {
+          "name": "TrustedClientIds",
+          "description": "List of OAuth 2.0 client ids for this provider that are permitted to exchange ID tokens for access tokens. The value of the `aud` claim in an ID token is checked against this list during token exchange.",
+          "json_tag": "trustedClientIds"
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type_name": "ErrorResponse",
+      "description": "ErrorResponse Standard error response returned when an API request fails.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Error": {
+          "name": "Error",
+          "description": "",
+          "json_tag": "error"
+        }
+      }
+    },
+    "ErrorResponseError": {
+      "type_name": "ErrorResponseError",
+      "description": "ErrorResponseError struct for ErrorResponseError",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ErrorCode": {
+          "name": "ErrorCode",
+          "description": "",
+          "json_tag": "errorCode"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "JwksResponse": {
+      "type_name": "JwksResponse",
+      "description": "JwksResponse A JSON Web Key Set (RFC 7517) containing the public keys used to verify tokens issued by this service.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Keys": {
+          "name": "Keys",
+          "description": "Array of JSON Web Keys.",
+          "json_tag": "keys"
+        }
+      }
+    },
+    "ListAccessPoliciesGrantedOutput": {
+      "type_name": "ListAccessPoliciesGrantedOutput",
+      "description": "ListAccessPoliciesGrantedOutput Paginated list of access policy IDs granted to a subject within a project.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "List": {
+          "name": "List",
+          "description": "",
+          "json_tag": "list"
+        },
+        "NextPageToken": {
+          "name": "NextPageToken",
+          "description": "When paging through results, the NextPageToken indicates what page to read next. It is obtained from the previous   call.",
+          "json_tag": "nextPageToken"
+        }
+      }
+    },
+    "ListAccessPoliciesGrantedOutputListInner": {
+      "type_name": "ListAccessPoliciesGrantedOutputListInner",
+      "description": "ListAccessPoliciesGrantedOutputListInner struct for ListAccessPoliciesGrantedOutputListInner",
+      "fields": {
+        "AccessPolicyId": {
+          "name": "AccessPolicyId",
+          "description": "Uniquely identifies an access policy within a project.",
+          "json_tag": "accessPolicyId\" validate:\"regexp=^accesspolicy:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0"
+        }
+      }
+    },
+    "ListPoliciesGrantedInput": {
+      "type_name": "ListPoliciesGrantedInput",
+      "description": "ListPoliciesGrantedInput Input for listing the access policies granted to a subject token within a project.",
+      "fields": {
+        "PageSize": {
+          "name": "PageSize",
+          "description": "When paging through results, this is an integer indicating the maximum number of results to return. Note, it is   possible for fewer results to be returned even when the end of the result set has not been reached.",
+          "json_tag": "pageSize"
+        },
+        "PageToken": {
+          "name": "PageToken",
+          "description": "When paging through results, the PageToken is an opaque indicator that identifies a page.",
+          "json_tag": "pageToken"
+        },
+        "ProjectId": {
+          "name": "ProjectId",
+          "description": "Globally unique identifier of a project.",
+          "json_tag": "projectId\" validate:\"regexp=^project:[0-9a-zA-Z](?![^:]*-$)(?![^:]*--)[0-9a-zA-Z-]{0"
+        },
+        "SubjectToken": {
+          "name": "SubjectToken",
+          "description": "An ID or access token indicating the subject to list granted access policies for",
+          "json_tag": "subjectToken"
+        },
+        "SubjectTokenType": {
+          "name": "SubjectTokenType",
+          "description": "",
+          "json_tag": "subjectTokenType"
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCreateOidcProviderBody": {
+      "type_name": "NullableCreateOidcProviderBody",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorResponse": {
+      "type_name": "NullableErrorResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorResponseError": {
+      "type_name": "NullableErrorResponseError",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableJwksResponse": {
+      "type_name": "NullableJwksResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableListAccessPoliciesGrantedOutput": {
+      "type_name": "NullableListAccessPoliciesGrantedOutput",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableListAccessPoliciesGrantedOutputListInner": {
+      "type_name": "NullableListAccessPoliciesGrantedOutputListInner",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableListPoliciesGrantedInput": {
+      "type_name": "NullableListPoliciesGrantedInput",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableListPoliciesGrantedInputSubjectTokenType": {
+      "type_name": "NullableListPoliciesGrantedInputSubjectTokenType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOIDCProvider": {
+      "type_name": "NullableOIDCProvider",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOIDCProviderJwks": {
+      "type_name": "NullableOIDCProviderJwks",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOIDCProviderPage": {
+      "type_name": "NullableOIDCProviderPage",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOpenIdConfiguration": {
+      "type_name": "NullableOpenIdConfiguration",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePatchOidcProviderBody": {
+      "type_name": "NullablePatchOidcProviderBody",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePatchOidcProviderBodyGroupMembershipClaim": {
+      "type_name": "NullablePatchOidcProviderBodyGroupMembershipClaim",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePatchOidcProviderBodyGroupMembershipClaimOneOf": {
+      "type_name": "NullablePatchOidcProviderBodyGroupMembershipClaimOneOf",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableProviderStatus": {
+      "type_name": "NullableProviderStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTokenErrorResponse": {
+      "type_name": "NullableTokenErrorResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTokenRequestGrantType": {
+      "type_name": "NullableTokenRequestGrantType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTokenRequestSubjectTokenType": {
+      "type_name": "NullableTokenRequestSubjectTokenType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTokenResponse": {
+      "type_name": "NullableTokenResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTokenResponseIssuedTokenType": {
+      "type_name": "NullableTokenResponseIssuedTokenType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTokenResponseTokenType": {
+      "type_name": "NullableTokenResponseTokenType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "OIDCProvider": {
+      "type_name": "OIDCProvider",
+      "description": "OIDCProvider Represents a trust relationship with an OpenID Connect Identity Provider.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedAt": {
+          "name": "CreatedAt",
+          "description": "A string timestamp indicating when the resource was created. Formatted like: \\\"2025-02-12T17:24:19.033772087Z\\\"",
+          "json_tag": "createdAt\" validate:\"regexp=^.*$"
+        },
+        "CreatedBy": {
+          "name": "CreatedBy",
+          "description": "A string indicating the principal who invoked an operation to create the resource.",
+          "json_tag": "createdBy\" validate:\"regexp=^.*$"
+        },
+        "GroupMembershipClaim": {
+          "name": "GroupMembershipClaim",
+          "description": "Name of the claim in the ID tokens provided by this OIDC issuer whose value the STS should interpret as containing a user's group memberships, for authorization purposes. The value of the group membership claim in an ID token must be an array of strings, where each string is a unique, non-reassignable identifier for a group. When this property is not set, the STS does not interpret any claim from this provider as a group membership claim.",
+          "json_tag": "groupMembershipClaim"
+        },
+        "IdpId": {
+          "name": "IdpId",
+          "description": "Uniquely identifies a trusted Identity Provider within a root project.",
+          "json_tag": "idpId\" validate:\"regexp=^idp:[a-zA-Z](?![^:]*-$)(?![^:]*--)[a-zA-Z0-9-]{0"
+        },
+        "IssuerLocation": {
+          "name": "IssuerLocation",
+          "description": "The OIDC issuer location URL.",
+          "json_tag": "issuerLocation"
+        },
+        "IssuerUri": {
+          "name": "IssuerUri",
+          "description": "An OIDC Issuer URI",
+          "json_tag": "issuerUri\" validate:\"regexp=^https:\\\\/\\\\/[a-zA-Z0-9-.]+(:[1-9][0-9]{0"
+        },
+        "Jwks": {
+          "name": "Jwks",
+          "description": "",
+          "json_tag": "jwks"
+        },
+        "JwksRetrievedAt": {
+          "name": "JwksRetrievedAt",
+          "description": "Timestamp string formatted like: \\\"2025-02-13T17:10:00.864707507Z\\\".",
+          "json_tag": "jwksRetrievedAt"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "A human-friendly name for the identity provider.",
+          "json_tag": "name"
+        },
+        "Rev": {
+          "name": "Rev",
+          "description": "An opaque string that represents the revision of a given resource. Each time the resource is updated, this value   changes.",
+          "json_tag": "rev\" validate:\"regexp=^.*$"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "TrustedClientIds": {
+          "name": "TrustedClientIds",
+          "description": "List of OAuth 2.0 client ids for this provider that are permitted to exchange ID tokens for access tokens. The value of the `aud` claim in an ID token is checked against this list during token exchange.",
+          "json_tag": "trustedClientIds"
+        },
+        "UpdatedAt": {
+          "name": "UpdatedAt",
+          "description": "A string timestamp indicating when the resource was last updated. Formatted like: \\\"2025-02-12T17:24:19.033772087Z\\\"",
+          "json_tag": "updatedAt"
+        },
+        "UpdatedBy": {
+          "name": "UpdatedBy",
+          "description": "A string indicating the principal who last invoked an operation to update the resource.",
+          "json_tag": "updatedBy"
+        }
+      }
+    },
+    "OIDCProviderJwks": {
+      "type_name": "OIDCProviderJwks",
+      "description": "OIDCProviderJwks TEMPORARY: In the future, the STS will retrieve the provider's JWKS via standard OIDC Discovery mechanisms, and this will not be an input parameter!.",
+      "fields": {
+        "Keys": {
+          "name": "Keys",
+          "description": "",
+          "json_tag": "keys"
+        }
+      }
+    },
+    "OIDCProviderPage": {
+      "type_name": "OIDCProviderPage",
+      "description": "OIDCProviderPage A paginated list of OIDC providers.",
+      "fields": {
+        "List": {
+          "name": "List",
+          "description": "A list of OIDC providers.",
+          "json_tag": "list"
+        },
+        "NextPageToken": {
+          "name": "NextPageToken",
+          "description": "When paging through results, the NextPageToken indicates what page to read next. It is obtained from the previous   call.",
+          "json_tag": "nextPageToken"
+        }
+      }
+    },
+    "OpenIdConfiguration": {
+      "type_name": "OpenIdConfiguration",
+      "description": "OpenIdConfiguration An OpenID Connect discovery document (RFC 8414).",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ClaimsSupported": {
+          "name": "ClaimsSupported",
+          "description": "List of claim names the provider supports.",
+          "json_tag": "claimsSupported"
+        },
+        "IdTokenSigningAlgValuesSupported": {
+          "name": "IdTokenSigningAlgValuesSupported",
+          "description": "List of JWS signing algorithms supported for the ID token.",
+          "json_tag": "idTokenSigningAlgValuesSupported"
+        },
+        "Issuer": {
+          "name": "Issuer",
+          "description": "Issuer identifier URI.",
+          "json_tag": "issuer"
+        },
+        "JwksUri": {
+          "name": "JwksUri",
+          "description": "URI of the JSON Web Key Set.",
+          "json_tag": "jwksUri"
+        },
+        "ResponseTypesSupported": {
+          "name": "ResponseTypesSupported",
+          "description": "List of supported response types.",
+          "json_tag": "responseTypesSupported"
+        },
+        "SubjectTypesSupported": {
+          "name": "SubjectTypesSupported",
+          "description": "List of supported subject identifier types.",
+          "json_tag": "subjectTypesSupported"
+        },
+        "TokenEndpoint": {
+          "name": "TokenEndpoint",
+          "description": "URI of the token endpoint.",
+          "json_tag": "tokenEndpoint"
+        }
+      }
+    },
+    "PatchOidcProviderBody": {
+      "type_name": "PatchOidcProviderBody",
+      "description": "PatchOidcProviderBody Request body for updating an existing OIDC provider.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "GroupMembershipClaim": {
+          "name": "GroupMembershipClaim",
+          "description": "",
+          "json_tag": "groupMembershipClaim"
+        },
+        "LastRev": {
+          "name": "LastRev",
+          "description": "An opaque string that represents the expected revision of a given resource. This is provided when a resource is   updated so that if a concurrent update has occurred since the resource was read, then the collision will be detected.",
+          "json_tag": "lastRev"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "A human-friendly name for the identity provider.",
+          "json_tag": "name"
+        },
+        "TrustedClientIds": {
+          "name": "TrustedClientIds",
+          "description": "List of OAuth 2.0 client ids for this provider that are permitted to exchange ID tokens for access tokens. The value of the `aud` claim in an ID token is checked against this list during token exchange.",
+          "json_tag": "trustedClientIds"
+        }
+      }
+    },
+    "PatchOidcProviderBodyGroupMembershipClaim": {
+      "type_name": "PatchOidcProviderBodyGroupMembershipClaim",
+      "description": "PatchOidcProviderBodyGroupMembershipClaim - Name of the claim in the ID tokens provided by this OIDC issuer whose value the STS should interpret as containing a user's group memberships, for authorization purposes. The value of the group membership claim in an ID token must be an array of strings, where each string is a unique, non-reassignable identifier for a group. When this property is not set, the STS does not interpret any claim from this provider as a group membership claim.",
+      "fields": {
+        "PatchOidcProviderBodyGroupMembershipClaimOneOf": {
+          "name": "PatchOidcProviderBodyGroupMembershipClaimOneOf",
+          "description": ""
+        },
+        "String": {
+          "name": "String",
+          "description": ""
+        }
+      }
+    },
+    "PatchOidcProviderBodyGroupMembershipClaimOneOf": {
+      "type_name": "PatchOidcProviderBodyGroupMembershipClaimOneOf",
+      "description": "PatchOidcProviderBodyGroupMembershipClaimOneOf struct for PatchOidcProviderBodyGroupMembershipClaimOneOf",
+      "fields": {
+        "Unset": {
+          "name": "Unset",
+          "description": "",
+          "json_tag": "$unset"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "TokenErrorResponse": {
+      "type_name": "TokenErrorResponse",
+      "description": "TokenErrorResponse An OAuth 2.0 error response.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Error": {
+          "name": "Error",
+          "description": "A short error code.",
+          "json_tag": "error"
+        },
+        "ErrorDescription": {
+          "name": "ErrorDescription",
+          "description": "A human-readable error description.",
+          "json_tag": "errorDescription"
+        }
+      }
+    },
+    "TokenResponse": {
+      "type_name": "TokenResponse",
+      "description": "TokenResponse A successful OAuth 2.0 token response.",
+      "fields": {
+        "AccessToken": {
+          "name": "AccessToken",
+          "description": "The issued access token.",
+          "json_tag": "accessToken"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ExpiresIn": {
+          "name": "ExpiresIn",
+          "description": "Lifetime of the token in seconds.",
+          "json_tag": "expiresIn"
+        },
+        "IssuedTokenType": {
+          "name": "IssuedTokenType",
+          "description": "",
+          "json_tag": "issuedTokenType"
+        },
+        "TokenType": {
+          "name": "TokenType",
+          "description": "",
+          "json_tag": "tokenType"
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

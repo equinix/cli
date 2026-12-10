@@ -1,6 +1,6 @@
 ## equinix fabric routing-protocols get-connection-routing-protocols-changes
 
-Get Changes
+Get Routing Protocol Changes
 
 ### Synopsis
 

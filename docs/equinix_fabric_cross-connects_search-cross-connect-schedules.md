@@ -1,15 +1,12 @@
 ## equinix fabric cross-connects search-cross-connect-schedules
 
-Execute search-cross-connect-schedules operation
+Search Cross Connect Schedules
 
 ### Synopsis
 
-Execute the search-cross-connect-schedules operation on this service.
+The API provides capability to search the Cross Connect schedule windows offered at an IBX, including optional filtering, pagination and sorting.
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric cross-connects search-cross-connect-schedules [flags]

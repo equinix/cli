@@ -1,10 +1,10 @@
 ## equinix fabric service-profiles get-service-profile-environments-by-uuid
 
-Get Profile Environments
+Get Service Profile Environments
 
 ### Synopsis
 
-Get service profile provider environments by UUID <sup color='red'>Beta</sup></font>.
+Get service profile provider environments by UUID <sup color='red'>Beta</sup></font>
 
 Use --request flag to provide optional JSON payload fields.
 

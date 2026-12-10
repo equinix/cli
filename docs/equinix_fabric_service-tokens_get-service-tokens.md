@@ -1,6 +1,6 @@
 ## equinix fabric service-tokens get-service-tokens
 
-Get All Tokens
+Get Service Tokens
 
 ### Synopsis
 

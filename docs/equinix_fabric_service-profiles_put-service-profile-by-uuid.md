@@ -1,6 +1,6 @@
 ## equinix fabric service-profiles put-service-profile-by-uuid
 
-Replace Profile
+Replace Service Profile
 
 ### Synopsis
 

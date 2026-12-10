@@ -1,6 +1,6 @@
 ## equinix fabric service-tokens get-service-token-by-uuid
 
-Get Token by uuid
+Get Service Token by ID
 
 ### Synopsis
 

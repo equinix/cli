@@ -1,6 +1,6 @@
 ## equinix fabric ports update-port-by-uuid
 
-Update by UUID
+Update Port by ID
 
 ### Synopsis
 

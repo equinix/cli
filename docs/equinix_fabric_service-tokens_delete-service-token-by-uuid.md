@@ -1,10 +1,10 @@
 ## equinix fabric service-tokens delete-service-token-by-uuid
 
-Delete Token by uuid
+Delete Service Token by ID
 
 ### Synopsis
 
-Delete Service Tokens removes an Equinix Fabric service token corresponding to the specified uuid which are in INACTIVE state.
+Delete Service Tokens removes an Equinix Fabric service token corresponding to the specified uuid which are in INACTIVE state
 
 Use --request flag to provide optional JSON payload fields.
 

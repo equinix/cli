@@ -1,6 +1,6 @@
 ## equinix fabric application-links search-attached-app-domains
 
-Search attached App Domain to App Link
+Search Attached Domains for Link
 
 ### Synopsis
 

@@ -1,6 +1,6 @@
 ## equinix fabric application-subscriptions search-app-subscriptions
 
-Search App Subscriptions
+Search Subscriptions
 
 ### Synopsis
 

@@ -1,10 +1,10 @@
 ## equinix fabric networks search-networks
 
-Search Network
+Search Networks
 
 ### Synopsis
 
-The API provides capability to get list of user's Fabric Network using search criteria, including optional filtering, pagination and sorting
+The API provides capability to search user's Fabric Network using search criteria, including optional filtering, pagination and sorting
 
 Use --request flag to provide optional JSON payload fields.
 

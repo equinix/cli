@@ -23,6 +23,6 @@ Commands for managing precision-time-packages resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric precision-time-packages get-time-services-package-by-code](equinix_fabric_precision-time-packages_get-time-services-package-by-code.md)	 - Execute get-time-services-package-by-code operation
-* [equinix fabric precision-time-packages get-time-services-packages](equinix_fabric_precision-time-packages_get-time-services-packages.md)	 - Execute get-time-services-packages operation
+* [equinix fabric precision-time-packages get-time-services-package-by-code](equinix_fabric_precision-time-packages_get-time-services-package-by-code.md)	 - Get Package By Code
+* [equinix fabric precision-time-packages get-time-services-packages](equinix_fabric_precision-time-packages_get-time-services-packages.md)	 - Get Packages
 

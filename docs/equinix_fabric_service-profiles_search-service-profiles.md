@@ -1,6 +1,6 @@
 ## equinix fabric service-profiles search-service-profiles
 
-Profile Search
+Search Service Profiles
 
 ### Synopsis
 

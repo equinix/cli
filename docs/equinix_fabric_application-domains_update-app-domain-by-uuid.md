@@ -1,10 +1,10 @@
 ## equinix fabric application-domains update-app-domain-by-uuid
 
-Update App Domain
+Update Domain
 
 ### Synopsis
 
-This API provides capability to update user's App Domain
+This API provides capability to update user's Domain
 
 Use --request flag to provide optional JSON payload fields.
 

@@ -23,9 +23,9 @@ Commands for managing application-subscriptions resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric application-subscriptions create-app-subscription](equinix_fabric_application-subscriptions_create-app-subscription.md)	 - Create App Subscription
-* [equinix fabric application-subscriptions delete-app-subscription-by-uuid](equinix_fabric_application-subscriptions_delete-app-subscription-by-uuid.md)	 - Delete App Subscription
-* [equinix fabric application-subscriptions get-app-subscription-by-uuid](equinix_fabric_application-subscriptions_get-app-subscription-by-uuid.md)	 - Get App Subscription
-* [equinix fabric application-subscriptions search-app-subscriptions](equinix_fabric_application-subscriptions_search-app-subscriptions.md)	 - Search App Subscriptions
-* [equinix fabric application-subscriptions update-app-subscription-by-uuid](equinix_fabric_application-subscriptions_update-app-subscription-by-uuid.md)	 - Update App Subscription
+* [equinix fabric application-subscriptions create-app-subscription](equinix_fabric_application-subscriptions_create-app-subscription.md)	 - Create Subscription
+* [equinix fabric application-subscriptions delete-app-subscription-by-uuid](equinix_fabric_application-subscriptions_delete-app-subscription-by-uuid.md)	 - Delete Subscription
+* [equinix fabric application-subscriptions get-app-subscription-by-uuid](equinix_fabric_application-subscriptions_get-app-subscription-by-uuid.md)	 - Get Subscription
+* [equinix fabric application-subscriptions search-app-subscriptions](equinix_fabric_application-subscriptions_search-app-subscriptions.md)	 - Search Subscriptions
+* [equinix fabric application-subscriptions update-app-subscription-by-uuid](equinix_fabric_application-subscriptions_update-app-subscription-by-uuid.md)	 - Update Subscription
 

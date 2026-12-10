@@ -1,10 +1,10 @@
 ## equinix fabric application-links get-app-link-by-uuid
 
-Get App Link
+Get Link
 
 ### Synopsis
 
-This API provides capability to retrieve user's App Link
+This API provides capability to retrieve user's Link
 
 Use --request flag to provide optional JSON payload fields.
 

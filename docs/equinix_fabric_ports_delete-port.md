@@ -1,6 +1,6 @@
 ## equinix fabric ports delete-port
 
-Delete a single port
+Delete Port
 
 ### Synopsis
 

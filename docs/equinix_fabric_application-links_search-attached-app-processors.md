@@ -1,15 +1,12 @@
 ## equinix fabric application-links search-attached-app-processors
 
-Execute search-attached-app-processors operation
+Search attached Processors to Link
 
 ### Synopsis
 
-Execute the search-attached-app-processors operation on this service.
+The API provides capability to get list of App Processors attached to an App Link using search criteria, including optional filtering, pagination and sorting
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric application-links search-attached-app-processors [flags]
@@ -25,8 +22,8 @@ equinix fabric application-links search-attached-app-processors [flags]
       --app-link-attach-processor-search-request-pagination-limit int                      Number of elements to be requested per page. Number must be between 1 and 100, and the default is 20.
       --app-link-attach-processor-search-request-pagination-offset int                     Index of the first element.
       --app-link-attach-processor-search-request-sort string                               app-link-attach-processor-search-request-sort (JSON array)
+      --app-link-id string                                                                 App Link UUID (required)
   -h, --help[=true|false]                                                                  help for search-attached-app-processors
-      --param-1 string                                                                     param-1 (required)
       --request string                                                                     JSON payload for additional optional fields not exposed as flags
 ```
 

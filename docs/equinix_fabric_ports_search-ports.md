@@ -1,6 +1,6 @@
 ## equinix fabric ports search-ports
 
-Search ports
+Search Ports
 
 ### Synopsis
 

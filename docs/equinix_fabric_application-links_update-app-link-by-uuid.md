@@ -1,10 +1,10 @@
 ## equinix fabric application-links update-app-link-by-uuid
 
-Update App Link
+Update Link
 
 ### Synopsis
 
-This API provides capability to update user's App Link
+This API provides capability to update user's Link
 
 Use --request flag to provide optional JSON payload fields.
 

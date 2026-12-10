@@ -1,15 +1,12 @@
 ## equinix fabric cross-connects search-cross-connect-action
 
-Execute search-cross-connect-action operation
+Search Cross Connect Actions
 
 ### Synopsis
 
-Execute the search-cross-connect-action operation on this service.
+The API provides capability to get list of Cross Connect Actions using search criteria, including optional filtering, pagination and sorting.
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric cross-connects search-cross-connect-action [flags]
@@ -25,8 +22,8 @@ equinix fabric cross-connects search-cross-connect-action [flags]
       --cross-connect-action-search-request-pagination-limit int                      Number of elements to be requested per page. Number must be between 1 and 100, and the default is 20.
       --cross-connect-action-search-request-pagination-offset int                     Index of the first element.
       --cross-connect-action-search-request-sort string                               cross-connect-action-search-request-sort (JSON array)
+      --cross-connect-id string                                                       Cross Connect UUID. (required)
   -h, --help[=true|false]                                                             help for search-cross-connect-action
-      --param-1 string                                                                param-1 (required)
       --request string                                                                JSON payload for additional optional fields not exposed as flags
 ```
 

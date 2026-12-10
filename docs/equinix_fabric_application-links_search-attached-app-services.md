@@ -1,6 +1,6 @@
 ## equinix fabric application-links search-attached-app-services
 
-Search attached App Service to App Link
+Search Attached Services for Link
 
 ### Synopsis
 

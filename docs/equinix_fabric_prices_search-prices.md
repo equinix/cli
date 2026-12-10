@@ -1,6 +1,6 @@
 ## equinix fabric prices search-prices
 
-Get Prices
+Search Prices
 
 ### Synopsis
 

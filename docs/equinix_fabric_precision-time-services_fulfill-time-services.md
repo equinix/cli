@@ -1,15 +1,12 @@
 ## equinix fabric precision-time-services fulfill-time-services
 
-Execute fulfill-time-services operation
+Update Time Service
 
 ### Synopsis
 
-Execute the fulfill-time-services operation on this service.
+The API provides capability to Configure/Fulfill the Precision Time Service
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric precision-time-services fulfill-time-services [flags]
@@ -19,7 +16,6 @@ equinix fabric precision-time-services fulfill-time-services [flags]
 
 ```
   -h, --help[=true|false]                                                                        help for fulfill-time-services
-      --param-1 string                                                                           param-1 (required)
       --precision-time-service-request-additional-properties string                              precision-time-service-request-additional-properties (JSON)
       --precision-time-service-request-connections string                                        precision-time-service-request-connections (JSON array)
       --precision-time-service-request-ipv4-additional-properties string                         precision-time-service-request-ipv4-additional-properties (JSON)
@@ -49,6 +45,7 @@ equinix fabric precision-time-services fulfill-time-services [flags]
       --precision-time-service-request-ptp-advanced-configuration-transport-mode string          precision-time-service-request-ptp-advanced-configuration-transport-mode
       --precision-time-service-request-type string                                               precision-time-service-request-type
       --request string                                                                           JSON payload for additional optional fields not exposed as flags
+      --service-id string                                                                        Service UUID (required)
 ```
 
 ### Options inherited from parent commands

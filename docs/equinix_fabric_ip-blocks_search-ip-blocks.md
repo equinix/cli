@@ -1,6 +1,6 @@
 ## equinix fabric ip-blocks search-ip-blocks
 
-Search for IP Blocks
+Search IP Blocks
 
 ### Synopsis
 

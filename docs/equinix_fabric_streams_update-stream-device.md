@@ -1,15 +1,12 @@
 ## equinix fabric streams update-stream-device
 
-Execute update-stream-device operation
+Attach Network Edge Device Interfaces
 
 ### Synopsis
 
-Execute the update-stream-device operation on this service.
+This API provides capability to attach a Network Edge Device and its interfaces to a stream. The provided interfaces list is the complete desired set: interfaces not in the list are detached, new interfaces are attached. An empty or absent interfaces list detaches all currently attached interfaces. metricsEnabled must be true when interfaces are provided.
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric streams update-stream-device [flags]
@@ -18,12 +15,13 @@ equinix fabric streams update-stream-device [flags]
 ### Options
 
 ```
+      --device-id string                                         Network Edge Device UUID (required)
   -h, --help[=true|false]                                        help for update-stream-device
       --request string                                           JSON payload for additional optional fields not exposed as flags
       --stream-device-put-request-additional-properties string   stream-device-put-request-additional-properties (JSON)
-      --stream-device-put-request-interfaces string              stream-device-put-request-interfaces (JSON array)
-      --stream-device-put-request-metrics-enabled[=true|false]   stream-device-put-request-metrics-enabled
-      --stream-id string                                         stream-id (required)
+      --stream-device-put-request-interfaces string              Complete desired set of Network Edge Device interfaces attached to the stream. Interfaces not in the list are detached; an empty or absent list detaches all interfaces. (JSON array)
+      --stream-device-put-request-metrics-enabled[=true|false]   enable metric. Must be true when interfaces are provided
+      --stream-id string                                         Stream UUID (required)
 ```
 
 ### Options inherited from parent commands

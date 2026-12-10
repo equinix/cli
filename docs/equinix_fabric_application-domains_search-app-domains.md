@@ -1,6 +1,6 @@
 ## equinix fabric application-domains search-app-domains
 
-Search App Domains
+Search Domains
 
 ### Synopsis
 

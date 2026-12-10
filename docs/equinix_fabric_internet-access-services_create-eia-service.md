@@ -1,6 +1,6 @@
 ## equinix fabric internet-access-services create-eia-service
 
-Creates Internet Access Service
+Create Internet Access Service
 
 ### Synopsis
 

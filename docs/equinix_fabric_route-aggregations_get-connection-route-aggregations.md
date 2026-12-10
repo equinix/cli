@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregations get-connection-route-aggregations
 
-Get All Aggregations
+Get Connection Route Aggregations
 
 ### Synopsis
 

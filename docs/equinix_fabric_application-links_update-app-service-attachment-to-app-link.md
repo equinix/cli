@@ -1,10 +1,10 @@
 ## equinix fabric application-links update-app-service-attachment-to-app-link
 
-Update App Service attachment to App Link
+Update Service Attachment for Link
 
 ### Synopsis
 
-This API provides ability to update the App Service attachment to App Link.
+This API provides ability to update the App Service attachment to App Link
 
 Use --request flag to provide optional JSON payload fields.
 

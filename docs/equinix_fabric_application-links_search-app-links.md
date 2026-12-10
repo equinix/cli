@@ -1,6 +1,6 @@
 ## equinix fabric application-links search-app-links
 
-Search App Links
+Search Links
 
 ### Synopsis
 

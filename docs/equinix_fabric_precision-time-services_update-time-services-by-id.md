@@ -1,15 +1,12 @@
 ## equinix fabric precision-time-services update-time-services-by-id
 
-Execute update-time-services-by-id operation
+Update Time Service by ID
 
 ### Synopsis
 
-Execute the update-time-services-by-id operation on this service.
+The API provides capability to update Precision Time Service by service id
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric precision-time-services update-time-services-by-id [flags]
@@ -19,9 +16,9 @@ equinix fabric precision-time-services update-time-services-by-id [flags]
 
 ```
   -h, --help[=true|false]                        help for update-time-services-by-id
-      --id string                                id (required)
       --precision-time-change-operation string   precision-time-change-operation field (JSON or string)
       --request string                           JSON payload for additional optional fields not exposed as flags
+      --service-id string                        Service UUID (required)
 ```
 
 ### Options inherited from parent commands

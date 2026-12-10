@@ -1,6 +1,6 @@
 ## equinix fabric company-profiles get-company-profile
 
-Get Company Profile by UUID
+Get Company Profile by ID
 
 ### Synopsis
 

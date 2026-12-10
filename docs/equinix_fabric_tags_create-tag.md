@@ -4,7 +4,7 @@ Create Tag
 
 ### Synopsis
 
-Create Tag for Equinix Fabric™.
+Create Tag for Equinix Fabric™
 
 Use --request flag to provide optional JSON payload fields.
 

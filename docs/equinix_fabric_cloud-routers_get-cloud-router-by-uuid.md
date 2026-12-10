@@ -1,10 +1,10 @@
 ## equinix fabric cloud-routers get-cloud-router-by-uuid
 
-Get Routers
+Get Router
 
 ### Synopsis
 
-This API provides capability to retrieve user's Cloud Routers
+This API provides capability to retrieve user's Cloud Router
 
 Use --request flag to provide optional JSON payload fields.
 

@@ -1,10 +1,10 @@
 ## equinix fabric service-profiles get-service-profile-metros-by-uuid
 
-Get Profile Metros
+Get Service Profile Metros
 
 ### Synopsis
 
-Get service profile metros by UUID.
+Get service profile metros by UUID
 
 Use --request flag to provide optional JSON payload fields.
 

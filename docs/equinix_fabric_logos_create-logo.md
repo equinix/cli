@@ -4,7 +4,7 @@ Create Logo
 
 ### Synopsis
 
-Create Logo for Equinix Fabric™ Company Profile.
+Create Logo for Equinix Fabric™ Company Profile
 
 Use --request flag to provide optional JSON payload fields.
 

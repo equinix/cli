@@ -1,10 +1,10 @@
 ## equinix fabric health get-status
 
-Get service status
+Get Service Status
 
 ### Synopsis
 
-GET All service health statys with an option query parameter to return all Equinix Fabric customer in which the customer has a presence.
+Retrieves the operational health status of all Equinix Fabric services, enabling customers to monitor service availability and detect potential disruptions across regions where they have a presence. Supports an optional query parameter to filter results by customer
 
 Use --request flag to provide optional JSON payload fields.
 

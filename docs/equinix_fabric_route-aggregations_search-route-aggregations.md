@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregations search-route-aggregations
 
-Search Aggregations
+Search Route Aggregations
 
 ### Synopsis
 

@@ -4,7 +4,7 @@ Create Port
 
 ### Synopsis
 
-Creates Equinix Fabric™ Port.
+Creates Equinix Fabric™ Port
 
 Use --request flag to provide optional JSON payload fields.
 

@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregations patch-route-aggregation-by-uuid
 
-Patch Aggregation
+Update Route Aggregation
 
 ### Synopsis
 

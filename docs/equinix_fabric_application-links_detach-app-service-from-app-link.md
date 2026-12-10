@@ -1,6 +1,6 @@
 ## equinix fabric application-links detach-app-service-from-app-link
 
-Detach App Service from App Link
+Detach Service from Link
 
 ### Synopsis
 

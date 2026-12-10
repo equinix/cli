@@ -1,10 +1,10 @@
 ## equinix fabric application-links delete-app-link-by-uuid
 
-Delete App Link
+Delete Link
 
 ### Synopsis
 
-This API provides capability to delete user's App Link
+This API provides capability to delete user's Link
 
 Use --request flag to provide optional JSON payload fields.
 

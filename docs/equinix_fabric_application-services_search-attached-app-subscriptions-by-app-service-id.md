@@ -1,10 +1,10 @@
 ## equinix fabric application-services search-attached-app-subscriptions-by-app-service-id
 
-Search attached App Subscriptions
+Search Attached Subscriptions
 
 ### Synopsis
 
-The API provides capability to get list of App Subscriptions attached to an App Service using search criteria.
+The API provides capability to get list of App Subscriptions attached to an App Service using search criteria
 
 Use --request flag to provide optional JSON payload fields.
 

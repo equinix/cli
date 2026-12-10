@@ -1,15 +1,12 @@
 ## equinix fabric cross-connects get-cross-connect-by-uuid
 
-Execute get-cross-connect-by-uuid operation
+Get Cross Connect
 
 ### Synopsis
 
-Execute the get-cross-connect-by-uuid operation on this service.
+The API provides capability to get Cross Connect details by Cross Connect ID.
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric cross-connects get-cross-connect-by-uuid [flags]
@@ -18,9 +15,9 @@ equinix fabric cross-connects get-cross-connect-by-uuid [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for get-cross-connect-by-uuid
-      --request string      JSON payload for request body fields
-      --uuid string         uuid (required)
+      --cross-connect-id string   Cross Connect UUID. (required)
+  -h, --help[=true|false]         help for get-cross-connect-by-uuid
+      --request string            JSON payload for request body fields
 ```
 
 ### Options inherited from parent commands

@@ -25,10 +25,10 @@ Commands for managing ports resources in the API
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
 * [equinix fabric ports add-to-lag](equinix_fabric_ports_add-to-lag.md)	 - Add to Lag
 * [equinix fabric ports create-port](equinix_fabric_ports_create-port.md)	 - Create Port
-* [equinix fabric ports delete-port](equinix_fabric_ports_delete-port.md)	 - Delete a single port
-* [equinix fabric ports get-port-by-uuid](equinix_fabric_ports_get-port-by-uuid.md)	 - Get Port by uuid
+* [equinix fabric ports delete-port](equinix_fabric_ports_delete-port.md)	 - Delete Port
+* [equinix fabric ports get-port-by-uuid](equinix_fabric_ports_get-port-by-uuid.md)	 - Get Port by ID
 * [equinix fabric ports get-ports](equinix_fabric_ports_get-ports.md)	 - Get All Ports
 * [equinix fabric ports get-vlans](equinix_fabric_ports_get-vlans.md)	 - Get Vlans
-* [equinix fabric ports search-ports](equinix_fabric_ports_search-ports.md)	 - Search ports
-* [equinix fabric ports update-port-by-uuid](equinix_fabric_ports_update-port-by-uuid.md)	 - Update by UUID
+* [equinix fabric ports search-ports](equinix_fabric_ports_search-ports.md)	 - Search Ports
+* [equinix fabric ports update-port-by-uuid](equinix_fabric_ports_update-port-by-uuid.md)	 - Update Port by ID
 

@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules get-route-aggregation-rule-by-uuid
 
-GetRARule By UUID
+Get Route Aggregation Rule by ID
 
 ### Synopsis
 

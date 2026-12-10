@@ -1,10 +1,10 @@
 ## equinix fabric cloud-routers delete-cloud-router-by-uuid
 
-Delete Routers
+Delete Router
 
 ### Synopsis
 
-This API provides capability to delete user's Cloud Routers
+This API provides capability to delete user's Cloud Router
 
 Use --request flag to provide optional JSON payload fields.
 

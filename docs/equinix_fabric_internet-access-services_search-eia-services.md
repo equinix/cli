@@ -1,6 +1,6 @@
 ## equinix fabric internet-access-services search-eia-services
 
-Search for Internet Access Services
+Search Internet Access Services
 
 ### Synopsis
 

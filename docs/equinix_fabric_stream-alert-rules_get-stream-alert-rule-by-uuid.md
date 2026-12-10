@@ -1,10 +1,10 @@
 ## equinix fabric stream-alert-rules get-stream-alert-rule-by-uuid
 
-Get Stream Alert Rules
+Get Stream Alert Rule
 
 ### Synopsis
 
-This API provides capability to get user's stream alert rules
+This API provides capability to get user's stream alert rule
 
 Use --request flag to provide optional JSON payload fields.
 

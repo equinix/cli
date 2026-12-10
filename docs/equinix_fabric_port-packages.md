@@ -23,5 +23,5 @@ Commands for managing port-packages resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric port-packages get-port-packages](equinix_fabric_port-packages_get-port-packages.md)	 - Get All Port Packages
+* [equinix fabric port-packages get-port-packages](equinix_fabric_port-packages_get-port-packages.md)	 - List Port Packages
 

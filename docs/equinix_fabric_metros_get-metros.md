@@ -1,10 +1,10 @@
 ## equinix fabric metros get-metros
 
-Get all Metros
+Get Metros
 
 ### Synopsis
 
-GET All Subscriber Metros with an option query parameter to return all Equinix Fabric metros in which the customer has a presence, as well as latency data for each location.
+GET All Subscriber Metros with an option query parameter to return all Equinix Fabric metros in which the customer has a presence, as well as latency data for each location
 
 Use --request flag to provide optional JSON payload fields.
 

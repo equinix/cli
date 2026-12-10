@@ -1,10 +1,10 @@
 ## equinix fabric application-services update-app-service-by-uuid
 
-Update App Service
+Update Service
 
 ### Synopsis
 
-This API provides capability to update user's App Service
+This API provides capability to update user's Service
 
 Use --request flag to provide optional JSON payload fields.
 

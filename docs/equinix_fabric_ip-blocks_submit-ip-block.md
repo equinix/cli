@@ -1,6 +1,6 @@
 ## equinix fabric ip-blocks submit-ip-block
 
-Submits new Equinix owned or customer owned IP Block request
+Create IP Block
 
 ### Synopsis
 

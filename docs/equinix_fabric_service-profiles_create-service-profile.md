@@ -1,10 +1,10 @@
 ## equinix fabric service-profiles create-service-profile
 
-Create Profile
+Create Service Profile
 
 ### Synopsis
 
-Create Service Profile creates Equinix Fabric™ Service Profile.
+Create Service Profile creates Equinix Fabric™ Service Profile
 
 Use --request flag to provide optional JSON payload fields.
 

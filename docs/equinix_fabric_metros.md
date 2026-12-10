@@ -24,5 +24,5 @@ Commands for managing metros resources in the API
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
 * [equinix fabric metros get-metro-by-code](equinix_fabric_metros_get-metro-by-code.md)	 - Get Metro by Code
-* [equinix fabric metros get-metros](equinix_fabric_metros_get-metros.md)	 - Get all Metros
+* [equinix fabric metros get-metros](equinix_fabric_metros_get-metros.md)	 - Get Metros
 

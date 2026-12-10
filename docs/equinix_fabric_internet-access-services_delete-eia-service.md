@@ -1,6 +1,6 @@
 ## equinix fabric internet-access-services delete-eia-service
 
-Delete Internet Access Service by UUID
+Delete Internet Access Service by ID
 
 ### Synopsis
 

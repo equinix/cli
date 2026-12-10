@@ -1,10 +1,10 @@
 ## equinix fabric application-services get-attached-app-subscriptions-by-app-service-id
 
-Get attached App Subscriptions for App Service
+Get Attached Subscriptions for Service
 
 ### Synopsis
 
-This API provides capability to retrieve App Subscriptions attached to an App Service.
+This API provides capability to retrieve App Subscriptions attached to an App Service
 
 Use --request flag to provide optional JSON payload fields.
 

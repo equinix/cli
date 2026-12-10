@@ -1,6 +1,6 @@
 ## equinix fabric route-filters get-connection-route-filters
 
-Get All Route Filters
+Get Connection Route Filters
 
 ### Synopsis
 

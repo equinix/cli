@@ -1,15 +1,12 @@
 ## equinix fabric application-processors get-app-processor-by-uuid
 
-Execute get-app-processor-by-uuid operation
+Get Processor
 
 ### Synopsis
 
-Execute the get-app-processor-by-uuid operation on this service.
+This API provides capability to retrieve user's App Processor
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric application-processors get-app-processor-by-uuid [flags]
@@ -18,9 +15,9 @@ equinix fabric application-processors get-app-processor-by-uuid [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for get-app-processor-by-uuid
-      --request string      JSON payload for request body fields
-      --uuid string         uuid (required)
+      --app-processor-id string   App Processor UUID (required)
+  -h, --help[=true|false]         help for get-app-processor-by-uuid
+      --request string            JSON payload for request body fields
 ```
 
 ### Options inherited from parent commands

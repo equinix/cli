@@ -4,7 +4,7 @@ Get Metro by Code
 
 ### Synopsis
 
-GET Metros retrieves all Equinix Fabric metros, as well as latency data between each metro location.
+GET Metros retrieves all Equinix Fabric metros, as well as latency data between each metro location
 
 Use --request flag to provide optional JSON payload fields.
 

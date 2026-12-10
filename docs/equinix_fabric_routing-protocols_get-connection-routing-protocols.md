@@ -1,6 +1,6 @@
 ## equinix fabric routing-protocols get-connection-routing-protocols
 
-GetRoutingProtocols
+Get Routing Protocols
 
 ### Synopsis
 

@@ -1,10 +1,10 @@
 ## equinix fabric application-services create-app-service
 
-Create App Service
+Create Service
 
 ### Synopsis
 
-This API provides capability to create user's App Service
+This API provides capability to create user's Service
 
 Use --request flag to provide optional JSON payload fields.
 

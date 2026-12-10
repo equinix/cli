@@ -1,6 +1,6 @@
 ## equinix fabric cloud-routers search-cloud-router-routes
 
-Search Route Table
+Search Route Tables
 
 ### Synopsis
 

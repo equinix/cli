@@ -22,6 +22,7 @@ equinix fabric service-tokens create-service-token [flags]
       --service-token-account-account-number int                        Account number
       --service-token-account-additional-properties string              service-token-account-additional-properties (JSON)
       --service-token-account-global-cust-id string                     Account name
+                                                                        Deprecated
       --service-token-account-global-org-id string                      Global organization identifier
       --service-token-account-global-organization-name string           Global organization name
       --service-token-account-org-id int                                Customer organization identifier

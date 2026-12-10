@@ -1,15 +1,12 @@
 ## equinix fabric precision-time-services get-time-services-by-id
 
-Execute get-time-services-by-id operation
+Get Time Service by ID
 
 ### Synopsis
 
-Execute the get-time-services-by-id operation on this service.
+The API provides capability to get Precision Time Service details
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric precision-time-services get-time-services-by-id [flags]
@@ -19,8 +16,8 @@ equinix fabric precision-time-services get-time-services-by-id [flags]
 
 ```
   -h, --help[=true|false]   help for get-time-services-by-id
-      --id string           id (required)
       --request string      JSON payload for request body fields
+      --service-id string   Service UUID (required)
 ```
 
 ### Options inherited from parent commands

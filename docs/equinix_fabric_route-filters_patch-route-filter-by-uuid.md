@@ -1,6 +1,6 @@
 ## equinix fabric route-filters patch-route-filter-by-uuid
 
-Patch Route Filter
+Update Route Filter
 
 ### Synopsis
 

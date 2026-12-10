@@ -23,9 +23,9 @@ Commands for managing internet-exchange-services resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric internet-exchange-services create-exchange-service](equinix_fabric_internet-exchange-services_create-exchange-service.md)	 - Execute create-exchange-service operation
-* [equinix fabric internet-exchange-services create-exchange-service-action](equinix_fabric_internet-exchange-services_create-exchange-service-action.md)	 - Execute create-exchange-service-action operation
+* [equinix fabric internet-exchange-services create-exchange-service](equinix_fabric_internet-exchange-services_create-exchange-service.md)	 - Create Internet Exchange Service
+* [equinix fabric internet-exchange-services create-exchange-service-action](equinix_fabric_internet-exchange-services_create-exchange-service-action.md)	 - Create Internet Exchange Service Action
 * [equinix fabric internet-exchange-services get-exchange-service-by-id](equinix_fabric_internet-exchange-services_get-exchange-service-by-id.md)	 - Get Internet Exchange Service
-* [equinix fabric internet-exchange-services search-exchange-service](equinix_fabric_internet-exchange-services_search-exchange-service.md)	 - Search Internet Exchange Service
-* [equinix fabric internet-exchange-services update-exchange-service-by-id](equinix_fabric_internet-exchange-services_update-exchange-service-by-id.md)	 - Execute update-exchange-service-by-id operation
+* [equinix fabric internet-exchange-services search-exchange-service](equinix_fabric_internet-exchange-services_search-exchange-service.md)	 - Search Internet Exchange Services
+* [equinix fabric internet-exchange-services update-exchange-service-by-id](equinix_fabric_internet-exchange-services_update-exchange-service-by-id.md)	 - Update Internet Exchange Service
 

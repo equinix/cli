@@ -1,10 +1,10 @@
 ## equinix fabric application-links attach-app-service-to-app-link
 
-Attach App Service to App Link
+Attach Service to Link
 
 ### Synopsis
 
-This API provides ability to attach the user's App Service to App Link.
+This API provides ability to attach the user's App Service to App Link
 
 Use --request flag to provide optional JSON payload fields.
 

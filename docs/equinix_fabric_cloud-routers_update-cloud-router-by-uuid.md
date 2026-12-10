@@ -1,10 +1,10 @@
 ## equinix fabric cloud-routers update-cloud-router-by-uuid
 
-Update Routers
+Update Router
 
 ### Synopsis
 
-This API provides capability to update user's Cloud Routers
+This API provides capability to update user's Cloud Router
 
 Use --request flag to provide optional JSON payload fields.
 

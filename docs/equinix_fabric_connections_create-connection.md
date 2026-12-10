@@ -36,13 +36,13 @@ equinix fabric connections create-connection [flags]
       --connection-post-request-order-order-id string                                   Order Identification
       --connection-post-request-order-order-number string                               Order Reference Number
       --connection-post-request-order-purchase-order-number string                      Purchase order number
-      --connection-post-request-order-term-length int                                   Term length in months, valid values are 1, 12, 24, 36 where 1 is the default value (for on-demand case).
+      --connection-post-request-order-term-length int                                   Term length in months, valid values are 1, 12, 24, 36, 60 where 1 is the default value (for on-demand case).
       --connection-post-request-project-additional-properties string                    connection-post-request-project-additional-properties (JSON)
       --connection-post-request-project-project-id string                               Subscriber-assigned project ID
       --connection-post-request-redundancy-additional-properties string                 connection-post-request-redundancy-additional-properties (JSON)
-      --connection-post-request-redundancy-description string                           connection-post-request-redundancy-description
+      --connection-post-request-redundancy-description string                           Customer-provided description for the redundancy group
       --connection-post-request-redundancy-group string                                 Redundancy group identifier (UUID of primary connection)
-      --connection-post-request-redundancy-name string                                  connection-post-request-redundancy-name
+      --connection-post-request-redundancy-name string                                  Customer-provided name for the redundancy group
       --connection-post-request-redundancy-priority string                              connection-post-request-redundancy-priority
       --connection-post-request-type string                                             connection-post-request-type
       --connection-post-request-z-side-access-point string                              connection-post-request-z-side-access-point (JSON)

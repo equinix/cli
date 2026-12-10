@@ -1,6 +1,6 @@
 ## equinix fabric service-profiles delete-service-profile-by-uuid
 
-Delete Profile
+Delete Service Profile
 
 ### Synopsis
 

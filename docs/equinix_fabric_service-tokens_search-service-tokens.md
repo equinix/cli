@@ -1,6 +1,6 @@
 ## equinix fabric service-tokens search-service-tokens
 
-Search servicetokens
+Search Service Tokens
 
 ### Synopsis
 

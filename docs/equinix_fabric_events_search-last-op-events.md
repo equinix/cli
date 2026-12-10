@@ -1,15 +1,12 @@
 ## equinix fabric events search-last-op-events
 
-Execute search-last-op-events operation
+Search last Operational Cloud Events
 
 ### Synopsis
 
-Execute the search-last-op-events operation on this service.
+This API provides capability to search last operational cloud events from a filtered query
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric events search-last-op-events [flags]

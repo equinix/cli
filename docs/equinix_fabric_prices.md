@@ -23,5 +23,5 @@ Commands for managing prices resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric prices search-prices](equinix_fabric_prices_search-prices.md)	 - Get Prices
+* [equinix fabric prices search-prices](equinix_fabric_prices_search-prices.md)	 - Search Prices
 

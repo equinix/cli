@@ -368,20 +368,25 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 		return fmt.Errorf("could not find Execute method on request builder")
 	}
 
+	// Execute returns (model, *http.Response, error), or just
+	// (*http.Response, error) for operations with no response body.
 	result := executeMethod.Call([]reflect.Value{})
-	if len(result) < 3 {
+	if len(result) < 2 {
 		return fmt.Errorf("unexpected result from Execute method")
 	}
+	respResult := result[len(result)-2]
+	errResult := result[len(result)-1]
+	hasModel := len(result) == 3
 
-	// Get HTTP response (second return value) for additional context
+	// Get HTTP response for additional context
 	var httpResp *http.Response
-	if !result[1].IsNil() {
-		httpResp = result[1].Interface().(*http.Response)
+	if !respResult.IsNil() {
+		httpResp = respResult.Interface().(*http.Response)
 	}
 
-	// Check for errors (third return value)
-	if !result[2].IsNil() {
-		err := result[2].Interface().(error)
+	// Check for errors
+	if !errResult.IsNil() {
+		err := errResult.Interface().(error)
 		errMsg := err.Error()
 
 		// Add HTTP status code if available
@@ -449,7 +454,7 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 	}
 
 	// Format and display the result (first return value)
-	if !result[0].IsNil() {
+	if hasModel && !result[0].IsNil() {
 		var pretty []byte
 		response := result[0].Interface()
 

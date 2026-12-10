@@ -80,6 +80,10 @@ func newFakeEquinixAPI(t *testing.T) *fakeEquinixAPI {
 				"project":      map[string]string{"projectId": "p1"},
 				"changeLog":    map[string]string{"createdBy": "fake-user", "createdDateTime": "2025-01-01T00:00:00Z"},
 			})
+		case r.Method == http.MethodDelete && r.URL.Path == "/fabric/v4/routers/11111111-2222-3333-4444-555555555555":
+			// The real API returns 204 No Content, and the SDK's Execute for this
+			// operation returns only (*http.Response, error).
+			w.WriteHeader(http.StatusNoContent)
 		default:
 			http.NotFound(w, r)
 		}
@@ -169,5 +173,26 @@ func TestE2E_FabricGetIPBlock(t *testing.T) {
 	}
 	if !strings.Contains(out, "11111111-2222-3333-4444-555555555555") {
 		t.Errorf("expected output to contain the IP block uuid, got:\n%s", out)
+	}
+}
+
+// Regression test: operations whose SDK Execute returns only
+// (*http.Response, error), such as deleting a cloud router, used to fail with
+// "unexpected result from Execute method" even though the request succeeded.
+func TestE2E_FabricDeleteCloudRouterNoContent(t *testing.T) {
+	api := newFakeEquinixAPI(t)
+
+	out, err := runCLI(t,
+		"fabricv4", "cloud-routers", "delete-cloud-router-by-uuid",
+		"--router-id", "11111111-2222-3333-4444-555555555555",
+	)
+	if err != nil {
+		t.Fatalf("command failed: %v", err)
+	}
+	if !api.seen(http.MethodDelete, "/fabric/v4/routers/11111111-2222-3333-4444-555555555555") {
+		t.Errorf("expected a DELETE for the cloud router, got %v", api.requests)
+	}
+	if !strings.Contains(out, "Success") {
+		t.Errorf("expected output to report success, got:\n%s", out)
 	}
 }

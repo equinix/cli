@@ -32,7 +32,14 @@ type fakeEquinixAPI struct {
 	*httptest.Server
 
 	mu       sync.Mutex
-	requests []string // "METHOD /path" for each request received
+	requests []string          // "METHOD /path" for each request received
+	bodies   map[string][]byte // last request body for each "METHOD /path"
+}
+
+func (f *fakeEquinixAPI) body(method, path string) []byte {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.bodies[method+" "+path]
 }
 
 func (f *fakeEquinixAPI) seen(method, path string) bool {
@@ -48,10 +55,12 @@ func (f *fakeEquinixAPI) seen(method, path string) bool {
 
 func newFakeEquinixAPI(t *testing.T) *fakeEquinixAPI {
 	t.Helper()
-	f := &fakeEquinixAPI{}
+	f := &fakeEquinixAPI{bodies: map[string][]byte{}}
 	f.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		reqBody, _ := io.ReadAll(r.Body)
 		f.mu.Lock()
 		f.requests = append(f.requests, r.Method+" "+r.URL.Path)
+		f.bodies[r.Method+" "+r.URL.Path] = reqBody
 		f.mu.Unlock()
 
 		w.Header().Set("Content-Type", "application/json")
@@ -62,6 +71,11 @@ func newFakeEquinixAPI(t *testing.T) *fakeEquinixAPI {
 				"token_timeout": "3600",
 				"token_type":    "Bearer",
 				"user_name":     "fake-user",
+			})
+		case r.Method == http.MethodPost && r.URL.Path == "/fabric/v4/connections/search":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"pagination": map[string]any{"limit": 20, "offset": 0, "total": 0},
+				"data":       []any{},
 			})
 		case r.Method == http.MethodGet && r.URL.Path == "/fabric/v4/ipBlocks/11111111-2222-3333-4444-555555555555":
 			if r.Header.Get("Authorization") != "Bearer fake-token" {

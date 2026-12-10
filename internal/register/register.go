@@ -360,7 +360,11 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 		}
 
 		// Try to call setter methods on the request builder
-		requestBuilder = applyJSONToRequestBuilder(requestBuilder, jsonData)
+		var err error
+		requestBuilder, err = applyJSONToRequestBuilder(requestBuilder, jsonData)
+		if err != nil {
+			return fmt.Errorf("invalid --request: %w", err)
+		}
 	}
 
 	// Call the Execute method on the request builder
@@ -855,8 +859,10 @@ func hasAnyFlagsWithPrefix(cmd *cobra.Command, prefix string) bool {
 	return hasFlags
 }
 
-// applyJSONToRequestBuilder applies JSON data to request builder using setter methods
-func applyJSONToRequestBuilder(requestBuilder reflect.Value, jsonData map[string]interface{}) reflect.Value {
+// applyJSONToRequestBuilder applies JSON data to request builder using setter methods.
+// It returns an error when a value can't be converted to the setter's type, rather
+// than skipping the setter and sending a request without it.
+func applyJSONToRequestBuilder(requestBuilder reflect.Value, jsonData map[string]interface{}) (reflect.Value, error) {
 	builderType := requestBuilder.Type()
 
 	// Iterate through all methods to find setters
@@ -877,7 +883,10 @@ func applyJSONToRequestBuilder(requestBuilder reflect.Value, jsonData map[string
 				if methodFunc.IsValid() && methodFunc.Type().NumIn() == 1 {
 					// Convert JSON value to the expected type
 					paramType := methodFunc.Type().In(0)
-					paramValue := convertJSONValueToType(jsonValue, paramType)
+					paramValue, err := convertJSONValueToType(jsonValue, paramType)
+					if err != nil {
+						return requestBuilder, fmt.Errorf("invalid value for %q: %w", jsonKey, err)
+					}
 					if paramValue.IsValid() {
 						// Call the setter method
 						result := methodFunc.Call([]reflect.Value{paramValue})
@@ -890,11 +899,11 @@ func applyJSONToRequestBuilder(requestBuilder reflect.Value, jsonData map[string
 		}
 	}
 
-	return requestBuilder
+	return requestBuilder, nil
 }
 
 // convertJSONValueToType converts a JSON value to a reflect.Value of the target type
-func convertJSONValueToType(jsonValue interface{}, targetType reflect.Type) reflect.Value {
+func convertJSONValueToType(jsonValue interface{}, targetType reflect.Type) (reflect.Value, error) {
 	// Handle pointer types
 	if targetType.Kind() == reflect.Pointer {
 		targetType = targetType.Elem()
@@ -903,33 +912,37 @@ func convertJSONValueToType(jsonValue interface{}, targetType reflect.Type) refl
 	// Try direct type assertion first
 	jsonValueType := reflect.TypeOf(jsonValue)
 	if jsonValueType != nil && jsonValueType.AssignableTo(targetType) {
-		return reflect.ValueOf(jsonValue)
+		return reflect.ValueOf(jsonValue), nil
 	}
 
 	// Convert based on target type
 	switch targetType.Kind() {
 	case reflect.String:
-		return reflect.ValueOf(fmt.Sprintf("%v", jsonValue))
+		return reflect.ValueOf(fmt.Sprintf("%v", jsonValue)), nil
 	case reflect.Int, reflect.Int32, reflect.Int64:
 		if val, ok := jsonValue.(float64); ok {
-			return reflect.ValueOf(int64(val)).Convert(targetType)
+			return reflect.ValueOf(int64(val)).Convert(targetType), nil
 		}
+		return reflect.Value{}, fmt.Errorf("expected a number, got %v", jsonValue)
 	case reflect.Bool:
 		if val, ok := jsonValue.(bool); ok {
-			return reflect.ValueOf(val)
+			return reflect.ValueOf(val), nil
 		}
+		return reflect.Value{}, fmt.Errorf("expected true or false, got %v", jsonValue)
 	case reflect.Struct, reflect.Map, reflect.Slice:
 		// For complex types, marshal to JSON and unmarshal to target type
 		jsonBytes, err := json.Marshal(jsonValue)
-		if err == nil {
-			newValue := reflect.New(targetType)
-			if err := json.Unmarshal(jsonBytes, newValue.Interface()); err == nil {
-				return newValue.Elem()
-			}
+		if err != nil {
+			return reflect.Value{}, err
 		}
+		newValue := reflect.New(targetType)
+		if err := json.Unmarshal(jsonBytes, newValue.Interface()); err != nil {
+			return reflect.Value{}, err
+		}
+		return newValue.Elem(), nil
 	}
 
-	return reflect.Value{}
+	return reflect.Value{}, nil
 }
 
 // registerBuilderMethodFlags creates flags based on the builder method parameters

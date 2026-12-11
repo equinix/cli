@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/equinix/cli/internal/ordersv2"
 	"github.com/equinix/cli/internal/naming"
+	"github.com/equinix/cli/internal/ordersv2"
 	"github.com/equinix/cli/internal/register"
 	"github.com/spf13/cobra"
 )

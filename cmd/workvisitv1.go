@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/equinix/cli/internal/workvisitv1"
 	"github.com/equinix/cli/internal/naming"
 	"github.com/equinix/cli/internal/register"
+	"github.com/equinix/cli/internal/workvisitv1"
 	"github.com/spf13/cobra"
 )
 

@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(securecabinetv1Cmd)
+	registerService(securecabinetv1Cmd, "securecabinetv1")
 
 	// Add common debug flag that will be inherited by all subcommands for securecabinetv1
 	securecabinetv1Cmd.PersistentFlags().BoolVar(&securecabinetv1Debug, "debug", false, "Enable debug logging for HTTP requests")

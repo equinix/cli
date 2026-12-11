@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(smarthandsv1Cmd)
+	registerService(smarthandsv1Cmd, "smarthandsv1")
 
 	// Add common debug flag that will be inherited by all subcommands for smarthandsv1
 	smarthandsv1Cmd.PersistentFlags().BoolVar(&smarthandsv1Debug, "debug", false, "Enable debug logging for HTTP requests")

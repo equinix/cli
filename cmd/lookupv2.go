@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(lookupv2Cmd)
+	registerService(lookupv2Cmd, "lookupv2")
 
 	// Add common debug flag that will be inherited by all subcommands for lookupv2
 	lookupv2Cmd.PersistentFlags().BoolVar(&lookupv2Debug, "debug", false, "Enable debug logging for HTTP requests")

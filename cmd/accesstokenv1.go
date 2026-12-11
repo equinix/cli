@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(accesstokenv1Cmd)
+	registerService(accesstokenv1Cmd, "accesstokenv1")
 
 	// Add common debug flag that will be inherited by all subcommands for accesstokenv1
 	accesstokenv1Cmd.PersistentFlags().BoolVar(&accesstokenv1Debug, "debug", false, "Enable debug logging for HTTP requests")

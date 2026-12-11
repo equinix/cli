@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(fabricv4Cmd)
+	registerService(fabricv4Cmd, "fabricv4")
 
 	// Add common debug flag that will be inherited by all subcommands for fabricv4
 	fabricv4Cmd.PersistentFlags().BoolVar(&fabricv4Debug, "debug", false, "Enable debug logging for HTTP requests")

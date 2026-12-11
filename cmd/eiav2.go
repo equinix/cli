@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(eiav2Cmd)
+	registerService(eiav2Cmd, "eiav2")
 
 	// Add common debug flag that will be inherited by all subcommands for eiav2
 	eiav2Cmd.PersistentFlags().BoolVar(&eiav2Debug, "debug", false, "Enable debug logging for HTTP requests")

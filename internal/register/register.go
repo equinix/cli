@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 	"reflect"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -869,6 +870,58 @@ func hasAnyFlagsWithPrefix(cmd *cobra.Command, prefix string) bool {
 // than skipping the setter and sending a request without it.
 func applyJSONToRequestBuilder(requestBuilder reflect.Value, jsonData map[string]interface{}) (reflect.Value, error) {
 	builderType := requestBuilder.Type()
+
+	// Top-level keys name setters, e.g. {"searchRequest": {...}}. When none of
+	// them does and the builder has exactly one struct setter (the request body),
+	// treat the JSON as that body, so {"filter": ..., "pagination": ...} works too.
+	setters := map[string]string{} // lower-case name -> setter method name
+	var bodySetters []string
+	for i := 0; i < builderType.NumMethod(); i++ {
+		method := builderType.Method(i)
+		if method.Name == "Execute" || !method.IsExported() {
+			continue
+		}
+		methodFunc := requestBuilder.MethodByName(method.Name)
+		if !methodFunc.IsValid() || methodFunc.Type().NumIn() != 1 || methodFunc.Type().NumOut() != 1 {
+			continue
+		}
+		setters[strings.ToLower(method.Name)] = method.Name
+		paramType := methodFunc.Type().In(0)
+		if paramType.Kind() == reflect.Pointer {
+			paramType = paramType.Elem()
+		}
+		if paramType.Kind() == reflect.Struct {
+			bodySetters = append(bodySetters, method.Name)
+		}
+	}
+
+	matchesSetter := false
+	for jsonKey := range jsonData {
+		if _, ok := setters[strings.ToLower(jsonKey)]; ok {
+			matchesSetter = true
+			break
+		}
+	}
+	if !matchesSetter && len(jsonData) > 0 && len(bodySetters) == 1 {
+		jsonData = map[string]interface{}{bodySetters[0]: jsonData}
+	}
+
+	// Reject keys that match no setter instead of ignoring them.
+	var unknown []string
+	for jsonKey := range jsonData {
+		if _, ok := setters[strings.ToLower(jsonKey)]; !ok {
+			unknown = append(unknown, jsonKey)
+		}
+	}
+	if len(unknown) > 0 {
+		sort.Strings(unknown)
+		valid := make([]string, 0, len(setters))
+		for _, name := range setters {
+			valid = append(valid, strings.ToLower(name[:1])+name[1:])
+		}
+		sort.Strings(valid)
+		return requestBuilder, fmt.Errorf("unknown field %q; top-level keys must be one of: %s", unknown[0], strings.Join(valid, ", "))
+	}
 
 	// Iterate through all methods to find setters
 	for i := 0; i < builderType.NumMethod(); i++ {

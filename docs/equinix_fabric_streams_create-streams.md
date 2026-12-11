@@ -21,6 +21,7 @@ equinix fabric streams create-streams [flags]
       --stream-post-request-account-account-number int                Account number
       --stream-post-request-account-additional-properties string      stream-post-request-account-additional-properties (JSON)
       --stream-post-request-account-global-cust-id string             Account name
+                                                                      Deprecated
       --stream-post-request-account-global-org-id string              Global organization identifier
       --stream-post-request-account-global-organization-name string   Global organization name
       --stream-post-request-account-org-id int                        Customer organization identifier
@@ -33,7 +34,7 @@ equinix fabric streams create-streams [flags]
       --stream-post-request-additional-properties string              stream-post-request-additional-properties (JSON)
       --stream-post-request-description string                        Customer-provided stream description
       --stream-post-request-name string                               Customer-provided stream name
-      --stream-post-request-notifications string                      stream-post-request-notifications (JSON array)
+      --stream-post-request-notifications string                      Preferences for stream notifications. Optional; at most one entry, of type ALL, with up to 12 emails. Set at creation only. (JSON array)
       --stream-post-request-project-additional-properties string      stream-post-request-project-additional-properties (JSON)
       --stream-post-request-project-project-id string                 Subscriber-assigned project ID
       --stream-post-request-type string                               stream-post-request-type

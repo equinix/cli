@@ -1,0 +1,2009 @@
+{
+  "services": {
+    "tickets": {
+      "service_name": "tickets",
+      "service_description": "",
+      "methods": {
+        "AddNotesToTicket": {
+          "short_description": "Add notes to ticket",
+          "long_description": "This method adds notes to a ticket by its ID for a user with permission to view this request.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "id",
+              "description": "Identifier of the ticket"
+            }
+          ]
+        },
+        "AddNotesToTicketExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "CancelATicket": {
+          "short_description": "Cancel a ticket",
+          "long_description": "This method cancels a ticket by its ID for a user with permission to view this request.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "id",
+              "description": "Identifier of the ticket."
+            }
+          ]
+        },
+        "CancelATicketExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "CreateATicket": {
+          "short_description": "Create a Ticket",
+          "long_description": "This method creates a ticket at locations where a user has trouble ticket ordering permission.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "CreateATicketExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "RetrieveATicket": {
+          "short_description": "Retrieve a ticket",
+          "long_description": "This method retrieves a ticket by its ID for a user with permission to view this request.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "id",
+              "description": "Identifier of the ticket."
+            }
+          ]
+        },
+        "RetrieveATicketExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "UpdateATicket": {
+          "short_description": "Update a Ticket",
+          "long_description": "This method updates a ticket by its ID for a user with permission to view this request.",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "id",
+              "description": "Identifier of the ticket."
+            }
+          ]
+        },
+        "UpdateATicketExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiAddNotesToTicketRequest": {
+          "type_name": "ApiAddNotesToTicketRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "id": {
+              "name": "id",
+              "description": ""
+            },
+            "noteRequest": {
+              "name": "noteRequest",
+              "description": ""
+            }
+          }
+        },
+        "ApiCancelATicketRequest": {
+          "type_name": "ApiCancelATicketRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "id": {
+              "name": "id",
+              "description": ""
+            },
+            "ticketsCancel": {
+              "name": "ticketsCancel",
+              "description": ""
+            }
+          }
+        },
+        "ApiCreateATicketRequest": {
+          "type_name": "ApiCreateATicketRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "ticketsCreate": {
+              "name": "ticketsCreate",
+              "description": ""
+            }
+          }
+        },
+        "ApiRetrieveATicketRequest": {
+          "type_name": "ApiRetrieveATicketRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "id": {
+              "name": "id",
+              "description": ""
+            }
+          }
+        },
+        "ApiUpdateATicketRequest": {
+          "type_name": "ApiUpdateATicketRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "id": {
+              "name": "id",
+              "description": ""
+            },
+            "ticketsModify": {
+              "name": "ticketsModify",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Tickets API v2.0-beta\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "TicketsApi": {
+          "name": "TicketsApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "ApiAddNotesToTicketRequest": {
+      "type_name": "ApiAddNotesToTicketRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "id": {
+          "name": "id",
+          "description": ""
+        },
+        "noteRequest": {
+          "name": "noteRequest",
+          "description": ""
+        }
+      }
+    },
+    "ApiCancelATicketRequest": {
+      "type_name": "ApiCancelATicketRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "id": {
+          "name": "id",
+          "description": ""
+        },
+        "ticketsCancel": {
+          "name": "ticketsCancel",
+          "description": ""
+        }
+      }
+    },
+    "ApiCreateATicketRequest": {
+      "type_name": "ApiCreateATicketRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "ticketsCreate": {
+          "name": "ticketsCreate",
+          "description": ""
+        }
+      }
+    },
+    "ApiRetrieveATicketRequest": {
+      "type_name": "ApiRetrieveATicketRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "id": {
+          "name": "id",
+          "description": ""
+        }
+      }
+    },
+    "ApiUpdateATicketRequest": {
+      "type_name": "ApiUpdateATicketRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "id": {
+          "name": "id",
+          "description": ""
+        },
+        "ticketsModify": {
+          "name": "ticketsModify",
+          "description": ""
+        }
+      }
+    },
+    "Attachment": {
+      "type_name": "Attachment",
+      "description": "Attachment Attachment refers to extensions or additional parts that is or may be attached to something (agreements, contracts, appointments) to perform a particular function. They can be communication attachments, documents and other.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Identifier of the attachment.",
+          "json_tag": "id"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the attachment.",
+          "json_tag": "name"
+        }
+      }
+    },
+    "BILLING0010XXXX": {
+      "type_name": "BILLING0010XXXX",
+      "description": "BILLING0010XXXX Provide Billing Tickets product specific details to support faster trouble resolution.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "InvoiceId": {
+          "name": "InvoiceId",
+          "description": "Invoice number / Identifier",
+          "json_tag": "invoiceId"
+        },
+        "PaymentId": {
+          "name": "PaymentId",
+          "description": "Payment number / Identifier",
+          "json_tag": "paymentId"
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "COMMONREQUESTCODE00000008": {
+      "type_name": "COMMONREQUESTCODE00000008",
+      "description": "COMMONREQUESTCODE00000008 Details or requirements to support ticket resolution, depending on the trouble category you are facing.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "ContactRequestNonRegisteredUser": {
+      "type_name": "ContactRequestNonRegisteredUser",
+      "description": "ContactRequestNonRegisteredUser Contact information of a non-registered contact.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Details": {
+          "name": "Details",
+          "description": "Communications Details.",
+          "json_tag": "details"
+        },
+        "FirstName": {
+          "name": "FirstName",
+          "description": "First name of the contact.",
+          "json_tag": "firstName"
+        },
+        "LastName": {
+          "name": "LastName",
+          "description": "Last name of the contact.",
+          "json_tag": "lastName"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ContactRequestRegisteredUser": {
+      "type_name": "ContactRequestRegisteredUser",
+      "description": "ContactRequestRegisteredUser Contact information of a registered user.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "RegisteredUsers": {
+          "name": "RegisteredUsers",
+          "description": "Username of a registered user.",
+          "json_tag": "registeredUsers"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ContactRequestRegisteredUserUpdate": {
+      "type_name": "ContactRequestRegisteredUserUpdate",
+      "description": "ContactRequestRegisteredUserUpdate Contact information.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "RegisteredUsers": {
+          "name": "RegisteredUsers",
+          "description": "Username of a registered user.",
+          "json_tag": "registeredUsers"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "Contacts": {
+      "type_name": "Contacts",
+      "description": "Contacts Contact information.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Details": {
+          "name": "Details",
+          "description": "Communications Details.",
+          "json_tag": "details"
+        },
+        "FirstName": {
+          "name": "FirstName",
+          "description": "First name of the contact.",
+          "json_tag": "firstName"
+        },
+        "LastName": {
+          "name": "LastName",
+          "description": "Last name of the contact.",
+          "json_tag": "lastName"
+        },
+        "RegisteredUser": {
+          "name": "RegisteredUser",
+          "description": "Username of a registered user.",
+          "json_tag": "registeredUser"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ContactsDetails": {
+      "type_name": "ContactsDetails",
+      "description": "ContactsDetails Contact details.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Value": {
+          "name": "Value",
+          "description": "Value of communications type.",
+          "json_tag": "value"
+        }
+      }
+    },
+    "ContactsRequestDetails": {
+      "type_name": "ContactsRequestDetails",
+      "description": "ContactsRequestDetails Contact details.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Value": {
+          "name": "Value",
+          "description": "Value of communications type.",
+          "json_tag": "value"
+        }
+      }
+    },
+    "ENVIRONMENT0003XXXX": {
+      "type_name": "ENVIRONMENT0003XXXX",
+      "description": "ENVIRONMENT0003XXXX struct for ENVIRONMENT0003XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "ErrorDetails": {
+      "type_name": "ErrorDetails",
+      "description": "ErrorDetails struct for ErrorDetails",
+      "fields": {
+        "AdditionalInfo": {
+          "name": "AdditionalInfo",
+          "description": "",
+          "json_tag": "additionalInfo"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CorrelationId": {
+          "name": "CorrelationId",
+          "description": "",
+          "json_tag": "correlationId"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "ErrorCode": {
+          "name": "ErrorCode",
+          "description": "",
+          "json_tag": "errorCode"
+        },
+        "ErrorMessage": {
+          "name": "ErrorMessage",
+          "description": "",
+          "json_tag": "errorMessage"
+        },
+        "Help": {
+          "name": "Help",
+          "description": "",
+          "json_tag": "help"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "HARDWARE0004XXXX": {
+      "type_name": "HARDWARE0004XXXX",
+      "description": "HARDWARE0004XXXX struct for HARDWARE0004XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "LAYER10000XXXX": {
+      "type_name": "LAYER10000XXXX",
+      "description": "LAYER10000XXXX struct for LAYER10000XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "MANAGEDSERVICE0006XXXX": {
+      "type_name": "MANAGEDSERVICE0006XXXX",
+      "description": "MANAGEDSERVICE0006XXXX struct for MANAGEDSERVICE0006XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "METROCONNECT0012XXXX": {
+      "type_name": "METROCONNECT0012XXXX",
+      "description": "METROCONNECT0012XXXX struct for METROCONNECT0012XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "NETWORK0001XXXX": {
+      "type_name": "NETWORK0001XXXX",
+      "description": "NETWORK0001XXXX struct for NETWORK0001XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "Note": {
+      "type_name": "Note",
+      "description": "Note struct for Note",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "File(s) attached to the ticket. e.g. picture of broken device, scanned copy of bill or charge. To learn about including attachments in your request, see POST Attachments API.",
+          "json_tag": "attachments"
+        },
+        "Author": {
+          "name": "Author",
+          "description": "Username or system name that created the note.",
+          "json_tag": "author"
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "The date and time the note was created.",
+          "json_tag": "createdDateTime"
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Identifier of the note",
+          "json_tag": "id"
+        },
+        "ReferenceId": {
+          "name": "ReferenceId",
+          "description": "Reference identification related to troubleshooting activity.",
+          "json_tag": "referenceId"
+        },
+        "Text": {
+          "name": "Text",
+          "description": "The text of the note",
+          "json_tag": "text"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "NoteRequest": {
+      "type_name": "NoteRequest",
+      "description": "NoteRequest Additional notes about a given entity.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "File(s) attached to the ticket. e.g. picture of broken device, scanned copy of bill or charge. To learn about including attachments in your request, see POST Attachments API.",
+          "json_tag": "attachments"
+        },
+        "ReferenceId": {
+          "name": "ReferenceId",
+          "description": "Reference identification related to troubleshooting activity.",
+          "json_tag": "referenceId"
+        },
+        "Text": {
+          "name": "Text",
+          "description": "The text of the note.",
+          "json_tag": "text"
+        }
+      }
+    },
+    "NullableAttachment": {
+      "type_name": "NullableAttachment",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBILLING0010XXXX": {
+      "type_name": "NullableBILLING0010XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCOMMONREQUESTCODE00000008": {
+      "type_name": "NullableCOMMONREQUESTCODE00000008",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCOMMONREQUESTCODE00000008Availability": {
+      "type_name": "NullableCOMMONREQUESTCODE00000008Availability",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactRequestNonRegisteredUser": {
+      "type_name": "NullableContactRequestNonRegisteredUser",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactRequestNonRegisteredUserType": {
+      "type_name": "NullableContactRequestNonRegisteredUserType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactRequestRegisteredUser": {
+      "type_name": "NullableContactRequestRegisteredUser",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactRequestRegisteredUserType": {
+      "type_name": "NullableContactRequestRegisteredUserType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactRequestRegisteredUserUpdate": {
+      "type_name": "NullableContactRequestRegisteredUserUpdate",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactRequestRegisteredUserUpdateType": {
+      "type_name": "NullableContactRequestRegisteredUserUpdateType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContacts": {
+      "type_name": "NullableContacts",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactsDetails": {
+      "type_name": "NullableContactsDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactsDetailsType": {
+      "type_name": "NullableContactsDetailsType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactsRequestDetails": {
+      "type_name": "NullableContactsRequestDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactsRequestDetailsType": {
+      "type_name": "NullableContactsRequestDetailsType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactsType": {
+      "type_name": "NullableContactsType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableENVIRONMENT0003XXXX": {
+      "type_name": "NullableENVIRONMENT0003XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorDetails": {
+      "type_name": "NullableErrorDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableHARDWARE0004XXXX": {
+      "type_name": "NullableHARDWARE0004XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableLAYER10000XXXX": {
+      "type_name": "NullableLAYER10000XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableMANAGEDSERVICE0006XXXX": {
+      "type_name": "NullableMANAGEDSERVICE0006XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableMETROCONNECT0012XXXX": {
+      "type_name": "NullableMETROCONNECT0012XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableNETWORK0001XXXX": {
+      "type_name": "NullableNETWORK0001XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableNote": {
+      "type_name": "NullableNote",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableNoteRequest": {
+      "type_name": "NullableNoteRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableNoteType": {
+      "type_name": "NullableNoteType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePOWER0002XXXX": {
+      "type_name": "NullablePOWER0002XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableResolutions": {
+      "type_name": "NullableResolutions",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSECURITY0005XXXX": {
+      "type_name": "NullableSECURITY0005XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSMARTKEY0008XXXX": {
+      "type_name": "NullableSMARTKEY0008XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSMARTVIEW0007XXXX": {
+      "type_name": "NullableSMARTVIEW0007XXXX",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTIMEZONELIST": {
+      "type_name": "NullableTIMEZONELIST",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTickets": {
+      "type_name": "NullableTickets",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsCancel": {
+      "type_name": "NullableTicketsCancel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsCreate": {
+      "type_name": "NullableTicketsCreate",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsCreateCode": {
+      "type_name": "NullableTicketsCreateCode",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsCreateContactsInner": {
+      "type_name": "NullableTicketsCreateContactsInner",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsDetails": {
+      "type_name": "NullableTicketsDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsModify": {
+      "type_name": "NullableTicketsModify",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTicketsStatus": {
+      "type_name": "NullableTicketsStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "POWER0002XXXX": {
+      "type_name": "POWER0002XXXX",
+      "description": "POWER0002XXXX struct for POWER0002XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "Resolutions": {
+      "type_name": "Resolutions",
+      "description": "Resolutions Resolution events.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": "type of description.",
+          "json_tag": "description"
+        },
+        "Hours": {
+          "name": "Hours",
+          "description": "hours",
+          "json_tag": "hours"
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Identifier of an activity.",
+          "json_tag": "id"
+        },
+        "Price": {
+          "name": "Price",
+          "description": "charges.",
+          "json_tag": "price"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "type of event.",
+          "json_tag": "type"
+        }
+      }
+    },
+    "SECURITY0005XXXX": {
+      "type_name": "SECURITY0005XXXX",
+      "description": "SECURITY0005XXXX struct for SECURITY0005XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "SMARTKEY0008XXXX": {
+      "type_name": "SMARTKEY0008XXXX",
+      "description": "SMARTKEY0008XXXX Provide SmartKey Tickets product specific details to support faster trouble resolution.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "PurchaseOrderNumber": {
+          "name": "PurchaseOrderNumber",
+          "description": "Purchase order number",
+          "json_tag": "purchaseOrderNumber"
+        }
+      }
+    },
+    "SMARTVIEW0007XXXX": {
+      "type_name": "SMARTVIEW0007XXXX",
+      "description": "SMARTVIEW0007XXXX struct for SMARTVIEW0007XXXX",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "CallFromCage": {
+          "name": "CallFromCage",
+          "description": "Requirement for the IBX technician to call the technical contact from the cage. If true, IBX technician will call the technical contact from the cage.",
+          "json_tag": "callFromCage"
+        },
+        "SubmarineEngineerRequired": {
+          "name": "SubmarineEngineerRequired",
+          "description": "Requirement for submarine cable station engineering support.",
+          "json_tag": "submarineEngineerRequired"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "Tickets": {
+      "type_name": "Tickets",
+      "description": "Tickets A ticket is a record of an issue in a ticket management system.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "File(s) attached to the ticket",
+          "json_tag": "attachments"
+        },
+        "Category": {
+          "name": "Category",
+          "description": "Tickets Category.",
+          "json_tag": "category"
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "List of persons who will be contacted for this ticket.",
+          "json_tag": "contacts"
+        },
+        "CustomerReferenceId": {
+          "name": "CustomerReferenceId",
+          "description": "Customer Reference Number / External Reference Number.",
+          "json_tag": "customerReferenceId"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the trouble or issue.",
+          "json_tag": "description"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "Id": {
+          "name": "Id",
+          "description": "Unique identifier of the ticket.",
+          "json_tag": "id"
+        },
+        "Notes": {
+          "name": "Notes",
+          "description": "The note(s) that are associated to the ticket.",
+          "json_tag": "notes"
+        },
+        "OccurredDateTime": {
+          "name": "OccurredDateTime",
+          "description": "Date and time the issue occurred.",
+          "json_tag": "occurredDateTime"
+        },
+        "PrimaryId": {
+          "name": "PrimaryId",
+          "description": "Primary reference identifier associated with the troubled asset, such as cage identifier.",
+          "json_tag": "primaryId"
+        },
+        "ResolutionDateTime": {
+          "name": "ResolutionDateTime",
+          "description": "The resolution date and time",
+          "json_tag": "resolutionDateTime"
+        },
+        "Resolutions": {
+          "name": "Resolutions",
+          "description": "Resolution Details.",
+          "json_tag": "resolutions"
+        },
+        "SecondaryId": {
+          "name": "SecondaryId",
+          "description": "Secondary reference identifier associated with the troubled asset.",
+          "json_tag": "secondaryId"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "SubCategory": {
+          "name": "SubCategory",
+          "description": "Tickets Sub Category.",
+          "json_tag": "subCategory"
+        }
+      }
+    },
+    "TicketsCancel": {
+      "type_name": "TicketsCancel",
+      "description": "TicketsCancel Cancelling a ticket",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "File(s) attached to the ticket. e.g. picture of broken device, scanned copy of bill or charge. To learn about including attachments in your request, see POST Attachments API.",
+          "json_tag": "attachments"
+        },
+        "Reason": {
+          "name": "Reason",
+          "description": "Description of the trouble or issue.",
+          "json_tag": "reason"
+        }
+      }
+    },
+    "TicketsCreate": {
+      "type_name": "TicketsCreate",
+      "description": "TicketsCreate A ticket is a record of an issue in a ticket management system.",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Attachments": {
+          "name": "Attachments",
+          "description": "File(s) attached to the ticket. e.g. picture of broken device, scanned copy of bill or charge. To learn about including attachments in your request, see POST Attachments API.",
+          "json_tag": "attachments"
+        },
+        "Code": {
+          "name": "Code",
+          "description": "",
+          "json_tag": "code"
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "List of persons who will be contacted for this ticket.",
+          "json_tag": "contacts"
+        },
+        "CustomerReferenceId": {
+          "name": "CustomerReferenceId",
+          "description": "Customer Reference Number / External Reference Number.",
+          "json_tag": "customerReferenceId"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the trouble or issue.",
+          "json_tag": "description"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "OccurredDateTime": {
+          "name": "OccurredDateTime",
+          "description": "Date and time the issue occurred.",
+          "json_tag": "occurredDateTime"
+        },
+        "PrimaryId": {
+          "name": "PrimaryId",
+          "description": "Primary reference identifier.",
+          "json_tag": "primaryId"
+        },
+        "SecondaryId": {
+          "name": "SecondaryId",
+          "description": "Secondary reference identifier",
+          "json_tag": "secondaryId"
+        }
+      }
+    },
+    "TicketsCreateContactsInner": {
+      "type_name": "TicketsCreateContactsInner",
+      "description": "TicketsCreateContactsInner - struct for TicketsCreateContactsInner",
+      "fields": {
+        "ContactRequestNonRegisteredUser": {
+          "name": "ContactRequestNonRegisteredUser",
+          "description": ""
+        },
+        "ContactRequestRegisteredUser": {
+          "name": "ContactRequestRegisteredUser",
+          "description": ""
+        }
+      }
+    },
+    "TicketsDetails": {
+      "type_name": "TicketsDetails",
+      "description": "TicketsDetails List of additional details or requirements to support ticket resolution, depending on the trouble category you are facing.",
+      "fields": {
+        "BILLING0010XXXX": {
+          "name": "BILLING0010XXXX",
+          "description": ""
+        },
+        "ENVIRONMENT0003XXXX": {
+          "name": "ENVIRONMENT0003XXXX",
+          "description": ""
+        },
+        "HARDWARE0004XXXX": {
+          "name": "HARDWARE0004XXXX",
+          "description": ""
+        },
+        "LAYER10000XXXX": {
+          "name": "LAYER10000XXXX",
+          "description": ""
+        },
+        "MANAGEDSERVICE0006XXXX": {
+          "name": "MANAGEDSERVICE0006XXXX",
+          "description": ""
+        },
+        "METROCONNECT0012XXXX": {
+          "name": "METROCONNECT0012XXXX",
+          "description": ""
+        },
+        "NETWORK0001XXXX": {
+          "name": "NETWORK0001XXXX",
+          "description": ""
+        },
+        "POWER0002XXXX": {
+          "name": "POWER0002XXXX",
+          "description": ""
+        },
+        "SECURITY0005XXXX": {
+          "name": "SECURITY0005XXXX",
+          "description": ""
+        },
+        "SMARTKEY0008XXXX": {
+          "name": "SMARTKEY0008XXXX",
+          "description": ""
+        },
+        "SMARTVIEW0007XXXX": {
+          "name": "SMARTVIEW0007XXXX",
+          "description": ""
+        }
+      }
+    },
+    "TicketsModify": {
+      "type_name": "TicketsModify",
+      "description": "TicketsModify Modifying a ticket",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "List of persons who will be contacted for this ticket.",
+          "json_tag": "contacts"
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

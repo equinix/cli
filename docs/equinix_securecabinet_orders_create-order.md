@@ -16,6 +16,7 @@ equinix securecabinet orders create-order [flags]
 
 ```
   -h, --help[=true|false]                                                     help for create-order
+      --idempotency-key string                                                idempotency-key field
       --order-create-request-account-number string                            Identifier of a billing account, with permission to order colocation products.
       --order-create-request-additional-properties string                     order-create-request-additional-properties (JSON)
       --order-create-request-contract-term string                             order-create-request-contract-term

@@ -1,15 +1,12 @@
 ## equinix fabric application-links get-attached-app-processor
 
-Execute get-attached-app-processor operation
+Get attached App Processor for App Link
 
 ### Synopsis
 
-Execute the get-attached-app-processor operation on this service.
+This API provides ability to get an App Processor attached to an App Link.
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric application-links get-attached-app-processor [flags]
@@ -18,10 +15,10 @@ equinix fabric application-links get-attached-app-processor [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for get-attached-app-processor
-      --param-1 string      param-1 (required)
-      --param-2 string      param-2 (required)
-      --request string      JSON payload for request body fields
+      --app-link-id string        App Link UUID (required)
+      --app-processor-id string   App Processor UUID (required)
+  -h, --help[=true|false]         help for get-attached-app-processor
+      --request string            JSON payload for request body fields
 ```
 
 ### Options inherited from parent commands

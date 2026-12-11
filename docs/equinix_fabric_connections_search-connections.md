@@ -1,6 +1,6 @@
 ## equinix fabric connections search-connections
 
-Search connections
+Search Connections
 
 ### Synopsis
 

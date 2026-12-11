@@ -1,10 +1,10 @@
 ## equinix fabric application-subscriptions update-app-subscription-by-uuid
 
-Update App Subscription
+Update Subscription
 
 ### Synopsis
 
-This API provides capability to update user's App Subscription
+This API provides capability to update user's Subscription
 
 Use --request flag to provide optional JSON payload fields.
 

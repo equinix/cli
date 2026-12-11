@@ -1,6 +1,6 @@
 ## equinix fabric cloud-routers create-cloud-router-command
 
-Initiate Command
+Create Command
 
 ### Synopsis
 

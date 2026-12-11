@@ -1,6 +1,6 @@
 ## equinix fabric route-filter-rules get-route-filter-rule-by-uuid
 
-Get Route Filter Rule By UUID
+Get Route Filter Rule by ID
 
 ### Synopsis
 

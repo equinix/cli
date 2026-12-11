@@ -1,6 +1,6 @@
 ## equinix fabric stream-alert-rules delete-stream-alert-rule-by-uuid
 
-Delete Stream Alert Rules
+Delete Stream Alert Rule
 
 ### Synopsis
 

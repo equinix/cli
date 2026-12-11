@@ -1,15 +1,12 @@
 ## equinix fabric streams delete-stream-device
 
-Execute delete-stream-device operation
+Detach Network Edge Device
 
 ### Synopsis
 
-Execute the delete-stream-device operation on this service.
+This API provides capability to detach a Network Edge Device and all of its interfaces from a stream
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric streams delete-stream-device [flags]
@@ -18,9 +15,10 @@ equinix fabric streams delete-stream-device [flags]
 ### Options
 
 ```
+      --device-id string    Network Edge Device UUID (required)
   -h, --help[=true|false]   help for delete-stream-device
       --request string      JSON payload for request body fields
-      --stream-id string    stream-id (required)
+      --stream-id string    Stream UUID (required)
 ```
 
 ### Options inherited from parent commands

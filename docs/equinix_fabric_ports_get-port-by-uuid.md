@@ -1,10 +1,10 @@
 ## equinix fabric ports get-port-by-uuid
 
-Get Port by uuid
+Get Port by ID
 
 ### Synopsis
 
-Get Port By uuid returns details of assigned and available Equinix Fabric port for the specified user credentials. The metro code attribute in the response shows the origin of the proposed connection.
+Get Port by ID returns details of assigned and available Equinix Fabric port for the specified user credentials. The metro code attribute in the response shows the origin of the proposed connection
 
 Use --request flag to provide optional JSON payload fields.
 

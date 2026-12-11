@@ -1,10 +1,10 @@
 ## equinix fabric application-domains get-app-domain-by-uuid
 
-Get App Domain
+Get Domain
 
 ### Synopsis
 
-This API provides capability to retrieve user's App Domain
+This API provides capability to retrieve user's Domain
 
 Use --request flag to provide optional JSON payload fields.
 

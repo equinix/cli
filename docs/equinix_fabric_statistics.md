@@ -23,6 +23,6 @@ Commands for managing statistics resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric statistics get-connection-stats-by-port-uuid](equinix_fabric_statistics_get-connection-stats-by-port-uuid.md)	 - Get Stats by uuid **(DEPRECATED)**
-* [equinix fabric statistics get-port-stats-by-port-uuid](equinix_fabric_statistics_get-port-stats-by-port-uuid.md)	 - Get Stats by uuid **(DEPRECATED)**
+* [equinix fabric statistics get-connection-stats-by-port-uuid](equinix_fabric_statistics_get-connection-stats-by-port-uuid.md)	 - Get Stats by ID (DEPRECATED)
+* [equinix fabric statistics get-port-stats-by-port-uuid](equinix_fabric_statistics_get-port-stats-by-port-uuid.md)	 - Get Stats by ID (DEPRECATED)
 

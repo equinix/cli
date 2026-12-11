@@ -1,6 +1,6 @@
 ## equinix fabric internet-access-services get-eia-service
 
-Retrieve Internet Access Service by UUID
+Get Internet Access Service by ID
 
 ### Synopsis
 

@@ -1,6 +1,6 @@
 ## equinix fabric application-services search-app-services
 
-Search App Services
+Search Services
 
 ### Synopsis
 

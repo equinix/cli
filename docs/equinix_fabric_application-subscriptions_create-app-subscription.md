@@ -1,10 +1,10 @@
 ## equinix fabric application-subscriptions create-app-subscription
 
-Create App Subscription
+Create Subscription
 
 ### Synopsis
 
-This API provides capability to create user's App Subscription
+This API provides capability to create user's Subscription
 
 Use --request flag to provide optional JSON payload fields.
 

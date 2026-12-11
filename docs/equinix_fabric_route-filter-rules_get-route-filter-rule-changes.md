@@ -1,6 +1,6 @@
 ## equinix fabric route-filter-rules get-route-filter-rule-changes
 
-Get All Changes
+Get Route Filter Rule Changes
 
 ### Synopsis
 

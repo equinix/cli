@@ -4,7 +4,7 @@ Get All Ports
 
 ### Synopsis
 
-Get All Ports returns details of all assigned and available ports for the specified user credentials. The metro attribute in the response shows the origin of the proposed connection.
+Get All Ports returns details of all assigned and available ports for the specified user credentials. The metro attribute in the response shows the origin of the proposed connection
 
 Use --request flag to provide optional JSON payload fields.
 

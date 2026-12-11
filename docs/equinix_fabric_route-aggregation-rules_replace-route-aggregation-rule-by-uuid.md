@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules replace-route-aggregation-rule-by-uuid
 
-ReplaceRARule
+Replace Route Aggregation Rule
 
 ### Synopsis
 

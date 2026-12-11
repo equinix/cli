@@ -1,6 +1,6 @@
 ## equinix fabric stream-alert-rules create-stream-alert-rules
 
-Create Stream Alert Rules
+Create Stream Alert Rule
 
 ### Synopsis
 

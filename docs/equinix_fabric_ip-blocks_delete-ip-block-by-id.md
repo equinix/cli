@@ -1,6 +1,6 @@
 ## equinix fabric ip-blocks delete-ip-block-by-id
 
-Delete IP Block by UUID
+Delete IP Block by ID
 
 ### Synopsis
 

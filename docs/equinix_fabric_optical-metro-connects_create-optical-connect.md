@@ -22,6 +22,7 @@ equinix fabric optical-metro-connects create-optical-connect [flags]
       --optical-connect-post-request-account-account-number int                Account number
       --optical-connect-post-request-account-additional-properties string      optical-connect-post-request-account-additional-properties (JSON)
       --optical-connect-post-request-account-global-cust-id string             Account name
+                                                                               Deprecated
       --optical-connect-post-request-account-global-org-id string              Global organization identifier
       --optical-connect-post-request-account-global-organization-name string   Global organization name
       --optical-connect-post-request-account-org-id int                        Customer organization identifier

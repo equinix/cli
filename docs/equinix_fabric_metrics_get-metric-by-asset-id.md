@@ -1,10 +1,10 @@
 ## equinix fabric metrics get-metric-by-asset-id
 
-Get Metrics by Asset Id
+Get Metrics by Asset Id (Deprecated)
 
 ### Synopsis
 
-This API provides capability to retrieve Metrics of an asset id
+This API provides capability to retrieve Metrics of an asset id Deprecated
 
 Use --request flag to provide optional JSON payload fields.
 

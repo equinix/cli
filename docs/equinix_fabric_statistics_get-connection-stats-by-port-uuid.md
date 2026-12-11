@@ -1,6 +1,6 @@
 ## equinix fabric statistics get-connection-stats-by-port-uuid
 
-Get Stats by uuid **(DEPRECATED)**
+Get Stats by ID (DEPRECATED)
 
 ### Synopsis
 

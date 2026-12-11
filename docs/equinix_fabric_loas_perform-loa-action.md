@@ -1,6 +1,6 @@
 ## equinix fabric loas perform-loa-action
 
-Loa Actions
+Create LOA Action
 
 ### Synopsis
 

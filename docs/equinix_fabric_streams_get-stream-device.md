@@ -1,15 +1,12 @@
 ## equinix fabric streams get-stream-device
 
-Execute get-stream-device operation
+Get Network Edge Device
 
 ### Synopsis
 
-Execute the get-stream-device operation on this service.
+This API provides capability to get a Network Edge Device and its interfaces attached to a stream
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric streams get-stream-device [flags]
@@ -18,9 +15,10 @@ equinix fabric streams get-stream-device [flags]
 ### Options
 
 ```
+      --device-id string    Network Edge Device UUID (required)
   -h, --help[=true|false]   help for get-stream-device
       --request string      JSON payload for request body fields
-      --stream-id string    stream-id (required)
+      --stream-id string    Stream UUID (required)
 ```
 
 ### Options inherited from parent commands

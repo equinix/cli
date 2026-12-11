@@ -3,7 +3,7 @@ module github.com/equinix/cli
 go 1.26.0
 
 require (
-	github.com/equinix/equinix-sdk-go v0.69.0
+	github.com/equinix/equinix-sdk-go v0.71.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0

@@ -29,6 +29,6 @@ Commands for managing networks resources in the API
 * [equinix fabric networks get-network-by-uuid](equinix_fabric_networks_get-network-by-uuid.md)	 - Get Network By ID
 * [equinix fabric networks get-network-change-by-uuid](equinix_fabric_networks_get-network-change-by-uuid.md)	 - Get Change By ID
 * [equinix fabric networks get-network-changes](equinix_fabric_networks_get-network-changes.md)	 - Get Network Changes
-* [equinix fabric networks search-networks](equinix_fabric_networks_search-networks.md)	 - Search Network
+* [equinix fabric networks search-networks](equinix_fabric_networks_search-networks.md)	 - Search Networks
 * [equinix fabric networks update-network-by-uuid](equinix_fabric_networks_update-network-by-uuid.md)	 - Update Network By ID
 

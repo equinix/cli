@@ -1,6 +1,6 @@
 ## equinix fabric stream-alert-rules update-stream-alert-rule-by-uuid
 
-Update Stream Alert Rules
+Update Stream Alert Rule
 
 ### Synopsis
 

@@ -1,10 +1,10 @@
 ## equinix fabric application-services get-app-service-by-uuid
 
-Get App Service
+Get Service
 
 ### Synopsis
 
-This API provides capability to retrieve user's App Service
+This API provides capability to retrieve user's Service
 
 Use --request flag to provide optional JSON payload fields.
 

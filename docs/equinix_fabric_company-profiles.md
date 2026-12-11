@@ -31,7 +31,7 @@ Commands for managing company-profiles resources in the API
 * [equinix fabric company-profiles detach-private-service-from-profile](equinix_fabric_company-profiles_detach-private-service-from-profile.md)	 - Detach Private Service
 * [equinix fabric company-profiles detach-service-profile-from-profile](equinix_fabric_company-profiles_detach-service-profile-from-profile.md)	 - Detach Service Profile
 * [equinix fabric company-profiles detach-tag-from-profile](equinix_fabric_company-profiles_detach-tag-from-profile.md)	 - Detach Tag
-* [equinix fabric company-profiles get-company-profile](equinix_fabric_company-profiles_get-company-profile.md)	 - Get Company Profile by UUID
+* [equinix fabric company-profiles get-company-profile](equinix_fabric_company-profiles_get-company-profile.md)	 - Get Company Profile by ID
 * [equinix fabric company-profiles get-company-profile-private-services](equinix_fabric_company-profiles_get-company-profile-private-services.md)	 - Get Private Services
 * [equinix fabric company-profiles get-company-profile-service-profiles](equinix_fabric_company-profiles_get-company-profile-service-profiles.md)	 - Get Service Profiles
 * [equinix fabric company-profiles get-tags](equinix_fabric_company-profiles_get-tags.md)	 - Get Tags

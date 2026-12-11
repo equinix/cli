@@ -1,6 +1,6 @@
 ## equinix fabric connections update-connection-by-uuid
 
-Update by ID
+Update Connection by ID
 
 ### Synopsis
 

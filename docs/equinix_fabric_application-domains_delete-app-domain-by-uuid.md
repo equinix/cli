@@ -1,10 +1,10 @@
 ## equinix fabric application-domains delete-app-domain-by-uuid
 
-Delete App Domain
+Delete Domain
 
 ### Synopsis
 
-This API provides capability to delete user's App Domain
+This API provides capability to delete user's Domain
 
 Use --request flag to provide optional JSON payload fields.
 

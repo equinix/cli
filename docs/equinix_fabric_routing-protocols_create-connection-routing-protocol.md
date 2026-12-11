@@ -1,6 +1,6 @@
 ## equinix fabric routing-protocols create-connection-routing-protocol
 
-Create Protocol
+Create Routing Protocol
 
 ### Synopsis
 

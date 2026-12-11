@@ -29,7 +29,7 @@ Commands for managing loas resources in the API
 * [equinix fabric loas get-loa-by-uuid](equinix_fabric_loas_get-loa-by-uuid.md)	 - Get Loa
 * [equinix fabric loas get-loa-consumers-by-loa-id](equinix_fabric_loas_get-loa-consumers-by-loa-id.md)	 - Get Loa Consumers
 * [equinix fabric loas get-loa-notes-by-uuid](equinix_fabric_loas_get-loa-notes-by-uuid.md)	 - Get Loa Notes
-* [equinix fabric loas perform-loa-action](equinix_fabric_loas_perform-loa-action.md)	 - Loa Actions
+* [equinix fabric loas perform-loa-action](equinix_fabric_loas_perform-loa-action.md)	 - Create LOA Action
 * [equinix fabric loas search-loa](equinix_fabric_loas_search-loa.md)	 - Search Loas
 * [equinix fabric loas search-loa-action](equinix_fabric_loas_search-loa-action.md)	 - Search Loa Actions
 * [equinix fabric loas update-loa-by-uuid](equinix_fabric_loas_update-loa-by-uuid.md)	 - Update Loa

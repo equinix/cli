@@ -1,6 +1,6 @@
 ## equinix fabric route-filters get-route-filter-by-uuid
 
-Get Route Filter By UUID
+Get Route Filter by ID
 
 ### Synopsis
 

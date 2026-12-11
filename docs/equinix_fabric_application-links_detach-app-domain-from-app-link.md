@@ -1,6 +1,6 @@
 ## equinix fabric application-links detach-app-domain-from-app-link
 
-Detach App Domain from App Link
+Detach Domain from Link
 
 ### Synopsis
 

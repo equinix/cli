@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules create-route-aggregation-rule
 
-Create RARule
+Create Route Aggregation Rule
 
 ### Synopsis
 

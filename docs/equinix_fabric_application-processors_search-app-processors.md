@@ -1,15 +1,12 @@
 ## equinix fabric application-processors search-app-processors
 
-Execute search-app-processors operation
+Search Processors
 
 ### Synopsis
 
-Execute the search-app-processors operation on this service.
+The API provides capability to get list of user's App Processors using search criteria, including optional filtering, pagination and sorting
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric application-processors search-app-processors [flags]

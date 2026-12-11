@@ -1,6 +1,6 @@
 ## equinix fabric service-tokens create-service-token-action
 
-ServiceToken Actions
+Create Service Token Action
 
 ### Synopsis
 

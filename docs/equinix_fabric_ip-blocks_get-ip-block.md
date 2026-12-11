@@ -1,6 +1,6 @@
 ## equinix fabric ip-blocks get-ip-block
 
-Retrieve IP Block by UUID
+Retrieve IP Block by ID
 
 ### Synopsis
 

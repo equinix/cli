@@ -1,10 +1,10 @@
 ## equinix fabric application-subscriptions delete-app-subscription-by-uuid
 
-Delete App Subscription
+Delete Subscription
 
 ### Synopsis
 
-This API provides capability to delete user's App Subscription
+This API provides capability to delete user's Subscription
 
 Use --request flag to provide optional JSON payload fields.
 

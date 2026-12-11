@@ -1,6 +1,6 @@
 ## equinix fabric connections delete-connection-by-uuid
 
-Delete by ID
+Delete Connection by ID
 
 ### Synopsis
 

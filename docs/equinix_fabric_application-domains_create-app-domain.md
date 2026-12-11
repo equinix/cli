@@ -1,6 +1,6 @@
 ## equinix fabric application-domains create-app-domain
 
-Create App Domain
+Create Domain
 
 ### Synopsis
 

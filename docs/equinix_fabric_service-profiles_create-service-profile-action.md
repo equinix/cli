@@ -1,6 +1,6 @@
 ## equinix fabric service-profiles create-service-profile-action
 
-Profile Actions
+Create Service Profile Action
 
 ### Synopsis
 

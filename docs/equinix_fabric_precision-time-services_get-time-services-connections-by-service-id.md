@@ -1,15 +1,12 @@
 ## equinix fabric precision-time-services get-time-services-connections-by-service-id
 
-Execute get-time-services-connections-by-service-id operation
+Get Connection Links
 
 ### Synopsis
 
-Execute the get-time-services-connections-by-service-id operation on this service.
+The API provides capability to get prevision timing service's details
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric precision-time-services get-time-services-connections-by-service-id [flags]
@@ -18,9 +15,9 @@ equinix fabric precision-time-services get-time-services-connections-by-service-
 ### Options
 
 ```
-      --connection-id string   connection-id (required)
-  -h, --help[=true|false]      help for get-time-services-connections-by-service-id
-      --request string         JSON payload for request body fields
+  -h, --help[=true|false]   help for get-time-services-connections-by-service-id
+      --request string      JSON payload for request body fields
+      --service-id string   Service UUID (required)
 ```
 
 ### Options inherited from parent commands

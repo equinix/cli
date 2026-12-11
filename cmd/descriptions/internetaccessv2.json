@@ -1,0 +1,4847 @@
+{
+  "services": {
+    "eia-service": {
+      "service_name": "eia-service",
+      "service_description": "",
+      "methods": {
+        "CreateEquinixInternetAccessv2": {
+          "short_description": "Creates Equinix Internet Access Service",
+          "long_description": "By passing in the appropriate options, you can create Equinix Internet Access Service product. The entire request either succeeds or fails. In case of failure all the changes in the system are rolled back, so the system gets back to its stated before submitting the request",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "CreateEquinixInternetAccessv2Execute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "DeleteEquinixInternetAccess": {
+          "short_description": "Deletes Equinix Internet Access Service",
+          "long_description": "Delete Equinix Internet Access product by passing the id of the service. The entire request either succeeds or fails. \u003cfont color=\"red\"\u003e\u003csup color=\"red\"\u003eBeta\u003c/sup\u003e\u003c/font\u003e",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "serviceId",
+              "description": "Service identifier"
+            }
+          ]
+        },
+        "DeleteEquinixInternetAccessExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "GetEquinixInternetAccessServiceDetails": {
+          "short_description": "Get Equinix Internet Access Service details",
+          "long_description": "Get Equinix Internet Access Service details. \u003cfont color=\"red\"\u003e\u003csup color=\"red\"\u003eBeta\u003c/sup\u003e\u003c/font\u003e",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "serviceId",
+              "description": "Service identifier"
+            }
+          ]
+        },
+        "GetEquinixInternetAccessServiceDetailsExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "GetEquinixInternetAccessServices": {
+          "short_description": "Get Equinix Internet Access Services",
+          "long_description": "Get Equinix Internet Access Services that match specified criteria. \u003cfont color=\"red\"\u003e\u003csup color=\"red\"\u003eBeta\u003c/sup\u003e\u003c/font\u003e",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GetEquinixInternetAccessServicesExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        },
+        "UpdateEquinixInternetAccess": {
+          "short_description": "Updates Equinix Internet Access Service",
+          "long_description": "# Updates properties of Equinix Internet Access",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            },
+            {
+              "name": "serviceId",
+              "description": "Service identifier"
+            }
+          ]
+        },
+        "UpdateEquinixInternetAccessExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiCreateEquinixInternetAccessv2Request": {
+          "type_name": "ApiCreateEquinixInternetAccessv2Request",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "serviceCreateRequest": {
+              "name": "serviceCreateRequest",
+              "description": ""
+            }
+          }
+        },
+        "ApiDeleteEquinixInternetAccessRequest": {
+          "type_name": "ApiDeleteEquinixInternetAccessRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "dryRun": {
+              "name": "dryRun",
+              "description": ""
+            },
+            "serviceId": {
+              "name": "serviceId",
+              "description": ""
+            }
+          }
+        },
+        "ApiGetEquinixInternetAccessServiceDetailsRequest": {
+          "type_name": "ApiGetEquinixInternetAccessServiceDetailsRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "serviceId": {
+              "name": "serviceId",
+              "description": ""
+            }
+          }
+        },
+        "ApiGetEquinixInternetAccessServicesRequest": {
+          "type_name": "ApiGetEquinixInternetAccessServicesRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "limit": {
+              "name": "limit",
+              "description": ""
+            },
+            "offset": {
+              "name": "offset",
+              "description": ""
+            },
+            "searchRequest": {
+              "name": "searchRequest",
+              "description": ""
+            },
+            "sort": {
+              "name": "sort",
+              "description": ""
+            }
+          }
+        },
+        "ApiUpdateEquinixInternetAccessRequest": {
+          "type_name": "ApiUpdateEquinixInternetAccessRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "changeOperationUpdate": {
+              "name": "changeOperationUpdate",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "dryRun": {
+              "name": "dryRun",
+              "description": ""
+            },
+            "serviceId": {
+              "name": "serviceId",
+              "description": ""
+            }
+          }
+        }
+      }
+    },
+    "product-availability": {
+      "service_name": "product-availability",
+      "service_description": "",
+      "methods": {
+        "GetIbxs": {
+          "short_description": "Returns IBXs where EIA is available",
+          "long_description": "Get IBXs",
+          "parameters": [
+            {
+              "name": "ctx",
+              "description": "for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background()."
+            }
+          ]
+        },
+        "GetIbxsExecute": {
+          "short_description": "Execute executes the request",
+          "long_description": ""
+        }
+      },
+      "types": {
+        "ApiGetIbxsRequest": {
+          "type_name": "ApiGetIbxsRequest",
+          "fields": {
+            "ApiService": {
+              "name": "ApiService",
+              "description": ""
+            },
+            "assetType": {
+              "name": "assetType",
+              "description": ""
+            },
+            "connectionAsideAccessPointType": {
+              "name": "connectionAsideAccessPointType",
+              "description": ""
+            },
+            "ctx": {
+              "name": "ctx",
+              "description": ""
+            },
+            "limit": {
+              "name": "limit",
+              "description": ""
+            },
+            "offset": {
+              "name": "offset",
+              "description": ""
+            },
+            "serviceConnectionType": {
+              "name": "serviceConnectionType",
+              "description": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "types": {
+    "APIClient": {
+      "type_name": "APIClient",
+      "description": "APIClient manages communication with the Equinix Internet Access API API v2.7.3\nIn most cases there should be only one, shared, APIClient.",
+      "fields": {
+        "EIAServiceApi": {
+          "name": "EIAServiceApi",
+          "description": ""
+        },
+        "ProductAvailabilityApi": {
+          "name": "ProductAvailabilityApi",
+          "description": ""
+        },
+        "cfg": {
+          "name": "cfg",
+          "description": ""
+        },
+        "common": {
+          "name": "common",
+          "description": "Reuse a single struct instead of allocating one for each service on the heap."
+        }
+      }
+    },
+    "APIKey": {
+      "type_name": "APIKey",
+      "description": "APIKey provides API key based authentication to a request passed via context using ContextAPIKey",
+      "fields": {
+        "Key": {
+          "name": "Key",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": ""
+        }
+      }
+    },
+    "APIResponse": {
+      "type_name": "APIResponse",
+      "description": "APIResponse stores the API response returned by the server.",
+      "fields": {
+        "Message": {
+          "name": "Message",
+          "description": "",
+          "json_tag": "message"
+        },
+        "Method": {
+          "name": "Method",
+          "description": "Method is the HTTP method used for the request.  This value is always\navailable, even if the embedded *http.Response is nil.",
+          "json_tag": "method"
+        },
+        "Operation": {
+          "name": "Operation",
+          "description": "Operation is the name of the OpenAPI operation.",
+          "json_tag": "operation"
+        },
+        "Payload": {
+          "name": "Payload",
+          "description": "Payload holds the contents of the response body (which may be nil or empty).\nThis is provided here as the raw response.Body() reader will have already\nbeen drained.",
+          "json_tag": "-"
+        },
+        "RequestURL": {
+          "name": "RequestURL",
+          "description": "RequestURL is the request URL. This value is always available, even if the\nembedded *http.Response is nil.",
+          "json_tag": "url"
+        }
+      }
+    },
+    "ASide": {
+      "type_name": "ASide",
+      "description": "ASide struct for ASide",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Service": {
+          "name": "Service",
+          "description": "",
+          "json_tag": "service"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ASideService": {
+      "type_name": "ASideService",
+      "description": "ASideService struct for ASideService",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "Account": {
+      "type_name": "Account",
+      "description": "Account struct for Account",
+      "fields": {
+        "AccountName": {
+          "name": "AccountName",
+          "description": "Name of account",
+          "json_tag": "accountName"
+        },
+        "AccountNumber": {
+          "name": "AccountNumber",
+          "description": "Account identifier",
+          "json_tag": "accountNumber"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Account URI",
+          "json_tag": "href"
+        },
+        "OrgId": {
+          "name": "OrgId",
+          "description": "Customer organization identifier",
+          "json_tag": "orgId"
+        },
+        "OrganizationName": {
+          "name": "OrganizationName",
+          "description": "Customer organization name",
+          "json_tag": "organizationName"
+        }
+      }
+    },
+    "AndQuery": {
+      "type_name": "AndQuery",
+      "description": "AndQuery struct for AndQuery",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Operator": {
+          "name": "Operator",
+          "description": "",
+          "json_tag": "operator"
+        },
+        "Property": {
+          "name": "Property",
+          "description": "",
+          "json_tag": "property"
+        },
+        "Values": {
+          "name": "Values",
+          "description": "",
+          "json_tag": "values"
+        }
+      }
+    },
+    "ApiCreateEquinixInternetAccessv2Request": {
+      "type_name": "ApiCreateEquinixInternetAccessv2Request",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "serviceCreateRequest": {
+          "name": "serviceCreateRequest",
+          "description": ""
+        }
+      }
+    },
+    "ApiDeleteEquinixInternetAccessRequest": {
+      "type_name": "ApiDeleteEquinixInternetAccessRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "dryRun": {
+          "name": "dryRun",
+          "description": ""
+        },
+        "serviceId": {
+          "name": "serviceId",
+          "description": ""
+        }
+      }
+    },
+    "ApiGetEquinixInternetAccessServiceDetailsRequest": {
+      "type_name": "ApiGetEquinixInternetAccessServiceDetailsRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "serviceId": {
+          "name": "serviceId",
+          "description": ""
+        }
+      }
+    },
+    "ApiGetEquinixInternetAccessServicesRequest": {
+      "type_name": "ApiGetEquinixInternetAccessServicesRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "limit": {
+          "name": "limit",
+          "description": ""
+        },
+        "offset": {
+          "name": "offset",
+          "description": ""
+        },
+        "searchRequest": {
+          "name": "searchRequest",
+          "description": ""
+        },
+        "sort": {
+          "name": "sort",
+          "description": ""
+        }
+      }
+    },
+    "ApiGetIbxsRequest": {
+      "type_name": "ApiGetIbxsRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "assetType": {
+          "name": "assetType",
+          "description": ""
+        },
+        "connectionAsideAccessPointType": {
+          "name": "connectionAsideAccessPointType",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "limit": {
+          "name": "limit",
+          "description": ""
+        },
+        "offset": {
+          "name": "offset",
+          "description": ""
+        },
+        "serviceConnectionType": {
+          "name": "serviceConnectionType",
+          "description": ""
+        }
+      }
+    },
+    "ApiUpdateEquinixInternetAccessRequest": {
+      "type_name": "ApiUpdateEquinixInternetAccessRequest",
+      "fields": {
+        "ApiService": {
+          "name": "ApiService",
+          "description": ""
+        },
+        "changeOperationUpdate": {
+          "name": "changeOperationUpdate",
+          "description": ""
+        },
+        "ctx": {
+          "name": "ctx",
+          "description": ""
+        },
+        "dryRun": {
+          "name": "dryRun",
+          "description": ""
+        },
+        "serviceId": {
+          "name": "serviceId",
+          "description": ""
+        }
+      }
+    },
+    "BasicAuth": {
+      "type_name": "BasicAuth",
+      "description": "BasicAuth provides basic http authentication to a request passed via context using ContextBasicAuth",
+      "fields": {
+        "Password": {
+          "name": "Password",
+          "description": "",
+          "json_tag": "password"
+        },
+        "UserName": {
+          "name": "UserName",
+          "description": "",
+          "json_tag": "userName"
+        }
+      }
+    },
+    "Change": {
+      "type_name": "Change",
+      "description": "Change - Current state of latest service change",
+      "fields": {
+        "ChangeApproved": {
+          "name": "ChangeApproved",
+          "description": ""
+        },
+        "ChangeCompleted": {
+          "name": "ChangeCompleted",
+          "description": ""
+        },
+        "ChangeFailed": {
+          "name": "ChangeFailed",
+          "description": ""
+        },
+        "ChangeRejected": {
+          "name": "ChangeRejected",
+          "description": ""
+        },
+        "ChangeRequested": {
+          "name": "ChangeRequested",
+          "description": ""
+        },
+        "ChangeSubmittedForApproval": {
+          "name": "ChangeSubmittedForApproval",
+          "description": ""
+        }
+      }
+    },
+    "ChangeApproved": {
+      "type_name": "ChangeApproved",
+      "description": "ChangeApproved struct for ChangeApproved",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeBase": {
+      "type_name": "ChangeBase",
+      "description": "ChangeBase struct for ChangeBase",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "Current outcome of the change flow. Allowed values: - REQUESTED - SUBMITTED_FOR_APPROVAL - APPROVED - REJECTED - COMPLETED - FAILED",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeCompleted": {
+      "type_name": "ChangeCompleted",
+      "description": "ChangeCompleted struct for ChangeCompleted",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeData": {
+      "type_name": "ChangeData",
+      "description": "ChangeData struct for ChangeData",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Request": {
+          "name": "Request",
+          "description": "",
+          "json_tag": "request"
+        },
+        "Service": {
+          "name": "Service",
+          "description": "",
+          "json_tag": "service"
+        }
+      }
+    },
+    "ChangeDataService": {
+      "type_name": "ChangeDataService",
+      "description": "ChangeDataService struct for ChangeDataService",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Service identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeFailed": {
+      "type_name": "ChangeFailed",
+      "description": "ChangeFailed struct for ChangeFailed",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeFailedData": {
+      "type_name": "ChangeFailedData",
+      "description": "ChangeFailedData struct for ChangeFailedData",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Errors": {
+          "name": "Errors",
+          "description": "List of Error Message",
+          "json_tag": "errors"
+        },
+        "Request": {
+          "name": "Request",
+          "description": "",
+          "json_tag": "request"
+        },
+        "Service": {
+          "name": "Service",
+          "description": "",
+          "json_tag": "service"
+        }
+      }
+    },
+    "ChangeLog": {
+      "type_name": "ChangeLog",
+      "description": "ChangeLog struct for ChangeLog",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedBy": {
+          "name": "CreatedBy",
+          "description": "Account number of the account used for object creation",
+          "json_tag": "createdBy"
+        },
+        "CreatedByEmail": {
+          "name": "CreatedByEmail",
+          "description": "E-mail of the account used for object creation",
+          "json_tag": "createdByEmail"
+        },
+        "CreatedByFullName": {
+          "name": "CreatedByFullName",
+          "description": "Full name of the account used for object creation",
+          "json_tag": "createdByFullName"
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Date and time of object creation",
+          "json_tag": "createdDateTime"
+        },
+        "DeletedBy": {
+          "name": "DeletedBy",
+          "description": "Account number of the account that updated the object last time",
+          "json_tag": "deletedBy"
+        },
+        "DeletedByEmail": {
+          "name": "DeletedByEmail",
+          "description": "E-mail of the account that updated the object last time",
+          "json_tag": "deletedByEmail"
+        },
+        "DeletedByFullName": {
+          "name": "DeletedByFullName",
+          "description": "Full name of the account that updated the object last time",
+          "json_tag": "deletedByFullName"
+        },
+        "DeletedDateTime": {
+          "name": "DeletedDateTime",
+          "description": "Date and time of the account that updated the object last time",
+          "json_tag": "deletedDateTime"
+        },
+        "UpdatedBy": {
+          "name": "UpdatedBy",
+          "description": "Account number of the account that updated the object last time",
+          "json_tag": "updatedBy"
+        },
+        "UpdatedByEmail": {
+          "name": "UpdatedByEmail",
+          "description": "E-mail of the account that updated the object last time",
+          "json_tag": "updatedByEmail"
+        },
+        "UpdatedByFullName": {
+          "name": "UpdatedByFullName",
+          "description": "Full name of the account that updated the object last time",
+          "json_tag": "updatedByFullName"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Date and time of the account that updated the object last time",
+          "json_tag": "updatedDateTime"
+        }
+      }
+    },
+    "ChangeOperationUpdate": {
+      "type_name": "ChangeOperationUpdate",
+      "description": "ChangeOperationUpdate Change operation data",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Op": {
+          "name": "Op",
+          "description": "Operation type. Allowed values: - replace - add - remove",
+          "json_tag": "op"
+        },
+        "Order": {
+          "name": "Order",
+          "description": "",
+          "json_tag": "order"
+        },
+        "Path": {
+          "name": "Path",
+          "description": "Path inside document leading to updated parameter. Allowed values: - /bandwidth - /routingProtocol/ipv4/customerRoutes[*] - /routingProtocol/ipv6/customerRoutes[*]",
+          "json_tag": "path"
+        },
+        "Value": {
+          "name": "Value",
+          "description": "New value for updated parameter.  Allowed value for PA is prefixLength, e.g. \\\"30\\\" Allowed value for PI is prefix with subnetSize. e.g. \\\"192.168.1.0/24\\\"",
+          "json_tag": "value"
+        }
+      }
+    },
+    "ChangeRejected": {
+      "type_name": "ChangeRejected",
+      "description": "ChangeRejected struct for ChangeRejected",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeRejectedData": {
+      "type_name": "ChangeRejectedData",
+      "description": "ChangeRejectedData struct for ChangeRejectedData",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "RejectionReason": {
+          "name": "RejectionReason",
+          "description": "",
+          "json_tag": "rejectionReason"
+        },
+        "Request": {
+          "name": "Request",
+          "description": "",
+          "json_tag": "request"
+        },
+        "Service": {
+          "name": "Service",
+          "description": "",
+          "json_tag": "service"
+        }
+      }
+    },
+    "ChangeRequested": {
+      "type_name": "ChangeRequested",
+      "description": "ChangeRequested struct for ChangeRequested",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ChangeSubmittedForApproval": {
+      "type_name": "ChangeSubmittedForApproval",
+      "description": "ChangeSubmittedForApproval struct for ChangeSubmittedForApproval",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CreatedDateTime": {
+          "name": "CreatedDateTime",
+          "description": "Set when change flow starts",
+          "json_tag": "createdDateTime"
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Information": {
+          "name": "Information",
+          "description": "Additional information",
+          "json_tag": "information"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UpdatedDateTime": {
+          "name": "UpdatedDateTime",
+          "description": "Set when change object is updated",
+          "json_tag": "updatedDateTime"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Uniquely identifies a change",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "Configuration": {
+      "type_name": "Configuration",
+      "description": "Configuration stores the configuration of the API client",
+      "fields": {
+        "Debug": {
+          "name": "Debug",
+          "description": "",
+          "json_tag": "debug"
+        },
+        "DefaultHeader": {
+          "name": "DefaultHeader",
+          "description": "",
+          "json_tag": "defaultHeader"
+        },
+        "HTTPClient": {
+          "name": "HTTPClient",
+          "description": ""
+        },
+        "Host": {
+          "name": "Host",
+          "description": "",
+          "json_tag": "host"
+        },
+        "OperationServers": {
+          "name": "OperationServers",
+          "description": ""
+        },
+        "Scheme": {
+          "name": "Scheme",
+          "description": "",
+          "json_tag": "scheme"
+        },
+        "Servers": {
+          "name": "Servers",
+          "description": ""
+        },
+        "UserAgent": {
+          "name": "UserAgent",
+          "description": "",
+          "json_tag": "userAgent"
+        }
+      }
+    },
+    "Connection": {
+      "type_name": "Connection",
+      "description": "Connection struct for Connection",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ConnectionReadModel": {
+      "type_name": "ConnectionReadModel",
+      "description": "ConnectionReadModel struct for ConnectionReadModel",
+      "fields": {
+        "ASide": {
+          "name": "ASide",
+          "description": "",
+          "json_tag": "aSide"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Connection URI",
+          "json_tag": "href"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ContactItem": {
+      "type_name": "ContactItem",
+      "description": "ContactItem struct for ContactItem",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Availability": {
+          "name": "Availability",
+          "description": "",
+          "json_tag": "availability"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "",
+          "json_tag": "details"
+        },
+        "FirstName": {
+          "name": "FirstName",
+          "description": "",
+          "json_tag": "firstName"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Account URI",
+          "json_tag": "href"
+        },
+        "LastName": {
+          "name": "LastName",
+          "description": "",
+          "json_tag": "lastName"
+        },
+        "Notes": {
+          "name": "Notes",
+          "description": "Describe any contact preferences",
+          "json_tag": "notes"
+        },
+        "RegisteredUser": {
+          "name": "RegisteredUser",
+          "description": "Identifies (e.g., contactId, userId, userKey) a registered user.",
+          "json_tag": "registeredUser"
+        },
+        "Timezone": {
+          "name": "Timezone",
+          "description": "",
+          "json_tag": "timezone"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ContactItemDetails": {
+      "type_name": "ContactItemDetails",
+      "description": "ContactItemDetails struct for ContactItemDetails",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Notes": {
+          "name": "Notes",
+          "description": "Contact additional info",
+          "json_tag": "notes"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Value": {
+          "name": "Value",
+          "description": "",
+          "json_tag": "value"
+        }
+      }
+    },
+    "CustomerRouteIpv4Request": {
+      "type_name": "CustomerRouteIpv4Request",
+      "description": "CustomerRouteIpv4Request struct for CustomerRouteIpv4Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "IpBlock": {
+          "name": "IpBlock",
+          "description": "",
+          "json_tag": "ipBlock"
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet prefix",
+          "json_tag": "prefix"
+        }
+      }
+    },
+    "CustomerRouteIpv6Request": {
+      "type_name": "CustomerRouteIpv6Request",
+      "description": "CustomerRouteIpv6Request struct for CustomerRouteIpv6Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "IpBlock": {
+          "name": "IpBlock",
+          "description": "",
+          "json_tag": "ipBlock"
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet prefix",
+          "json_tag": "prefix"
+        }
+      }
+    },
+    "DirectPeeringIpv4Request": {
+      "type_name": "DirectPeeringIpv4Request",
+      "description": "DirectPeeringIpv4Request struct for DirectPeeringIpv4Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Connection": {
+          "name": "Connection",
+          "description": "",
+          "json_tag": "connection"
+        },
+        "EquinixPeerIps": {
+          "name": "EquinixPeerIps",
+          "description": "Peering IP addresses in Version 4 (IPv4)",
+          "json_tag": "equinixPeerIps"
+        },
+        "EquinixVRRPIp": {
+          "name": "EquinixVRRPIp",
+          "description": "Virtual router group IP addresses in Version 4 (IPv4)",
+          "json_tag": "equinixVRRPIp"
+        }
+      }
+    },
+    "DirectPeeringIpv6Request": {
+      "type_name": "DirectPeeringIpv6Request",
+      "description": "DirectPeeringIpv6Request struct for DirectPeeringIpv6Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Connection": {
+          "name": "Connection",
+          "description": "",
+          "json_tag": "connection"
+        },
+        "EquinixPeerIps": {
+          "name": "EquinixPeerIps",
+          "description": "Peering IP addresses in Version 6 (IPv6)",
+          "json_tag": "equinixPeerIps"
+        },
+        "EquinixVRRPIp": {
+          "name": "EquinixVRRPIp",
+          "description": "Virtual router group IP addresses in Version 6 (IPv6)",
+          "json_tag": "equinixVRRPIp"
+        }
+      }
+    },
+    "DirectRoutingProtocolIpv4Request": {
+      "type_name": "DirectRoutingProtocolIpv4Request",
+      "description": "DirectRoutingProtocolIpv4Request struct for DirectRoutingProtocolIpv4Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CustomerRoutes": {
+          "name": "CustomerRoutes",
+          "description": "Collection of customer routes of IP Version 4 (IPv4)",
+          "json_tag": "customerRoutes"
+        },
+        "Peerings": {
+          "name": "Peerings",
+          "description": "",
+          "json_tag": "peerings"
+        }
+      }
+    },
+    "DirectRoutingProtocolIpv6Request": {
+      "type_name": "DirectRoutingProtocolIpv6Request",
+      "description": "DirectRoutingProtocolIpv6Request struct for DirectRoutingProtocolIpv6Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CustomerRoutes": {
+          "name": "CustomerRoutes",
+          "description": "Collection of customer routes of IP Version 6 (IPv6)",
+          "json_tag": "customerRoutes"
+        },
+        "Peerings": {
+          "name": "Peerings",
+          "description": "",
+          "json_tag": "peerings"
+        }
+      }
+    },
+    "Error": {
+      "type_name": "Error",
+      "description": "Error Error Response with details",
+      "fields": {
+        "AdditionalInfo": {
+          "name": "AdditionalInfo",
+          "description": "Collection of additional information",
+          "json_tag": "additionalInfo"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CorrelationId": {
+          "name": "CorrelationId",
+          "description": "Correlation ID identifying the request",
+          "json_tag": "correlationId"
+        },
+        "Details": {
+          "name": "Details",
+          "description": "Error details",
+          "json_tag": "details"
+        },
+        "ErrorCode": {
+          "name": "ErrorCode",
+          "description": "Error code",
+          "json_tag": "errorCode\" validate:\"regexp=^EQ-\\\\\\\\d{7}$"
+        },
+        "ErrorMessage": {
+          "name": "ErrorMessage",
+          "description": "Error message",
+          "json_tag": "errorMessage"
+        },
+        "Help": {
+          "name": "Help",
+          "description": "Link to the help information",
+          "json_tag": "help"
+        }
+      }
+    },
+    "ErrorAdditionalInfo": {
+      "type_name": "ErrorAdditionalInfo",
+      "description": "ErrorAdditionalInfo Additional info for error",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Property": {
+          "name": "Property",
+          "description": "Request property that caused the error",
+          "json_tag": "property"
+        },
+        "Reason": {
+          "name": "Reason",
+          "description": "Reason of the error",
+          "json_tag": "reason"
+        }
+      }
+    },
+    "Filter": {
+      "type_name": "Filter",
+      "description": "Filter struct for Filter",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "And": {
+          "name": "And",
+          "description": "",
+          "json_tag": "and"
+        }
+      }
+    },
+    "GenericOpenAPIError": {
+      "type_name": "GenericOpenAPIError",
+      "description": "GenericOpenAPIError Provides access to the body, error and model on returned errors.",
+      "fields": {
+        "body": {
+          "name": "body",
+          "description": ""
+        },
+        "error": {
+          "name": "error",
+          "description": ""
+        },
+        "model": {
+          "name": "model",
+          "description": ""
+        }
+      }
+    },
+    "GeoCoordinates": {
+      "type_name": "GeoCoordinates",
+      "description": "GeoCoordinates struct for GeoCoordinates",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Latitude": {
+          "name": "Latitude",
+          "description": "",
+          "json_tag": "latitude"
+        },
+        "Longitude": {
+          "name": "Longitude",
+          "description": "",
+          "json_tag": "longitude"
+        }
+      }
+    },
+    "Ibx": {
+      "type_name": "Ibx",
+      "description": "Ibx IBX object",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CountryCode": {
+          "name": "CountryCode",
+          "description": "",
+          "json_tag": "countryCode"
+        },
+        "CountryName": {
+          "name": "CountryName",
+          "description": "",
+          "json_tag": "countryName"
+        },
+        "GeoCoordinates": {
+          "name": "GeoCoordinates",
+          "description": "",
+          "json_tag": "geoCoordinates"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "",
+          "json_tag": "href"
+        },
+        "IbxCode": {
+          "name": "IbxCode",
+          "description": "IBX data center code",
+          "json_tag": "ibxCode"
+        },
+        "MetroCode": {
+          "name": "MetroCode",
+          "description": "",
+          "json_tag": "metroCode"
+        },
+        "Region": {
+          "name": "Region",
+          "description": "",
+          "json_tag": "region"
+        }
+      }
+    },
+    "IbxPage": {
+      "type_name": "IbxPage",
+      "description": "IbxPage struct for IbxPage",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Pagination": {
+          "name": "Pagination",
+          "description": "",
+          "json_tag": "pagination"
+        }
+      }
+    },
+    "IpBlock": {
+      "type_name": "IpBlock",
+      "description": "IpBlock struct for IpBlock",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "IpBlockAddressingPlans": {
+      "type_name": "IpBlockAddressingPlans",
+      "description": "IpBlockAddressingPlans struct for IpBlockAddressingPlans",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Purpose": {
+          "name": "Purpose",
+          "description": "",
+          "json_tag": "purpose"
+        },
+        "Size": {
+          "name": "Size",
+          "description": "",
+          "json_tag": "size"
+        }
+      }
+    },
+    "IpBlockIpv4Request": {
+      "type_name": "IpBlockIpv4Request",
+      "description": "IpBlockIpv4Request struct for IpBlockIpv4Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "AddressingPlans": {
+          "name": "AddressingPlans",
+          "description": "Collection of addressing plans",
+          "json_tag": "addressingPlans"
+        },
+        "PrefixLength": {
+          "name": "PrefixLength",
+          "description": "Length of the IP block, number after the / (slash)",
+          "json_tag": "prefixLength"
+        },
+        "Questions": {
+          "name": "Questions",
+          "description": "Connection of questions",
+          "json_tag": "questions"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "IpBlockIpv6Request": {
+      "type_name": "IpBlockIpv6Request",
+      "description": "IpBlockIpv6Request struct for IpBlockIpv6Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "PrefixLength": {
+          "name": "PrefixLength",
+          "description": "Length of the IP block, number after the / (slash)",
+          "json_tag": "prefixLength"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "IpBlockQuestions": {
+      "type_name": "IpBlockQuestions",
+      "description": "IpBlockQuestions struct for IpBlockQuestions",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Answer": {
+          "name": "Answer",
+          "description": "",
+          "json_tag": "answer"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "IpBlockReadModel": {
+      "type_name": "IpBlockReadModel",
+      "description": "IpBlockReadModel struct for IpBlockReadModel",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Ip block URI",
+          "json_tag": "href"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "IpBlockReadModelIpv4": {
+      "type_name": "IpBlockReadModelIpv4",
+      "description": "IpBlockReadModelIpv4 struct for IpBlockReadModelIpv4",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "AddressingPlans": {
+          "name": "AddressingPlans",
+          "description": "Collection of addressing plans",
+          "json_tag": "addressingPlans"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Ip block URI",
+          "json_tag": "href"
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet prefix",
+          "json_tag": "prefix"
+        },
+        "PrefixLength": {
+          "name": "PrefixLength",
+          "description": "Determines the size of ip subnet",
+          "json_tag": "prefixLength"
+        },
+        "Questions": {
+          "name": "Questions",
+          "description": "Connection of questions",
+          "json_tag": "questions"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "IpBlockReadModelIpv6": {
+      "type_name": "IpBlockReadModelIpv6",
+      "description": "IpBlockReadModelIpv6 struct for IpBlockReadModelIpv6",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Ip block URI",
+          "json_tag": "href"
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet prefix",
+          "json_tag": "prefix"
+        },
+        "PrefixLength": {
+          "name": "PrefixLength",
+          "description": "Determines the size of ip subnet",
+          "json_tag": "prefixLength"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "Location": {
+      "type_name": "Location",
+      "description": "Location struct for Location",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "IbxCode": {
+          "name": "IbxCode",
+          "description": "IBX data center code",
+          "json_tag": "ibxCode"
+        },
+        "MetroCode": {
+          "name": "MetroCode",
+          "description": "",
+          "json_tag": "metroCode\" validate:\"regexp=^[A-Z]{2"
+        },
+        "Region": {
+          "name": "Region",
+          "description": "",
+          "json_tag": "region"
+        }
+      }
+    },
+    "NullableASide": {
+      "type_name": "NullableASide",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableASideService": {
+      "type_name": "NullableASideService",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableAccount": {
+      "type_name": "NullableAccount",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableAndQuery": {
+      "type_name": "NullableAndQuery",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableAndQueryOperator": {
+      "type_name": "NullableAndQueryOperator",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableAsnRange": {
+      "type_name": "NullableAsnRange",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBgpAuthenticationType": {
+      "type_name": "NullableBgpAuthenticationType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBgpExportPolicy": {
+      "type_name": "NullableBgpExportPolicy",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableBool": {
+      "type_name": "NullableBool",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChange": {
+      "type_name": "NullableChange",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeApproved": {
+      "type_name": "NullableChangeApproved",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeBase": {
+      "type_name": "NullableChangeBase",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeCompleted": {
+      "type_name": "NullableChangeCompleted",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeData": {
+      "type_name": "NullableChangeData",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeDataService": {
+      "type_name": "NullableChangeDataService",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeFailed": {
+      "type_name": "NullableChangeFailed",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeFailedData": {
+      "type_name": "NullableChangeFailedData",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeLog": {
+      "type_name": "NullableChangeLog",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeOperationUpdate": {
+      "type_name": "NullableChangeOperationUpdate",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeRejected": {
+      "type_name": "NullableChangeRejected",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeRejectedData": {
+      "type_name": "NullableChangeRejectedData",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeRequested": {
+      "type_name": "NullableChangeRequested",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeSubmittedForApproval": {
+      "type_name": "NullableChangeSubmittedForApproval",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableChangeType": {
+      "type_name": "NullableChangeType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableConnection": {
+      "type_name": "NullableConnection",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableConnectionReadModel": {
+      "type_name": "NullableConnectionReadModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableConnectionType": {
+      "type_name": "NullableConnectionType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactAvailability": {
+      "type_name": "NullableContactAvailability",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactItem": {
+      "type_name": "NullableContactItem",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactItemDetails": {
+      "type_name": "NullableContactItemDetails",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactItemDetailsType": {
+      "type_name": "NullableContactItemDetailsType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableContactType": {
+      "type_name": "NullableContactType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCustomerRouteIpv4Request": {
+      "type_name": "NullableCustomerRouteIpv4Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableCustomerRouteIpv6Request": {
+      "type_name": "NullableCustomerRouteIpv6Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableDirectPeeringIpv4Request": {
+      "type_name": "NullableDirectPeeringIpv4Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableDirectPeeringIpv6Request": {
+      "type_name": "NullableDirectPeeringIpv6Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableDirectRoutingProtocolIpv4Request": {
+      "type_name": "NullableDirectRoutingProtocolIpv4Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableDirectRoutingProtocolIpv6Request": {
+      "type_name": "NullableDirectRoutingProtocolIpv6Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableError": {
+      "type_name": "NullableError",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableErrorAdditionalInfo": {
+      "type_name": "NullableErrorAdditionalInfo",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableExportPolicy": {
+      "type_name": "NullableExportPolicy",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFilter": {
+      "type_name": "NullableFilter",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat32": {
+      "type_name": "NullableFloat32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableFloat64": {
+      "type_name": "NullableFloat64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableGeoCoordinates": {
+      "type_name": "NullableGeoCoordinates",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableGetIbxsAssetTypeParameter": {
+      "type_name": "NullableGetIbxsAssetTypeParameter",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableGetIbxsConnectionAsideAccessPointTypeParameter": {
+      "type_name": "NullableGetIbxsConnectionAsideAccessPointTypeParameter",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIbx": {
+      "type_name": "NullableIbx",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIbxPage": {
+      "type_name": "NullableIbxPage",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIbxRegion": {
+      "type_name": "NullableIbxRegion",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt": {
+      "type_name": "NullableInt",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt32": {
+      "type_name": "NullableInt32",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableInt64": {
+      "type_name": "NullableInt64",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlock": {
+      "type_name": "NullableIpBlock",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockAddressingPlans": {
+      "type_name": "NullableIpBlockAddressingPlans",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockIpv4Request": {
+      "type_name": "NullableIpBlockIpv4Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockIpv6Request": {
+      "type_name": "NullableIpBlockIpv6Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockQuestions": {
+      "type_name": "NullableIpBlockQuestions",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockQuestionsAnswer": {
+      "type_name": "NullableIpBlockQuestionsAnswer",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockQuestionsType": {
+      "type_name": "NullableIpBlockQuestionsType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockReadModel": {
+      "type_name": "NullableIpBlockReadModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockReadModelIpv4": {
+      "type_name": "NullableIpBlockReadModelIpv4",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockReadModelIpv6": {
+      "type_name": "NullableIpBlockReadModelIpv6",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableIpBlockReadModelType": {
+      "type_name": "NullableIpBlockReadModelType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableLocation": {
+      "type_name": "NullableLocation",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOrderSignature": {
+      "type_name": "NullableOrderSignature",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOrderSignatureDelegate": {
+      "type_name": "NullableOrderSignatureDelegate",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableOrderSignatureSignatory": {
+      "type_name": "NullableOrderSignatureSignatory",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePagination": {
+      "type_name": "NullablePagination",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableProjectReadModel": {
+      "type_name": "NullableProjectReadModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePurchaseOrderType": {
+      "type_name": "NullablePurchaseOrderType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullablePurposeOfIpBlock": {
+      "type_name": "NullablePurposeOfIpBlock",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRegion": {
+      "type_name": "NullableRegion",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpBase": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpBase",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpv4": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpv4",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpv4PA": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpv4PA",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpv4PI": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpv4PI",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpv6": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpv6",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpv6PA": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpv6PA",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolCustomerRouteIpv6PI": {
+      "type_name": "NullableRoutingProtocolCustomerRouteIpv6PI",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolIpv4": {
+      "type_name": "NullableRoutingProtocolIpv4",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolIpv4Request": {
+      "type_name": "NullableRoutingProtocolIpv4Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolIpv6": {
+      "type_name": "NullableRoutingProtocolIpv6",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolIpv6Request": {
+      "type_name": "NullableRoutingProtocolIpv6Request",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolPeeringConnectionItem": {
+      "type_name": "NullableRoutingProtocolPeeringConnectionItem",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolPeeringIpv4": {
+      "type_name": "NullableRoutingProtocolPeeringIpv4",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolPeeringIpv4PeerSubnet": {
+      "type_name": "NullableRoutingProtocolPeeringIpv4PeerSubnet",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolPeeringIpv6": {
+      "type_name": "NullableRoutingProtocolPeeringIpv6",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolPeeringIpv6PeerSubnet": {
+      "type_name": "NullableRoutingProtocolPeeringIpv6PeerSubnet",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolReadModel": {
+      "type_name": "NullableRoutingProtocolReadModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolReadModelBase": {
+      "type_name": "NullableRoutingProtocolReadModelBase",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolReadModelBgp": {
+      "type_name": "NullableRoutingProtocolReadModelBgp",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolReadModelBgpAdditionalFields": {
+      "type_name": "NullableRoutingProtocolReadModelBgpAdditionalFields",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolReadModelDirect": {
+      "type_name": "NullableRoutingProtocolReadModelDirect",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolReadModelStatic": {
+      "type_name": "NullableRoutingProtocolReadModelStatic",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolRequest": {
+      "type_name": "NullableRoutingProtocolRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolRequestBase": {
+      "type_name": "NullableRoutingProtocolRequestBase",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolRequestBgp": {
+      "type_name": "NullableRoutingProtocolRequestBgp",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolRequestDirect": {
+      "type_name": "NullableRoutingProtocolRequestDirect",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableRoutingProtocolRequestStatic": {
+      "type_name": "NullableRoutingProtocolRequestStatic",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSearchRequest": {
+      "type_name": "NullableSearchRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSearchResponse": {
+      "type_name": "NullableSearchResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceBilling": {
+      "type_name": "NullableServiceBilling",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceCreateRequest": {
+      "type_name": "NullableServiceCreateRequest",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceCreateResponse": {
+      "type_name": "NullableServiceCreateResponse",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceOrder": {
+      "type_name": "NullableServiceOrder",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceOrderReadModel": {
+      "type_name": "NullableServiceOrderReadModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceOrderStatus": {
+      "type_name": "NullableServiceOrderStatus",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceOrderType": {
+      "type_name": "NullableServiceOrderType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServicePurchaseOrder": {
+      "type_name": "NullableServicePurchaseOrder",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServicePurchaseOrderAttachment": {
+      "type_name": "NullableServicePurchaseOrderAttachment",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceReadModel": {
+      "type_name": "NullableServiceReadModel",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceState": {
+      "type_name": "NullableServiceState",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableServiceType": {
+      "type_name": "NullableServiceType",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSort": {
+      "type_name": "NullableSort",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableSortDirection": {
+      "type_name": "NullableSortDirection",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableString": {
+      "type_name": "NullableString",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTaggable": {
+      "type_name": "NullableTaggable",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableTime": {
+      "type_name": "NullableTime",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "NullableUseCase": {
+      "type_name": "NullableUseCase",
+      "fields": {
+        "isSet": {
+          "name": "isSet",
+          "description": ""
+        },
+        "value": {
+          "name": "value",
+          "description": ""
+        }
+      }
+    },
+    "OrderSignature": {
+      "type_name": "OrderSignature",
+      "description": "OrderSignature struct for OrderSignature",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Delegate": {
+          "name": "Delegate",
+          "description": "",
+          "json_tag": "delegate"
+        },
+        "Signatory": {
+          "name": "Signatory",
+          "description": "",
+          "json_tag": "signatory"
+        }
+      }
+    },
+    "OrderSignatureDelegate": {
+      "type_name": "OrderSignatureDelegate",
+      "description": "OrderSignatureDelegate struct for OrderSignatureDelegate",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Email": {
+          "name": "Email",
+          "description": "Email address that the signature request should be sent to in case of DELEGATE signature",
+          "json_tag": "email"
+        },
+        "FirstName": {
+          "name": "FirstName",
+          "description": "",
+          "json_tag": "firstName"
+        },
+        "LastName": {
+          "name": "LastName",
+          "description": "",
+          "json_tag": "lastName"
+        }
+      }
+    },
+    "Pagination": {
+      "type_name": "Pagination",
+      "description": "Pagination struct for Pagination",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Limit": {
+          "name": "Limit",
+          "description": "",
+          "json_tag": "limit"
+        },
+        "Next": {
+          "name": "Next",
+          "description": "Next page link",
+          "json_tag": "next"
+        },
+        "Offset": {
+          "name": "Offset",
+          "description": "",
+          "json_tag": "offset"
+        },
+        "Previous": {
+          "name": "Previous",
+          "description": "Previous page link",
+          "json_tag": "previous"
+        },
+        "Total": {
+          "name": "Total",
+          "description": "",
+          "json_tag": "total"
+        }
+      }
+    },
+    "ProjectReadModel": {
+      "type_name": "ProjectReadModel",
+      "description": "ProjectReadModel struct for ProjectReadModel",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Project URI",
+          "json_tag": "href"
+        },
+        "ParentOrganizationId": {
+          "name": "ParentOrganizationId",
+          "description": "",
+          "json_tag": "parentOrganizationId"
+        },
+        "ParentOrganizationName": {
+          "name": "ParentOrganizationName",
+          "description": "Name of the parent organization",
+          "json_tag": "parentOrganizationName"
+        },
+        "ProjectId": {
+          "name": "ProjectId",
+          "description": "identifier of the project",
+          "json_tag": "projectId"
+        },
+        "ProjectName": {
+          "name": "ProjectName",
+          "description": "name of the project",
+          "json_tag": "projectName"
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpBase": {
+      "type_name": "RoutingProtocolCustomerRouteIpBase",
+      "description": "RoutingProtocolCustomerRouteIpBase struct for RoutingProtocolCustomerRouteIpBase",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ImportPolicy": {
+          "name": "ImportPolicy",
+          "description": "Provider Assigned (PA) means that Equinix will assign ip address space.  Provider Independent (PI) means that the API caller must supply ip address space. Allowed values: PA, PI",
+          "json_tag": "importPolicy\" validate:\"regexp=^(PA|PI)$"
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpv4": {
+      "type_name": "RoutingProtocolCustomerRouteIpv4",
+      "description": "RoutingProtocolCustomerRouteIpv4 - struct for RoutingProtocolCustomerRouteIpv4",
+      "fields": {
+        "RoutingProtocolCustomerRouteIpv4PA": {
+          "name": "RoutingProtocolCustomerRouteIpv4PA",
+          "description": ""
+        },
+        "RoutingProtocolCustomerRouteIpv4PI": {
+          "name": "RoutingProtocolCustomerRouteIpv4PI",
+          "description": ""
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpv4PA": {
+      "type_name": "RoutingProtocolCustomerRouteIpv4PA",
+      "description": "RoutingProtocolCustomerRouteIpv4PA struct for RoutingProtocolCustomerRouteIpv4PA",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ImportPolicy": {
+          "name": "ImportPolicy",
+          "description": "",
+          "json_tag": "importPolicy"
+        },
+        "IpBlock": {
+          "name": "IpBlock",
+          "description": "",
+          "json_tag": "ipBlock"
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpv4PI": {
+      "type_name": "RoutingProtocolCustomerRouteIpv4PI",
+      "description": "RoutingProtocolCustomerRouteIpv4PI struct for RoutingProtocolCustomerRouteIpv4PI",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ImportPolicy": {
+          "name": "ImportPolicy",
+          "description": "",
+          "json_tag": "importPolicy"
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet prefix",
+          "json_tag": "prefix\" validate:\"regexp=^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\\\\\\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:\\\\/[0-2]*\\\\\\\\d{1}|\\\\/3[0-2]){1}$"
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpv6": {
+      "type_name": "RoutingProtocolCustomerRouteIpv6",
+      "description": "RoutingProtocolCustomerRouteIpv6 - struct for RoutingProtocolCustomerRouteIpv6",
+      "fields": {
+        "RoutingProtocolCustomerRouteIpv6PA": {
+          "name": "RoutingProtocolCustomerRouteIpv6PA",
+          "description": ""
+        },
+        "RoutingProtocolCustomerRouteIpv6PI": {
+          "name": "RoutingProtocolCustomerRouteIpv6PI",
+          "description": ""
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpv6PA": {
+      "type_name": "RoutingProtocolCustomerRouteIpv6PA",
+      "description": "RoutingProtocolCustomerRouteIpv6PA struct for RoutingProtocolCustomerRouteIpv6PA",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ImportPolicy": {
+          "name": "ImportPolicy",
+          "description": "",
+          "json_tag": "importPolicy"
+        },
+        "IpBlock": {
+          "name": "IpBlock",
+          "description": "",
+          "json_tag": "ipBlock"
+        }
+      }
+    },
+    "RoutingProtocolCustomerRouteIpv6PI": {
+      "type_name": "RoutingProtocolCustomerRouteIpv6PI",
+      "description": "RoutingProtocolCustomerRouteIpv6PI struct for RoutingProtocolCustomerRouteIpv6PI",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ImportPolicy": {
+          "name": "ImportPolicy",
+          "description": "",
+          "json_tag": "importPolicy"
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet prefix",
+          "json_tag": "prefix\" validate:\"regexp=^s*((([0-9A-Fa-f]{1"
+        }
+      }
+    },
+    "RoutingProtocolIpv4": {
+      "type_name": "RoutingProtocolIpv4",
+      "description": "RoutingProtocolIpv4 struct for RoutingProtocolIpv4",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CustomerRoutes": {
+          "name": "CustomerRoutes",
+          "description": "",
+          "json_tag": "customerRoutes"
+        },
+        "Peerings": {
+          "name": "Peerings",
+          "description": "",
+          "json_tag": "peerings"
+        }
+      }
+    },
+    "RoutingProtocolIpv4Request": {
+      "type_name": "RoutingProtocolIpv4Request",
+      "description": "RoutingProtocolIpv4Request struct for RoutingProtocolIpv4Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CustomerRoutes": {
+          "name": "CustomerRoutes",
+          "description": "Collection of customer routes of IP Version 4 (IPv4)",
+          "json_tag": "customerRoutes"
+        }
+      }
+    },
+    "RoutingProtocolIpv6": {
+      "type_name": "RoutingProtocolIpv6",
+      "description": "RoutingProtocolIpv6 struct for RoutingProtocolIpv6",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CustomerRoutes": {
+          "name": "CustomerRoutes",
+          "description": "",
+          "json_tag": "customerRoutes"
+        },
+        "Peerings": {
+          "name": "Peerings",
+          "description": "",
+          "json_tag": "peerings"
+        }
+      }
+    },
+    "RoutingProtocolIpv6Request": {
+      "type_name": "RoutingProtocolIpv6Request",
+      "description": "RoutingProtocolIpv6Request struct for RoutingProtocolIpv6Request",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "CustomerRoutes": {
+          "name": "CustomerRoutes",
+          "description": "Collection of customer routes of IP Version 6 (IPv6)",
+          "json_tag": "customerRoutes"
+        }
+      }
+    },
+    "RoutingProtocolPeeringConnectionItem": {
+      "type_name": "RoutingProtocolPeeringConnectionItem",
+      "description": "RoutingProtocolPeeringConnectionItem struct for RoutingProtocolPeeringConnectionItem",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Ip block URI",
+          "json_tag": "href"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "RoutingProtocolPeeringIpv4": {
+      "type_name": "RoutingProtocolPeeringIpv4",
+      "description": "RoutingProtocolPeeringIpv4 struct for RoutingProtocolPeeringIpv4",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Connections": {
+          "name": "Connections",
+          "description": "",
+          "json_tag": "connections"
+        },
+        "CustomerPeerIps": {
+          "name": "CustomerPeerIps",
+          "description": "",
+          "json_tag": "customerPeerIps"
+        },
+        "CustomerVRRPIp": {
+          "name": "CustomerVRRPIp",
+          "description": "",
+          "json_tag": "customerVRRPIp"
+        },
+        "EquinixPeerIps": {
+          "name": "EquinixPeerIps",
+          "description": "",
+          "json_tag": "equinixPeerIps"
+        },
+        "EquinixVRRPIp": {
+          "name": "EquinixVRRPIp",
+          "description": "",
+          "json_tag": "equinixVRRPIp"
+        },
+        "PeerSubnet": {
+          "name": "PeerSubnet",
+          "description": "",
+          "json_tag": "peerSubnet"
+        },
+        "VrrpEnabled": {
+          "name": "VrrpEnabled",
+          "description": "Indicates if VRRP is enabled.",
+          "json_tag": "vrrpEnabled"
+        }
+      }
+    },
+    "RoutingProtocolPeeringIpv4PeerSubnet": {
+      "type_name": "RoutingProtocolPeeringIpv4PeerSubnet",
+      "description": "RoutingProtocolPeeringIpv4PeerSubnet struct for RoutingProtocolPeeringIpv4PeerSubnet",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet used for peering",
+          "json_tag": "prefix"
+        },
+        "PrefixLength": {
+          "name": "PrefixLength",
+          "description": "",
+          "json_tag": "prefixLength"
+        }
+      }
+    },
+    "RoutingProtocolPeeringIpv6": {
+      "type_name": "RoutingProtocolPeeringIpv6",
+      "description": "RoutingProtocolPeeringIpv6 struct for RoutingProtocolPeeringIpv6",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Connections": {
+          "name": "Connections",
+          "description": "",
+          "json_tag": "connections"
+        },
+        "CustomerPeerIps": {
+          "name": "CustomerPeerIps",
+          "description": "",
+          "json_tag": "customerPeerIps"
+        },
+        "CustomerVRRPIp": {
+          "name": "CustomerVRRPIp",
+          "description": "",
+          "json_tag": "customerVRRPIp"
+        },
+        "EquinixPeerIps": {
+          "name": "EquinixPeerIps",
+          "description": "",
+          "json_tag": "equinixPeerIps"
+        },
+        "EquinixVRRPIp": {
+          "name": "EquinixVRRPIp",
+          "description": "",
+          "json_tag": "equinixVRRPIp"
+        },
+        "PeerSubnet": {
+          "name": "PeerSubnet",
+          "description": "",
+          "json_tag": "peerSubnet"
+        },
+        "VrrpEnabled": {
+          "name": "VrrpEnabled",
+          "description": "Indicates if VRRP is enabled.",
+          "json_tag": "vrrpEnabled"
+        }
+      }
+    },
+    "RoutingProtocolPeeringIpv6PeerSubnet": {
+      "type_name": "RoutingProtocolPeeringIpv6PeerSubnet",
+      "description": "RoutingProtocolPeeringIpv6PeerSubnet struct for RoutingProtocolPeeringIpv6PeerSubnet",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Prefix": {
+          "name": "Prefix",
+          "description": "Subnet used for peering",
+          "json_tag": "prefix"
+        },
+        "PrefixLength": {
+          "name": "PrefixLength",
+          "description": "",
+          "json_tag": "prefixLength"
+        }
+      }
+    },
+    "RoutingProtocolReadModel": {
+      "type_name": "RoutingProtocolReadModel",
+      "description": "RoutingProtocolReadModel - struct for RoutingProtocolReadModel",
+      "fields": {
+        "RoutingProtocolReadModelBgp": {
+          "name": "RoutingProtocolReadModelBgp",
+          "description": ""
+        },
+        "RoutingProtocolReadModelDirect": {
+          "name": "RoutingProtocolReadModelDirect",
+          "description": ""
+        },
+        "RoutingProtocolReadModelStatic": {
+          "name": "RoutingProtocolReadModelStatic",
+          "description": ""
+        }
+      }
+    },
+    "RoutingProtocolReadModelBase": {
+      "type_name": "RoutingProtocolReadModelBase",
+      "description": "RoutingProtocolReadModelBase struct for RoutingProtocolReadModelBase",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Routing protocol URI",
+          "json_tag": "href"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "Allowed values: - BGP - DIRECT - STATIC",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Routing protocol identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "RoutingProtocolReadModelBgp": {
+      "type_name": "RoutingProtocolReadModelBgp",
+      "description": "RoutingProtocolReadModelBgp struct for RoutingProtocolReadModelBgp",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "BgpAuthenticationType": {
+          "name": "BgpAuthenticationType",
+          "description": "",
+          "json_tag": "bgpAuthenticationType"
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "CustomerAsn": {
+          "name": "CustomerAsn",
+          "description": "Autonomous System Number",
+          "json_tag": "customerAsn"
+        },
+        "CustomerAsnRange": {
+          "name": "CustomerAsnRange",
+          "description": "",
+          "json_tag": "customerAsnRange"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "EquinixAsn": {
+          "name": "EquinixAsn",
+          "description": "Autonomous System Number",
+          "json_tag": "equinixAsn"
+        },
+        "ExportPolicy": {
+          "name": "ExportPolicy",
+          "description": "",
+          "json_tag": "exportPolicy"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Routing protocol URI",
+          "json_tag": "href"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Routing protocol identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "RoutingProtocolReadModelBgpAdditionalFields": {
+      "type_name": "RoutingProtocolReadModelBgpAdditionalFields",
+      "description": "RoutingProtocolReadModelBgpAdditionalFields BGP routing protocol",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "BgpAuthenticationType": {
+          "name": "BgpAuthenticationType",
+          "description": "",
+          "json_tag": "bgpAuthenticationType"
+        },
+        "CustomerAsn": {
+          "name": "CustomerAsn",
+          "description": "Autonomous System Number",
+          "json_tag": "customerAsn"
+        },
+        "CustomerAsnRange": {
+          "name": "CustomerAsnRange",
+          "description": "",
+          "json_tag": "customerAsnRange"
+        },
+        "EquinixAsn": {
+          "name": "EquinixAsn",
+          "description": "Autonomous System Number",
+          "json_tag": "equinixAsn"
+        },
+        "ExportPolicy": {
+          "name": "ExportPolicy",
+          "description": "",
+          "json_tag": "exportPolicy"
+        }
+      }
+    },
+    "RoutingProtocolReadModelDirect": {
+      "type_name": "RoutingProtocolReadModelDirect",
+      "description": "RoutingProtocolReadModelDirect struct for RoutingProtocolReadModelDirect",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Routing protocol URI",
+          "json_tag": "href"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Routing protocol identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "RoutingProtocolReadModelStatic": {
+      "type_name": "RoutingProtocolReadModelStatic",
+      "description": "RoutingProtocolReadModelStatic struct for RoutingProtocolReadModelStatic",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Routing protocol URI",
+          "json_tag": "href"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Routing protocol identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "RoutingProtocolRequest": {
+      "type_name": "RoutingProtocolRequest",
+      "description": "RoutingProtocolRequest - struct for RoutingProtocolRequest",
+      "fields": {
+        "RoutingProtocolRequestBgp": {
+          "name": "RoutingProtocolRequestBgp",
+          "description": ""
+        },
+        "RoutingProtocolRequestDirect": {
+          "name": "RoutingProtocolRequestDirect",
+          "description": ""
+        },
+        "RoutingProtocolRequestStatic": {
+          "name": "RoutingProtocolRequestStatic",
+          "description": ""
+        }
+      }
+    },
+    "RoutingProtocolRequestBase": {
+      "type_name": "RoutingProtocolRequestBase",
+      "description": "RoutingProtocolRequestBase struct for RoutingProtocolRequestBase",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "Allowed values: - BGP - DIRECT - STATIC",
+          "json_tag": "type"
+        }
+      }
+    },
+    "RoutingProtocolRequestBgp": {
+      "type_name": "RoutingProtocolRequestBgp",
+      "description": "RoutingProtocolRequestBgp struct for RoutingProtocolRequestBgp",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "BgpAuthKey": {
+          "name": "BgpAuthKey",
+          "description": "BGP authentication key",
+          "json_tag": "bgpAuthKey"
+        },
+        "CustomerAsn": {
+          "name": "CustomerAsn",
+          "description": "Autonomous System Number",
+          "json_tag": "customerAsn"
+        },
+        "CustomerAsnRange": {
+          "name": "CustomerAsnRange",
+          "description": "",
+          "json_tag": "customerAsnRange"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "ExportPolicy": {
+          "name": "ExportPolicy",
+          "description": "",
+          "json_tag": "exportPolicy"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "RoutingProtocolRequestDirect": {
+      "type_name": "RoutingProtocolRequestDirect",
+      "description": "RoutingProtocolRequestDirect struct for RoutingProtocolRequestDirect",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "RoutingProtocolRequestStatic": {
+      "type_name": "RoutingProtocolRequestStatic",
+      "description": "RoutingProtocolRequestStatic struct for RoutingProtocolRequestStatic",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the routing protocol instance",
+          "json_tag": "description"
+        },
+        "Ipv4": {
+          "name": "Ipv4",
+          "description": "",
+          "json_tag": "ipv4"
+        },
+        "Ipv6": {
+          "name": "Ipv6",
+          "description": "",
+          "json_tag": "ipv6"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the routing protocol instance.",
+          "json_tag": "name"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "SearchRequest": {
+      "type_name": "SearchRequest",
+      "description": "SearchRequest struct for SearchRequest",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Filter": {
+          "name": "Filter",
+          "description": "",
+          "json_tag": "filter"
+        }
+      }
+    },
+    "SearchResponse": {
+      "type_name": "SearchResponse",
+      "description": "SearchResponse struct for SearchResponse",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Data": {
+          "name": "Data",
+          "description": "",
+          "json_tag": "data"
+        },
+        "Pagination": {
+          "name": "Pagination",
+          "description": "",
+          "json_tag": "pagination"
+        },
+        "Sort": {
+          "name": "Sort",
+          "description": "",
+          "json_tag": "sort"
+        }
+      }
+    },
+    "ServerConfiguration": {
+      "type_name": "ServerConfiguration",
+      "description": "ServerConfiguration stores the information about a server",
+      "fields": {
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "URL": {
+          "name": "URL",
+          "description": ""
+        },
+        "Variables": {
+          "name": "Variables",
+          "description": ""
+        }
+      }
+    },
+    "ServerVariable": {
+      "type_name": "ServerVariable",
+      "description": "ServerVariable stores the information about a server variable",
+      "fields": {
+        "DefaultValue": {
+          "name": "DefaultValue",
+          "description": ""
+        },
+        "Description": {
+          "name": "Description",
+          "description": ""
+        },
+        "EnumValues": {
+          "name": "EnumValues",
+          "description": ""
+        }
+      }
+    },
+    "ServiceCreateRequest": {
+      "type_name": "ServiceCreateRequest",
+      "description": "ServiceCreateRequest struct for ServiceCreateRequest",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Connections": {
+          "name": "Connections",
+          "description": "Collection of service connections uuids",
+          "json_tag": "connections"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "",
+          "json_tag": "description"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "",
+          "json_tag": "name"
+        },
+        "Order": {
+          "name": "Order",
+          "description": "",
+          "json_tag": "order"
+        },
+        "RoutingProtocol": {
+          "name": "RoutingProtocol",
+          "description": "",
+          "json_tag": "routingProtocol"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ServiceCreateResponse": {
+      "type_name": "ServiceCreateResponse",
+      "description": "ServiceCreateResponse struct for ServiceCreateResponse",
+      "fields": {
+        "Account": {
+          "name": "Account",
+          "description": "",
+          "json_tag": "account"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Bandwidth": {
+          "name": "Bandwidth",
+          "description": "Service bandwidth in Mbps",
+          "json_tag": "bandwidth"
+        },
+        "Change": {
+          "name": "Change",
+          "description": "",
+          "json_tag": "change"
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "Connections": {
+          "name": "Connections",
+          "description": "Collection of service connections uuids",
+          "json_tag": "connections"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "",
+          "json_tag": "description"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "",
+          "json_tag": "name"
+        },
+        "Order": {
+          "name": "Order",
+          "description": "",
+          "json_tag": "order"
+        },
+        "Project": {
+          "name": "Project",
+          "description": "",
+          "json_tag": "project"
+        },
+        "RoutingProtocol": {
+          "name": "RoutingProtocol",
+          "description": "",
+          "json_tag": "routingProtocol"
+        },
+        "State": {
+          "name": "State",
+          "description": "",
+          "json_tag": "state"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UseCase": {
+          "name": "UseCase",
+          "description": "",
+          "json_tag": "useCase"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Service identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ServiceOrder": {
+      "type_name": "ServiceOrder",
+      "description": "ServiceOrder struct for ServiceOrder",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "",
+          "json_tag": "contacts"
+        },
+        "PurchaseOrder": {
+          "name": "PurchaseOrder",
+          "description": "",
+          "json_tag": "purchaseOrder"
+        },
+        "ReferenceNumber": {
+          "name": "ReferenceNumber",
+          "description": "",
+          "json_tag": "referenceNumber"
+        },
+        "Signature": {
+          "name": "Signature",
+          "description": "",
+          "json_tag": "signature"
+        }
+      }
+    },
+    "ServiceOrderReadModel": {
+      "type_name": "ServiceOrderReadModel",
+      "description": "ServiceOrderReadModel struct for ServiceOrderReadModel",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "Contacts": {
+          "name": "Contacts",
+          "description": "",
+          "json_tag": "contacts"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Order URI",
+          "json_tag": "href"
+        },
+        "Number": {
+          "name": "Number",
+          "description": "Order number",
+          "json_tag": "number"
+        },
+        "PurchaseOrder": {
+          "name": "PurchaseOrder",
+          "description": "",
+          "json_tag": "purchaseOrder"
+        },
+        "ReferenceNumber": {
+          "name": "ReferenceNumber",
+          "description": "",
+          "json_tag": "referenceNumber"
+        },
+        "Signature": {
+          "name": "Signature",
+          "description": "",
+          "json_tag": "signature"
+        },
+        "Status": {
+          "name": "Status",
+          "description": "",
+          "json_tag": "status"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "ServicePurchaseOrder": {
+      "type_name": "ServicePurchaseOrder",
+      "description": "ServicePurchaseOrder struct for ServicePurchaseOrder",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Amount": {
+          "name": "Amount",
+          "description": "Amount",
+          "json_tag": "amount"
+        },
+        "Attachment": {
+          "name": "Attachment",
+          "description": "",
+          "json_tag": "attachment"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Purchase order description",
+          "json_tag": "description"
+        },
+        "EndDate": {
+          "name": "EndDate",
+          "description": "End date in YYYY-MM-DD format",
+          "json_tag": "endDate"
+        },
+        "Number": {
+          "name": "Number",
+          "description": "Purchase order number",
+          "json_tag": "number"
+        },
+        "StartDate": {
+          "name": "StartDate",
+          "description": "Start date in YYYY-MM-DD format",
+          "json_tag": "startDate"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        }
+      }
+    },
+    "ServicePurchaseOrderAttachment": {
+      "type_name": "ServicePurchaseOrderAttachment",
+      "description": "ServicePurchaseOrderAttachment struct for ServicePurchaseOrderAttachment",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "AttachmentId": {
+          "name": "AttachmentId",
+          "description": "",
+          "json_tag": "attachmentId"
+        }
+      }
+    },
+    "ServiceReadModel": {
+      "type_name": "ServiceReadModel",
+      "description": "ServiceReadModel struct for ServiceReadModel",
+      "fields": {
+        "Account": {
+          "name": "Account",
+          "description": "",
+          "json_tag": "account"
+        },
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Bandwidth": {
+          "name": "Bandwidth",
+          "description": "Bandwidth of the service in Mbps",
+          "json_tag": "bandwidth"
+        },
+        "Billing": {
+          "name": "Billing",
+          "description": "",
+          "json_tag": "billing"
+        },
+        "BillingEnabled": {
+          "name": "BillingEnabled",
+          "description": "Indicates whether the service is billed",
+          "json_tag": "billingEnabled"
+        },
+        "BillingStartDate": {
+          "name": "BillingStartDate",
+          "description": "Contains billing start date, if the service is billed",
+          "json_tag": "billingStartDate"
+        },
+        "Change": {
+          "name": "Change",
+          "description": "",
+          "json_tag": "change"
+        },
+        "ChangeLog": {
+          "name": "ChangeLog",
+          "description": "",
+          "json_tag": "changeLog"
+        },
+        "Connections": {
+          "name": "Connections",
+          "description": "",
+          "json_tag": "connections"
+        },
+        "Description": {
+          "name": "Description",
+          "description": "Description of the service",
+          "json_tag": "description"
+        },
+        "Href": {
+          "name": "Href",
+          "description": "Internet access URI",
+          "json_tag": "href"
+        },
+        "Locations": {
+          "name": "Locations",
+          "description": "",
+          "json_tag": "locations"
+        },
+        "Name": {
+          "name": "Name",
+          "description": "Name of the service This name should only contain spaces, the characters \\\"_\\\", \\\"-\\\", letters or numbers. The name cannot start or end with a \\\"-\\\". This name can have only maximum of 24 characters",
+          "json_tag": "name"
+        },
+        "Order": {
+          "name": "Order",
+          "description": "",
+          "json_tag": "order"
+        },
+        "Project": {
+          "name": "Project",
+          "description": "",
+          "json_tag": "project"
+        },
+        "RoutingProtocol": {
+          "name": "RoutingProtocol",
+          "description": "",
+          "json_tag": "routingProtocol"
+        },
+        "State": {
+          "name": "State",
+          "description": "",
+          "json_tag": "state"
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        },
+        "Type": {
+          "name": "Type",
+          "description": "",
+          "json_tag": "type"
+        },
+        "UseCase": {
+          "name": "UseCase",
+          "description": "",
+          "json_tag": "useCase"
+        },
+        "Uuid": {
+          "name": "Uuid",
+          "description": "Service identifier",
+          "json_tag": "uuid"
+        }
+      }
+    },
+    "Sort": {
+      "type_name": "Sort",
+      "description": "Sort struct for Sort",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Direction": {
+          "name": "Direction",
+          "description": "",
+          "json_tag": "direction"
+        },
+        "Property": {
+          "name": "Property",
+          "description": "property used for sorting",
+          "json_tag": "property"
+        }
+      }
+    },
+    "Taggable": {
+      "type_name": "Taggable",
+      "description": "Taggable struct for Taggable",
+      "fields": {
+        "AdditionalProperties": {
+          "name": "AdditionalProperties",
+          "description": ""
+        },
+        "Tags": {
+          "name": "Tags",
+          "description": "",
+          "json_tag": "tags"
+        }
+      }
+    },
+    "formFile": {
+      "type_name": "formFile",
+      "fields": {
+        "fileBytes": {
+          "name": "fileBytes",
+          "description": ""
+        },
+        "fileName": {
+          "name": "fileName",
+          "description": ""
+        },
+        "formFileName": {
+          "name": "formFileName",
+          "description": ""
+        }
+      }
+    },
+    "service": {
+      "type_name": "service",
+      "fields": {
+        "client": {
+          "name": "client",
+          "description": ""
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules get-route-aggregation-rules
 
-GetRARules
+Get Route Aggregation Rules
 
 ### Synopsis
 

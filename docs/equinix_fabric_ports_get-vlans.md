@@ -4,7 +4,7 @@ Get Vlans
 
 ### Synopsis
 
-The API provides capability to retrieve Vlans for a Port.
+The API provides capability to retrieve Vlans for a Port
 
 Use --request flag to provide optional JSON payload fields.
 

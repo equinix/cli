@@ -1,10 +1,10 @@
 ## equinix fabric application-links get-attached-app-domain-by-uuid
 
-Get attached App Domain for App Link
+Get Attached Domain for Link
 
 ### Synopsis
 
-This API provides ability to retrieve an App Domain attached to an App Link.
+This API provides ability to retrieve an App Domain attached to an App Link
 
 Use --request flag to provide optional JSON payload fields.
 

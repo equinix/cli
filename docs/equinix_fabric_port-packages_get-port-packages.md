@@ -1,10 +1,10 @@
 ## equinix fabric port-packages get-port-packages
 
-Get All Port Packages
+List Port Packages
 
 ### Synopsis
 
-Get All Port Packages returns details of all available port packages for the specified user credentials.
+Get All Port Packages returns details of all available port packages for the specified user credentials
 
 Use --request flag to provide optional JSON payload fields.
 

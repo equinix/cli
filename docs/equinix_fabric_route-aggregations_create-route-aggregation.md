@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregations create-route-aggregation
 
-Create Aggregations
+Create Route Aggregation
 
 ### Synopsis
 

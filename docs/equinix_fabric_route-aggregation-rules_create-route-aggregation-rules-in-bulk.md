@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules create-route-aggregation-rules-in-bulk
 
-Bulk RARules
+Bulk Create Route Aggregation Rules
 
 ### Synopsis
 

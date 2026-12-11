@@ -1,15 +1,12 @@
 ## equinix fabric precision-time-packages get-time-services-package-by-code
 
-Execute get-time-services-package-by-code operation
+Get Package By Code
 
 ### Synopsis
 
-Execute the get-time-services-package-by-code operation on this service.
+The API provides capability to get timing service's package by code
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric precision-time-packages get-time-services-package-by-code [flags]
@@ -18,9 +15,9 @@ equinix fabric precision-time-packages get-time-services-package-by-code [flags]
 ### Options
 
 ```
-      --get-time-services-package-by-code-package-code-parameter string   get-time-services-package-by-code-package-code-parameter (required)
-  -h, --help[=true|false]                                                 help for get-time-services-package-by-code
-      --request string                                                    JSON payload for request body fields
+  -h, --help[=true|false]     help for get-time-services-package-by-code
+      --package-code string   Package Code (required)
+      --request string        JSON payload for request body fields
 ```
 
 ### Options inherited from parent commands

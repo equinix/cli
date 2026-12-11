@@ -1,15 +1,12 @@
 ## equinix fabric application-links attach-app-processor-to-app-link
 
-Execute attach-app-processor-to-app-link operation
+Attach Processor to Link
 
 ### Synopsis
 
-Execute the attach-app-processor-to-app-link operation on this service.
+This API provides ability to attach an App Processor to an App Link.
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric application-links attach-app-processor-to-app-link [flags]
@@ -19,10 +16,10 @@ equinix fabric application-links attach-app-processor-to-app-link [flags]
 
 ```
       --app-link-attach-processor-request-additional-properties string   app-link-attach-processor-request-additional-properties (JSON)
-      --app-link-attach-processor-request-config string                  app-link-attach-processor-request-config
+      --app-link-attach-processor-request-config string                  Base64-encoded configuration for the processor attachment
+      --app-link-id string                                               App Link UUID (required)
+      --app-processor-id string                                          App Processor UUID (required)
   -h, --help[=true|false]                                                help for attach-app-processor-to-app-link
-      --param-1 string                                                   param-1 (required)
-      --param-2 string                                                   param-2 (required)
       --request string                                                   JSON payload for additional optional fields not exposed as flags
 ```
 

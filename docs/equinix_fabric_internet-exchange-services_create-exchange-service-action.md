@@ -1,15 +1,12 @@
 ## equinix fabric internet-exchange-services create-exchange-service-action
 
-Execute create-exchange-service-action operation
+Create Internet Exchange Service Action
 
 ### Synopsis
 
-Execute the create-exchange-service-action operation on this service.
+This API provides capability to perform actions on Internet Exchange Service
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric internet-exchange-services create-exchange-service-action [flags]
@@ -20,8 +17,8 @@ equinix fabric internet-exchange-services create-exchange-service-action [flags]
 ```
       --exchange-service-action-request-additional-properties string   exchange-service-action-request-additional-properties (JSON)
       --exchange-service-action-request-type string                    exchange-service-action-request-type
+      --exchange-service-id string                                     Internet Exchange Service Id (required)
   -h, --help[=true|false]                                              help for create-exchange-service-action
-      --param-1 string                                                 param-1 (required)
       --request string                                                 JSON payload for additional optional fields not exposed as flags
 ```
 

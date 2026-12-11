@@ -74,6 +74,10 @@
               "name": "ctx",
               "description": ""
             },
+            "idempotencyKey": {
+              "name": "idempotencyKey",
+              "description": ""
+            },
             "orderCreateRequest": {
               "name": "orderCreateRequest",
               "description": ""
@@ -190,6 +194,10 @@
         },
         "ctx": {
           "name": "ctx",
+          "description": ""
+        },
+        "idempotencyKey": {
+          "name": "idempotencyKey",
           "description": ""
         },
         "orderCreateRequest": {

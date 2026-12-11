@@ -1,6 +1,6 @@
 ## equinix fabric route-filters create-route-filter
 
-Create Route Filters
+Create Route Filter
 
 ### Synopsis
 

@@ -1,10 +1,10 @@
 ## equinix fabric application-links get-attached-app-service-by-uuid
 
-Get attached App Service for App Link
+Get Attached Service for Link
 
 ### Synopsis
 
-This API provides ability to retrieve an App Service attached to an App Link.
+This API provides ability to retrieve an App Service attached to an App Link
 
 Use --request flag to provide optional JSON payload fields.
 

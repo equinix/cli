@@ -1,10 +1,10 @@
 ## equinix fabric service-profiles get-service-profile-by-uuid
 
-Get Profile
+Get Service Profile
 
 ### Synopsis
 
-Get service profile by UUID. View Point parameter if set to zSide will give seller's view of the profile otherwise buyer's view.
+Get service profile by UUID. View Point parameter if set to zSide will give seller's view of the profile otherwise buyer's view
 
 Use --request flag to provide optional JSON payload fields.
 

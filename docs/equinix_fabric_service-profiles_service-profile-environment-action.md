@@ -1,6 +1,6 @@
 ## equinix fabric service-profiles service-profile-environment-action
 
-Service Profile Environment Actions
+Create Service Profile Environment Action
 
 ### Synopsis
 

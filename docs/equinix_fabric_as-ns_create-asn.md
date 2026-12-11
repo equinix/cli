@@ -25,7 +25,7 @@ equinix fabric as-ns create-asn [flags]
       --create-asn-request-location-metro-href string                                 create-asn-request-location-metro-href
       --create-asn-request-location-metro-name string                                 create-asn-request-location-metro-name
       --create-asn-request-location-region string                                     create-asn-request-location-region
-      --create-asn-request-number int                                                 create-asn-request-number
+      --create-asn-request-number int                                                 ASN number used for public ASN creation.
       --create-asn-request-ownership-challenge-details-additional-properties string   create-asn-request-ownership-challenge-details-additional-properties (JSON)
       --create-asn-request-ownership-challenge-details-type string                    create-asn-request-ownership-challenge-details-type
       --create-asn-request-project-additional-properties string                       create-asn-request-project-additional-properties (JSON)

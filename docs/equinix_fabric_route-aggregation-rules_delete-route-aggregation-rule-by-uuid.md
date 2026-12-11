@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules delete-route-aggregation-rule-by-uuid
 
-DeleteRARule
+Delete Route Aggregation Rule
 
 ### Synopsis
 

@@ -1,6 +1,6 @@
 ## equinix fabric service-profiles update-service-profile-by-uuid
 
-Update Profile
+Update Service Profile
 
 ### Synopsis
 

@@ -23,5 +23,5 @@ Commands for managing health resources in the API
 ### SEE ALSO
 
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources
-* [equinix fabric health get-status](equinix_fabric_health_get-status.md)	 - Get service status
+* [equinix fabric health get-status](equinix_fabric_health_get-status.md)	 - Get Service Status
 

@@ -1,10 +1,10 @@
 ## equinix fabric cloud-routers create-cloud-router
 
-Create Routers
+Create Router
 
 ### Synopsis
 
-This API provides capability to create user's Cloud Routers
+This API provides capability to create user's Cloud Router
 
 Use --request flag to provide optional JSON payload fields.
 
@@ -19,6 +19,7 @@ equinix fabric cloud-routers create-cloud-router [flags]
       --cloud-router-post-request-account-account-number int                              Account number
       --cloud-router-post-request-account-additional-properties string                    cloud-router-post-request-account-additional-properties (JSON)
       --cloud-router-post-request-account-global-cust-id string                           Account name
+                                                                                          Deprecated
       --cloud-router-post-request-account-global-org-id string                            Global organization identifier
       --cloud-router-post-request-account-global-organization-name string                 Global organization name
       --cloud-router-post-request-account-org-id int                                      Customer organization identifier
@@ -47,7 +48,7 @@ equinix fabric cloud-routers create-cloud-router [flags]
       --cloud-router-post-request-order-order-id string                                   Order Identification
       --cloud-router-post-request-order-order-number string                               Order Reference Number
       --cloud-router-post-request-order-purchase-order-number string                      Purchase order number
-      --cloud-router-post-request-order-term-length int                                   Term length in months, valid values are 1, 12, 24, 36 where 1 is the default value (for on-demand case).
+      --cloud-router-post-request-order-term-length int                                   Term length in months, valid values are 1, 12, 24, 36, 60 where 1 is the default value (for on-demand case).
       --cloud-router-post-request-package-additional-properties string                    cloud-router-post-request-package-additional-properties (JSON)
       --cloud-router-post-request-package-code string                                     cloud-router-post-request-package-code
       --cloud-router-post-request-package-href string                                     Fabric Cloud Router URI

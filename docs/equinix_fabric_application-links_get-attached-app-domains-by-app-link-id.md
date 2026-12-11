@@ -1,10 +1,10 @@
 ## equinix fabric application-links get-attached-app-domains-by-app-link-id
 
-Get attached App Domains for App Link
+Get Attached Domains for Link
 
 ### Synopsis
 
-This API provides capability to retrieve App Domains attached to an App Link.
+This API provides capability to retrieve App Domains attached to an App Link
 
 Use --request flag to provide optional JSON payload fields.
 

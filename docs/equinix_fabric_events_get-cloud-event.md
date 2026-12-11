@@ -1,15 +1,12 @@
 ## equinix fabric events get-cloud-event
 
-Execute get-cloud-event operation
+Get Cloud Event
 
 ### Synopsis
 
-Execute the get-cloud-event operation on this service.
+This API provides capability to retrieve a cloud event by uuid
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric events get-cloud-event [flags]
@@ -18,9 +15,9 @@ equinix fabric events get-cloud-event [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for get-cloud-event
-      --param-1 string      param-1 (required)
-      --request string      JSON payload for request body fields
+      --cloud-event-id string   Cloud Event UUID (required)
+  -h, --help[=true|false]       help for get-cloud-event
+      --request string          JSON payload for request body fields
 ```
 
 ### Options inherited from parent commands

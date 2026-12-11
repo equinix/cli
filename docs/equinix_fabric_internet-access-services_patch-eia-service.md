@@ -1,6 +1,6 @@
 ## equinix fabric internet-access-services patch-eia-service
 
-Patch Internet Access Service by UUID
+Update Internet Access Service by ID
 
 ### Synopsis
 

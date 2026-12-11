@@ -1,6 +1,6 @@
 ## equinix fabric connections create-connection-action
 
-Connection Actions
+Create Connection Action
 
 ### Synopsis
 

@@ -1,6 +1,6 @@
 ## equinix fabric route-aggregation-rules get-route-aggregation-rule-changes
 
-Get All Changes
+Get Route Aggregation Rule Changes
 
 ### Synopsis
 

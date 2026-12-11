@@ -1,6 +1,6 @@
 ## equinix fabric ip-blocks patch-ip-block-by-id
 
-patch IP Block by UUID
+Update IP Block by ID
 
 ### Synopsis
 

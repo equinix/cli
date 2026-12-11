@@ -1,10 +1,10 @@
 ## equinix fabric internet-exchange-services search-exchange-service
 
-Search Internet Exchange Service
+Search Internet Exchange Services
 
 ### Synopsis
 
-The API provides capability to get list of user's Internet Exchange Service using search criteria, including optional filtering, pagination and sorting.
+The API provides capability to get list of user's Internet Exchange Service using search criteria, including optional filtering, pagination and sorting
 
 Use --request flag to provide optional JSON payload fields.
 

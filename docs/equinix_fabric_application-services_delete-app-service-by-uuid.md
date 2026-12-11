@@ -1,10 +1,10 @@
 ## equinix fabric application-services delete-app-service-by-uuid
 
-Delete App Service
+Delete Service
 
 ### Synopsis
 
-This API provides capability to delete user's App Service
+This API provides capability to delete user's Service
 
 Use --request flag to provide optional JSON payload fields.
 

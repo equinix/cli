@@ -1,10 +1,10 @@
 ## equinix fabric application-subscriptions get-app-subscription-by-uuid
 
-Get App Subscription
+Get Subscription
 
 ### Synopsis
 
-This API provides capability to retrieve user's App Subscription
+This API provides capability to retrieve user's Subscription
 
 Use --request flag to provide optional JSON payload fields.
 

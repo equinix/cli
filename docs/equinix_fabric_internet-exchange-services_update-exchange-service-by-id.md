@@ -1,15 +1,12 @@
 ## equinix fabric internet-exchange-services update-exchange-service-by-id
 
-Execute update-exchange-service-by-id operation
+Update Internet Exchange Service
 
 ### Synopsis
 
-Execute the update-exchange-service-by-id operation on this service.
+The API provides capability to update Internet Exchange Service
 
-Use --request flag to provide a JSON payload for the request body.
-Example: --request '{"field":"value"}'
-
-The command accepts parameters based on the SDK method signature.
+Use --request flag to provide optional JSON payload fields.
 
 ```
 equinix fabric internet-exchange-services update-exchange-service-by-id [flags]
@@ -18,9 +15,9 @@ equinix fabric internet-exchange-services update-exchange-service-by-id [flags]
 ### Options
 
 ```
+      --exchange-service-id string                  Internet Exchange Service Id (required)
       --exchange-service-replace-operation string   exchange-service-replace-operation field (JSON or string)
   -h, --help[=true|false]                           help for update-exchange-service-by-id
-      --id string                                   id (required)
       --request string                              JSON payload for additional optional fields not exposed as flags
 ```
 

@@ -1,10 +1,10 @@
 ## equinix fabric application-links attach-app-domain-to-app-link
 
-Attach App Domain to App Link
+Attach Domain to Link
 
 ### Synopsis
 
-This API provides ability to attach the user's App Domain to App Link.
+This API provides ability to attach the user's App Domain to App Link
 
 Use --request flag to provide optional JSON payload fields.
 

@@ -1,7 +1,12 @@
 package cmd
 
 import (
+	"bytes"
+	"strings"
 	"testing"
+
+	"github.com/equinix/cli/internal/naming"
+	"github.com/spf13/cobra"
 )
 
 // TestNoConflictingServiceNames fails the build when two service commands
@@ -45,6 +50,45 @@ func TestServiceCommandsAreCanonical(t *testing.T) {
 			if cmd.Name() != canonical {
 				t.Errorf("%q resolved to command %q, want %q", name, cmd.Name(), canonical)
 			}
+		}
+	}
+}
+
+// TestAmbiguousServiceName checks that a canonical name shared by two API
+// versions fails with the list of full API names, and that each full API name
+// still reaches its own service.
+func TestAmbiguousServiceName(t *testing.T) {
+	root := &cobra.Command{Use: "equinix"}
+	registry := newServiceRegistry(root)
+
+	for _, apiName := range []string{"widgetv1", "widgetv2", "gadgetv1"} {
+		svc := &cobra.Command{
+			Use:     naming.CanonicalServiceName(apiName),
+			Aliases: naming.ServiceAliases(apiName),
+		}
+		registry.add(svc, apiName)
+	}
+
+	root.SetArgs([]string{"widget", "--any-flag"})
+	root.SetOut(&bytes.Buffer{})
+	root.SetErr(&bytes.Buffer{})
+	err := root.Execute()
+	if err == nil {
+		t.Fatal("running the ambiguous name succeeded, want an error")
+	}
+	for _, want := range []string{`"widget" is ambiguous`, "widgetv1", "widgetv2"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error %q does not contain %q", err, want)
+		}
+	}
+	if strings.Contains(err.Error(), "gadget") {
+		t.Errorf("error %q lists an unrelated service", err)
+	}
+
+	for name, wantUse := range map[string]string{"widgetv1": "widgetv1", "widgetv2": "widgetv2", "gadget": "gadget", "gadgetv1": "gadget"} {
+		found, _, err := root.Find([]string{name})
+		if err != nil || found.Name() != wantUse {
+			t.Errorf("Find(%q) = %v, %v, want command %q", name, found, err, wantUse)
 		}
 	}
 }

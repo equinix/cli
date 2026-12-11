@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(stsv1alphaCmd)
+	registerService(stsv1alphaCmd, "stsv1alpha")
 
 	// Add common debug flag that will be inherited by all subcommands for stsv1alpha
 	stsv1alphaCmd.PersistentFlags().BoolVar(&stsv1alphaDebug, "debug", false, "Enable debug logging for HTTP requests")

@@ -40,7 +40,7 @@ providing access to all available API services.`,
 }
 
 func init() {
-	rootCmd.AddCommand(orderhistoryv1Cmd)
+	registerService(orderhistoryv1Cmd, "orderhistoryv1")
 
 	// Add common debug flag that will be inherited by all subcommands for orderhistoryv1
 	orderhistoryv1Cmd.PersistentFlags().BoolVar(&orderhistoryv1Debug, "debug", false, "Enable debug logging for HTTP requests")

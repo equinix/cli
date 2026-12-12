@@ -62,9 +62,15 @@ update:
 	@echo "3. Run 'make docs' to update documentation"
 	@echo "4. Commit the changes including go.mod, go.sum, and cmd/descriptions/$(SERVICE).json"
 
-# onboard - Scaffold a new service integration
+# Services the CLI exposes, as listed in internal/services/catalog.go
+CATALOG=internal/services/catalog.go
+CATALOG_SERVICES=$$(sed -n 's/^\tdefine("\([a-z0-9]*\)".*/\1/p' $(CATALOG))
+
+# onboard - Add a new service integration
 # Usage: make onboard SERVICE=fabricv5
-# This will create cmd/<service>.go, internal/<service>/<service>.go, and extract SDK descriptions
+# This fetches the SDK and extracts the service's descriptions. The service
+# itself is one line in internal/services/catalog.go, which this prints if it
+# is missing.
 onboard:
 	@if [ -z "$(SERVICE)" ]; then \
 		echo "Error: SERVICE parameter is required"; \
@@ -72,55 +78,37 @@ onboard:
 		exit 1; \
 	fi
 	@echo "Onboarding new service: $(SERVICE)"
-	@echo ""
-	@echo "Step 1: Creating service scaffolding..."
-	@mkdir -p cmd
-	@sed -e 's/{{SERVICE}}/$(SERVICE)/g' \
-	     templates/cmd/service.go.tmpl > cmd/$(SERVICE).go
-	@echo "  - Created cmd/$(SERVICE).go"
-	@mkdir -p internal/$(SERVICE)
-	@sed -e 's/{{SERVICE}}/$(SERVICE)/g' \
-	     templates/internal/service.go.tmpl > internal/$(SERVICE)/$(SERVICE).go
-	@echo "  - Created internal/$(SERVICE)/$(SERVICE).go"
-	@echo ""
-	@echo "Step 2: Fetching SDK and extracting descriptions..."
 	@$(MAKE) update SERVICE=$(SERVICE)
-	@echo ""
-	@echo "Service $(SERVICE) onboarded successfully!"
-	@echo ""
-	@echo "Files created:"
-	@echo "  - cmd/$(SERVICE).go"
-	@echo "  - internal/$(SERVICE)/$(SERVICE).go"
-	@echo "  - cmd/descriptions/$(SERVICE).json"
+	@if ! echo "$(CATALOG_SERVICES)" | tr ' ' '\n' | grep -qx '$(SERVICE)'; then \
+		echo ""; \
+		echo "Add $(SERVICE) to $(CATALOG), keeping both lists sorted:"; \
+		echo '  import "github.com/equinix/equinix-sdk-go/services/$(SERVICE)"'; \
+		echo '  define("$(SERVICE)", $(SERVICE).NewConfiguration, $(SERVICE).NewAPIClient),'; \
+	fi
 	@echo ""
 	@echo "Next steps:"
-	@echo "1. Review and adjust the generated files as needed"
-	@echo "2. Add service-specific aliases in cmd/$(SERVICE).go if desired"
-	@echo "3. Run 'make build' to verify the integration"
-	@echo "4. Run 'make docs' to generate documentation"
-	@echo "5. Update README.md with information about the new service"
+	@echo "1. Run 'make build' and 'make test' to verify the integration"
+	@echo "2. Run 'make docs' to generate documentation"
+	@echo "3. Update README.md with information about the new service"
 
-# generate-all - Onboard/update all service integrations by fetching latest SDK
-# and looping over all services that exist in the SDK
+# generate-all - Update all service integrations by fetching the latest SDK
+# and re-extracting the descriptions of every service in the catalog
 # Usage: make generate-all
-# This will:
-# 1. Update the SDK package to the latest version
-# 2. Extract SDK descriptions and save to cmd/descriptions/<service>.json
+# SDK services that aren't in the catalog are listed, not added.
 generate-all:
 	@echo "Generating all services"
 	@echo "Step 1: Fetching SDK package..."
 	@go get $$(go list -f '{{.Path}}@{{.Version}}' -m github.com/equinix/equinix-sdk-go)
 	@go mod tidy
 	@echo ""
-	@echo "Step 2: Onboarding all service packages in the SDK..."
-	@mkdir -p cmd/descriptions
+	@echo "Step 2: Updating the descriptions of every service in $(CATALOG)..."
+	@for SERVICE in $(CATALOG_SERVICES); do \
+	  $(MAKE) update SERVICE=$$SERVICE || exit 1; \
+	done
 	@SDK_PATH=$$(go list -f '{{.Dir}}' -m github.com/equinix/equinix-sdk-go)/services; \
-	if [ -z "$$SDK_PATH" ] || [ ! -d "$$SDK_PATH" ]; then \
-		echo "Error: Could not find SDK path for services"; \
-		echo "Make sure github.com/equinix/equinix-sdk-go/services is a valid module"; \
-		exit 1; \
-	fi; \
-	SERVICES=$$(ls -1 $$SDK_PATH); \
-	for SERVICE in $$SERVICES; do \
-	  $(MAKE) onboard SERVICE=$$SERVICE; \
-	done;
+	MISSING=$$(ls -1 $$SDK_PATH | grep -vxF "$$(echo $(CATALOG_SERVICES) | tr ' ' '\n')"); \
+	if [ -n "$$MISSING" ]; then \
+		echo ""; \
+		echo "SDK services not in $(CATALOG) (run 'make onboard SERVICE=<name>' to add one):"; \
+		echo "$$MISSING" | sed 's/^/  - /'; \
+	fi

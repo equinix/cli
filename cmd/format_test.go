@@ -31,7 +31,11 @@ func TestE2E_ServiceCommandRejectsUnknownFormat(t *testing.T) {
 
 func TestE2E_ServiceCommandYAMLFormat(t *testing.T) {
 	newFakeEquinixAPI(t)
-	t.Cleanup(func() { _ = fabricv4Cmd.PersistentFlags().Set("format", "json") })
+	t.Cleanup(func() {
+		if fabric, _, err := rootCmd.Find([]string{"fabricv4"}); err == nil {
+			_ = fabric.PersistentFlags().Set("format", "json")
+		}
+	})
 
 	out, err := runCLI(t, "fabricv4", "ip-blocks", "get-ip-block", "--uuid", testIPBlockUUID, "-f", "yaml")
 	if err != nil {

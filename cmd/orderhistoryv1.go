@@ -46,7 +46,7 @@ func init() {
 	orderhistoryv1Cmd.PersistentFlags().BoolVar(&orderhistoryv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for orderhistoryv1
-	orderhistoryv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(orderhistoryv1Cmd, orderhistoryv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(orderhistoryv1Descriptions); err != nil {

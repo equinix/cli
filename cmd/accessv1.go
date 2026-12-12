@@ -46,7 +46,7 @@ func init() {
 	accessv1Cmd.PersistentFlags().BoolVar(&accessv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for accessv1
-	accessv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(accessv1Cmd, accessv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(accessv1Descriptions); err != nil {

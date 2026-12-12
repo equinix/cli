@@ -46,7 +46,7 @@ func init() {
 	getprojectsv2Cmd.PersistentFlags().BoolVar(&getprojectsv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for getprojectsv2
-	getprojectsv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(getprojectsv2Cmd, getprojectsv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(getprojectsv2Descriptions); err != nil {

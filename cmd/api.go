@@ -13,7 +13,7 @@ import (
 
 var method string
 var data string
-var format string
+var format outputFormat
 var portal bool
 var debug bool
 
@@ -86,7 +86,7 @@ func init() {
 	rootCmd.AddCommand(apiCmd)
 	apiCmd.Flags().StringVarP(&method, "method", "X", "GET", "HTTP method to use")
 	apiCmd.Flags().StringVarP(&data, "data", "d", "", "Data to send with POST/PUT requests")
-	apiCmd.Flags().StringVarP(&format, "format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(apiCmd, apiCmd.Flags(), &format)
 	apiCmd.Flags().BoolVar(&portal, "portal", false, "Use Equinix Portal API (cookie auth)")
 	apiCmd.Flags().BoolVar(&debug, "debug", false, "Enable debug logging for HTTP requests and responses")
 }

@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/equinix/cli/internal/casing"
+	"github.com/equinix/cli/internal/descriptions"
 	"github.com/equinix/cli/internal/parser"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -30,26 +31,19 @@ type ServiceInfo struct {
 	Description string
 }
 
-// descriptionsData holds the loaded SDK descriptions
-var descriptionsData *parser.SDKDescriptions
-
-// LoadDescriptions loads SDK descriptions from embedded JSON data
-func LoadDescriptions(jsonData []byte) error {
-	var descriptions parser.SDKDescriptions
-	if err := json.Unmarshal(jsonData, &descriptions); err != nil {
-		return fmt.Errorf("failed to unmarshal descriptions: %w", err)
-	}
-	descriptionsData = &descriptions
-	return nil
-}
+// descriptionsData is the documentation of the service package whose
+// commands ServiceCommands is registering. Lookups happen only while the
+// commands are built, so one package at a time is enough.
+var descriptionsData *descriptions.Package
 
 // ServiceCommands dynamically creates Cobra commands for each API service
 // in the provided API client using reflection. It creates a subcommand for each
 // service field that ends with "Api" or "ApiService".
-func ServiceCommands(parentCmd *cobra.Command, client APIClientInterface, _ string) error {
+func ServiceCommands(parentCmd *cobra.Command, client APIClientInterface, packageName string) error {
 	if client == nil {
 		return fmt.Errorf("client cannot be nil")
 	}
+	descriptionsData = descriptions.For(packageName)
 
 	clientValue := reflect.ValueOf(client)
 	if clientValue.Kind() == reflect.Pointer {
@@ -196,34 +190,27 @@ func extractMethodDescription(service interface{}, methodName string, _ reflect.
 	// Remove "Execute" suffix to get the builder method name
 	builderMethodName := strings.TrimSuffix(methodName, "Execute")
 
-	// Try to get description from loaded SDK descriptions
-	if descriptionsData != nil {
-		// Get service name from the service type
-		serviceName := getServiceNameFromType(service)
+	// Use the SDK descriptions when the method has them
+	if methodDesc, ok := descriptionsData.Method(getServiceNameFromType(service), builderMethodName); ok {
+		cmdName := extractMethodName(builderMethodName)
 
-		if serviceDesc, exists := descriptionsData.Services[serviceName]; exists {
-			if methodDesc, exists := serviceDesc.Methods[builderMethodName]; exists {
-				cmdName := extractMethodName(builderMethodName)
+		shortDesc := methodDesc.Short
+		if shortDesc == "" {
+			shortDesc = fmt.Sprintf("Execute %s operation", cmdName)
+		}
 
-				shortDesc := methodDesc.ShortDescription
-				if shortDesc == "" {
-					shortDesc = fmt.Sprintf("Execute %s operation", cmdName)
-				}
+		longDesc := methodDesc.Long
+		if longDesc == "" {
+			longDesc = shortDesc
+		}
 
-				longDesc := methodDesc.LongDescription
-				if longDesc == "" {
-					longDesc = shortDesc
-				}
+		// Add usage hint to long description
+		longDesc = fmt.Sprintf("%s\n\nUse --request flag to provide optional JSON payload fields.", longDesc)
 
-				// Add usage hint to long description
-				longDesc = fmt.Sprintf("%s\n\nUse --request flag to provide optional JSON payload fields.", longDesc)
-
-				return MethodDescription{
-					Short:                 shortDesc,
-					Long:                  longDesc,
-					ParameterDescriptions: methodDesc.Parameters,
-				}
-			}
+		return MethodDescription{
+			Short:                 shortDesc,
+			Long:                  longDesc,
+			ParameterDescriptions: methodDesc.Params,
 		}
 	}
 
@@ -1204,27 +1191,7 @@ func addBuilderFlagForType(cmd *cobra.Command, paramName string, paramType refle
 
 // getFieldDescription looks up field description from SDK documentation
 func getFieldDescription(typeName string, fieldName string) string {
-	if descriptionsData == nil {
-		return ""
-	}
-
-	// Look in global types first
-	if typeDesc, ok := descriptionsData.Types[typeName]; ok {
-		if fieldDesc, ok := typeDesc.Fields[fieldName]; ok {
-			return fieldDesc.Description
-		}
-	}
-
-	// Also check in service-specific types
-	for _, service := range descriptionsData.Services {
-		if typeDesc, ok := service.Types[typeName]; ok {
-			if fieldDesc, ok := typeDesc.Fields[fieldName]; ok {
-				return fieldDesc.Description
-			}
-		}
-	}
-
-	return ""
+	return descriptionsData.FieldDescription(typeName, fieldName)
 }
 
 // expandStructFields recursively expands struct fields into CLI flags

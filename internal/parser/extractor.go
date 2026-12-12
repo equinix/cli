@@ -3,7 +3,6 @@
 package parser
 
 import (
-	"encoding/json"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -304,33 +303,4 @@ func parseFile(filePath string, descriptions *SDKDescriptions) error {
 	}
 
 	return nil
-}
-
-// SaveToFile saves descriptions to a JSON file
-func (d *SDKDescriptions) SaveToFile(filePath string) error {
-	data, err := json.MarshalIndent(d, "", "  ")
-	if err != nil {
-		return fmt.Errorf("failed to marshal descriptions: %w", err)
-	}
-
-	if err := os.WriteFile(filePath, data, 0644); err != nil {
-		return fmt.Errorf("failed to write file: %w", err)
-	}
-
-	return nil
-}
-
-// LoadFromFile loads descriptions from a JSON file
-func LoadFromFile(filePath string) (*SDKDescriptions, error) {
-	data, err := os.ReadFile(filePath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read file: %w", err)
-	}
-
-	var descriptions SDKDescriptions
-	if err := json.Unmarshal(data, &descriptions); err != nil {
-		return nil, fmt.Errorf("failed to unmarshal descriptions: %w", err)
-	}
-
-	return &descriptions, nil
 }

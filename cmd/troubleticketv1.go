@@ -46,7 +46,7 @@ func init() {
 	troubleticketv1Cmd.PersistentFlags().BoolVar(&troubleticketv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for troubleticketv1
-	troubleticketv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(troubleticketv1Cmd, troubleticketv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(troubleticketv1Descriptions); err != nil {

@@ -46,7 +46,7 @@ func init() {
 	workvisitv1Cmd.PersistentFlags().BoolVar(&workvisitv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for workvisitv1
-	workvisitv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(workvisitv1Cmd, workvisitv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(workvisitv1Descriptions); err != nil {

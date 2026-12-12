@@ -46,7 +46,7 @@ func init() {
 	smarthandsv1Cmd.PersistentFlags().BoolVar(&smarthandsv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for smarthandsv1
-	smarthandsv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(smarthandsv1Cmd, smarthandsv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(smarthandsv1Descriptions); err != nil {

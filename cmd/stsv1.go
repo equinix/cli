@@ -46,7 +46,7 @@ func init() {
 	stsv1Cmd.PersistentFlags().BoolVar(&stsv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for stsv1
-	stsv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(stsv1Cmd, stsv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(stsv1Descriptions); err != nil {

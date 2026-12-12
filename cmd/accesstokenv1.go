@@ -46,7 +46,7 @@ func init() {
 	accesstokenv1Cmd.PersistentFlags().BoolVar(&accesstokenv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for accesstokenv1
-	accesstokenv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(accesstokenv1Cmd, accesstokenv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(accesstokenv1Descriptions); err != nil {

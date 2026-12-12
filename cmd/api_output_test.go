@@ -69,7 +69,7 @@ func TestE2E_APINonJSONResponseIsPrintedAsIs(t *testing.T) {
 // An unknown --format used to make the request and print a blank line.
 func TestE2E_APIRejectsUnknownFormat(t *testing.T) {
 	var requests int
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		requests++
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]string{
@@ -94,7 +94,7 @@ func TestE2E_APIRejectsUnknownFormat(t *testing.T) {
 	if err == nil {
 		t.Fatalf("command succeeded with --format xml, output %q", out)
 	}
-	if want := `invalid --format "xml": must be json or yaml`; err.Error() != want {
+	if want := `invalid argument "xml" for "-f, --format" flag: must be json or yaml`; err.Error() != want {
 		t.Errorf("error = %q, want %q", err, want)
 	}
 	if requests != 0 {

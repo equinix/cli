@@ -46,7 +46,7 @@ func init() {
 	attachmentsv1Cmd.PersistentFlags().BoolVar(&attachmentsv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for attachmentsv1
-	attachmentsv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(attachmentsv1Cmd, attachmentsv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(attachmentsv1Descriptions); err != nil {

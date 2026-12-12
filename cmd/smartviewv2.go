@@ -46,7 +46,7 @@ func init() {
 	smartviewv2Cmd.PersistentFlags().BoolVar(&smartviewv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for smartviewv2
-	smartviewv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(smartviewv2Cmd, smartviewv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(smartviewv2Descriptions); err != nil {

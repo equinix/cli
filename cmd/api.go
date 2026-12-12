@@ -13,7 +13,7 @@ import (
 
 var method string
 var data string
-var format string
+var format outputFormat
 var portal bool
 var debug bool
 
@@ -23,13 +23,6 @@ var apiCmd = &cobra.Command{
 	Short: "Make a raw API request to the given Equinix API path",
 	Long:  `Make a raw authenticated request to the Equinix API using your configured credentials.`,
 	Args:  cobra.ExactArgs(1),
-	PreRunE: func(_ *cobra.Command, _ []string) error {
-		switch format {
-		case "json", "yaml":
-			return nil
-		}
-		return fmt.Errorf("invalid --format %q: must be json or yaml", format)
-	},
 	Run: func(_ *cobra.Command, args []string) {
 		path := args[0]
 
@@ -93,7 +86,7 @@ func init() {
 	rootCmd.AddCommand(apiCmd)
 	apiCmd.Flags().StringVarP(&method, "method", "X", "GET", "HTTP method to use")
 	apiCmd.Flags().StringVarP(&data, "data", "d", "", "Data to send with POST/PUT requests")
-	apiCmd.Flags().StringVarP(&format, "format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(apiCmd, apiCmd.Flags(), &format)
 	apiCmd.Flags().BoolVar(&portal, "portal", false, "Use Equinix Portal API (cookie auth)")
 	apiCmd.Flags().BoolVar(&debug, "debug", false, "Enable debug logging for HTTP requests and responses")
 }

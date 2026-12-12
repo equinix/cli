@@ -46,7 +46,7 @@ func init() {
 	lookupv2Cmd.PersistentFlags().BoolVar(&lookupv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for lookupv2
-	lookupv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(lookupv2Cmd, lookupv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(lookupv2Descriptions); err != nil {

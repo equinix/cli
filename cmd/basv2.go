@@ -46,7 +46,7 @@ func init() {
 	basv2Cmd.PersistentFlags().BoolVar(&basv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for basv2
-	basv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(basv2Cmd, basv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(basv2Descriptions); err != nil {

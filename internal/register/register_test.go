@@ -27,7 +27,11 @@ func TestBuildStructFromFlagsNestedStruct(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	got := buildStructFromFlags(cmd, "req", reflect.TypeOf(testOuter{})).Interface().(testOuter)
+	v, err := buildStructFromFlags(cmd, "req", reflect.TypeOf(testOuter{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := v.Interface().(testOuter)
 
 	if got.Inner == nil || got.Inner.Name == nil || *got.Inner.Name != "router-1" {
 		t.Errorf("expected Inner.Name to be set from --req-inner-name, got %+v", got.Inner)
@@ -45,7 +49,11 @@ func TestBuildStructFromFlagsNestedStructUnset(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	got := buildStructFromFlags(cmd, "req", reflect.TypeOf(testOuter{})).Interface().(testOuter)
+	v, err := buildStructFromFlags(cmd, "req", reflect.TypeOf(testOuter{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := v.Interface().(testOuter)
 
 	if got.Inner != nil {
 		t.Errorf("expected Inner to stay nil when none of its flags changed, got %+v", got.Inner)

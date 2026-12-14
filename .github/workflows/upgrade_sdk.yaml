@@ -120,8 +120,8 @@ jobs:
           branch: sdk-upgrade/${{ steps.detect.outputs.version }}
           delete-branch: true
           draft: ${{ steps.report.outputs.failed == 'true' }}
-          commit-message: "fix(deps): update equinix-sdk-go to ${{ steps.detect.outputs.version }}"
-          title: "fix(deps): update equinix-sdk-go to ${{ steps.detect.outputs.version }}"
+          commit-message: "feat(deps): update equinix-sdk-go to ${{ steps.detect.outputs.version }}"
+          title: "feat(deps): update equinix-sdk-go to ${{ steps.detect.outputs.version }}"
           body: |
             Upgrades `equinix-sdk-go` to ${{ steps.detect.outputs.version }}.
             Regenerates service descriptions, code formatting and docs.

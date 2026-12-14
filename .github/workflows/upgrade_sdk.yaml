@@ -1,0 +1,147 @@
+name: Upgrade equinix-sdk-go
+
+# Renovate ignores equinix-sdk-go (see renovate.json). This workflow upgrades it,
+# regenerates code and docs, and opens a pull request. If a step fails, the
+# pull request is a draft with a sticky comment that names the failed step.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upgrade-sdk
+  cancel-in-progress: false
+
+env:
+  SDK_MODULE: github.com/equinix/equinix-sdk-go
+
+jobs:
+  upgrade:
+    name: Upgrade SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      # Skip when go.mod is current, or when a branch for the latest version
+      # exists already. The second check stops reruns from reopening a closed PR.
+      - name: Detect new SDK release
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(go list -m -f '{{.Version}}' "$SDK_MODULE")
+          latest=$(go list -m -f '{{.Version}}' "${SDK_MODULE}@latest")
+          echo "current=$current latest=$latest"
+
+          upgrade=false
+          newest=$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -n 1)
+          if [ "$current" != "$latest" ] && [ "$newest" = "$latest" ]; then
+            existing=$(gh pr list --head "sdk-upgrade/${latest}" --state all --json number --jq length)
+            if [ "$existing" = "0" ]; then
+              upgrade=true
+            fi
+          fi
+
+          echo "version=$latest" >> "$GITHUB_OUTPUT"
+          echo "upgrade=$upgrade" >> "$GITHUB_OUTPUT"
+
+      - name: Edit go.mod
+        id: bump
+        if: steps.detect.outputs.upgrade == 'true'
+        env:
+          VERSION: ${{ steps.detect.outputs.version }}
+        run: go mod edit -require="${SDK_MODULE}@${VERSION}"
+
+      - name: Tidy modules
+        id: tidy
+        if: steps.detect.outputs.upgrade == 'true'
+        run: go mod tidy
+
+      - name: Regenerate service descriptions
+        id: regenerate
+        if: steps.detect.outputs.upgrade == 'true'
+        run: make generate-all
+
+      - name: Format code
+        id: format
+        if: steps.detect.outputs.upgrade == 'true'
+        run: make fmt
+
+      - name: Build
+        id: build
+        if: steps.detect.outputs.upgrade == 'true'
+        run: make build
+
+      - name: Regenerate docs
+        id: docs
+        if: steps.detect.outputs.upgrade == 'true'
+        run: make docs
+
+      - name: Run unit tests
+        id: test
+        if: steps.detect.outputs.upgrade == 'true'
+        run: go test -count=1 -skip '^TestE2E_' ./...
+
+      - name: Report result
+        id: report
+        if: always() && steps.detect.outputs.upgrade == 'true'
+        env:
+          VERSION: ${{ steps.detect.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPORT_PATH: ${{ runner.temp }}/upgrade-report.md
+          OUTCOME_BUMP: ${{ steps.bump.outcome }}
+          OUTCOME_TIDY: ${{ steps.tidy.outcome }}
+          OUTCOME_REGENERATE: ${{ steps.regenerate.outcome }}
+          OUTCOME_FORMAT: ${{ steps.format.outcome }}
+          OUTCOME_BUILD: ${{ steps.build.outcome }}
+          OUTCOME_DOCS: ${{ steps.docs.outcome }}
+          OUTCOME_TEST: ${{ steps.test.outcome }}
+        run: .github/scripts/upgrade_report.sh
+
+      # Set SDK_UPGRADE_TOKEN (a PAT or GitHub App token) so that checks run on
+      # the new PR. Pull requests that GITHUB_TOKEN creates do not start workflows.
+      - name: Open pull request
+        id: pr
+        if: always() && steps.detect.outputs.upgrade == 'true'
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ secrets.SDK_UPGRADE_TOKEN || github.token }}
+          branch: sdk-upgrade/${{ steps.detect.outputs.version }}
+          delete-branch: true
+          draft: ${{ steps.report.outputs.failed == 'true' }}
+          commit-message: "fix(deps): update equinix-sdk-go to ${{ steps.detect.outputs.version }}"
+          title: "fix(deps): update equinix-sdk-go to ${{ steps.detect.outputs.version }}"
+          body: |
+            Upgrades `equinix-sdk-go` to ${{ steps.detect.outputs.version }}.
+            Regenerates service descriptions, code formatting and docs.
+
+            [SDK release notes](https://github.com/equinix/equinix-sdk-go/releases/tag/${{ steps.detect.outputs.version }})
+
+      - name: Comment on failure
+        if: always() && steps.pr.outputs.pull-request-number && steps.report.outputs.failed == 'true'
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        with:
+          GITHUB_TOKEN: ${{ secrets.SDK_UPGRADE_TOKEN || github.token }}
+          number: ${{ steps.pr.outputs.pull-request-number }}
+          header: sdk-upgrade-failure
+          path: ${{ runner.temp }}/upgrade-report.md
+
+      - name: Remove failure comment
+        if: always() && steps.pr.outputs.pull-request-number && steps.report.outputs.failed == 'false'
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        with:
+          GITHUB_TOKEN: ${{ secrets.SDK_UPGRADE_TOKEN || github.token }}
+          number: ${{ steps.pr.outputs.pull-request-number }}
+          header: sdk-upgrade-failure
+          delete: true

@@ -1,4 +1,4 @@
-.PHONY: lint fix test build docs docs-check onboard update
+.PHONY: lint fix fmt test build docs docs-check onboard update
 BINARY=equinix
 
 GOLANGCI_LINT=go tool -modfile=tools/go.mod golangci-lint
@@ -8,6 +8,9 @@ lint:
 
 fix:
 	$(GOLANGCI_LINT) run -v --fix
+
+fmt:
+	$(GOLANGCI_LINT) fmt
 
 test:
 	go test -count=1 ./...

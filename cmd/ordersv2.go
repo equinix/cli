@@ -46,7 +46,7 @@ func init() {
 	ordersv2Cmd.PersistentFlags().BoolVar(&ordersv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for ordersv2
-	ordersv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(ordersv2Cmd, ordersv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(ordersv2Descriptions); err != nil {

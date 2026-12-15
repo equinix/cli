@@ -496,6 +496,8 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 			pretty, err = json.MarshalIndent(response, "", "  ")
 		case "yaml":
 			pretty, err = yaml.Marshal(response)
+		default:
+			return fmt.Errorf("unsupported --format %q: must be json or yaml", format)
 		}
 		if err != nil {
 			return fmt.Errorf("failed to format response: %w", err)

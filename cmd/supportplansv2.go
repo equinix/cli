@@ -46,7 +46,7 @@ func init() {
 	supportplansv2Cmd.PersistentFlags().BoolVar(&supportplansv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for supportplansv2
-	supportplansv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(supportplansv2Cmd, supportplansv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(supportplansv2Descriptions); err != nil {

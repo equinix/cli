@@ -46,7 +46,7 @@ func init() {
 	eiav2Cmd.PersistentFlags().BoolVar(&eiav2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for eiav2
-	eiav2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(eiav2Cmd, eiav2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(eiav2Descriptions); err != nil {

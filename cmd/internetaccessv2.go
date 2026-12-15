@@ -46,7 +46,7 @@ func init() {
 	internetaccessv2Cmd.PersistentFlags().BoolVar(&internetaccessv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for internetaccessv2
-	internetaccessv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(internetaccessv2Cmd, internetaccessv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(internetaccessv2Descriptions); err != nil {

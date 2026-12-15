@@ -46,7 +46,7 @@ func init() {
 	assetsv1Cmd.PersistentFlags().BoolVar(&assetsv1Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for assetsv1
-	assetsv1Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(assetsv1Cmd, assetsv1Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(assetsv1Descriptions); err != nil {

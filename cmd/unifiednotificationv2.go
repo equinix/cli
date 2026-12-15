@@ -46,7 +46,7 @@ func init() {
 	unifiednotificationv2Cmd.PersistentFlags().BoolVar(&unifiednotificationv2Debug, "debug", false, "Enable debug logging for HTTP requests")
 
 	// Add common format flag that will be inherited by all subcommands for unifiednotificationv2
-	unifiednotificationv2Cmd.PersistentFlags().StringP("format", "f", "json", "Format to use for output (json or yaml)")
+	addFormatFlag(unifiednotificationv2Cmd, unifiednotificationv2Cmd.PersistentFlags(), new(outputFormat))
 
 	// Load SDK descriptions for better command documentation
 	if err := register.LoadDescriptions(unifiednotificationv2Descriptions); err != nil {

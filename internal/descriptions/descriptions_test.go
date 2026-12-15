@@ -111,11 +111,18 @@ func TestGeneratedFilesMatchSDK(t *testing.T) {
 	if testing.Short() {
 		t.Skip("extracts every service from the SDK source")
 	}
+	// Not finding the SDK fails rather than skips: a skip would let CI pass
+	// without checking anything. -short is the way to opt out.
 	out, err := exec.Command("go", "list", "-f", "{{.Dir}}", "-m", "github.com/equinix/equinix-sdk-go").Output()
 	if err != nil {
-		t.Skipf("can't locate the SDK source: %v", err)
+		t.Fatalf("can't locate the SDK source (run with -short to skip): %v", err)
 	}
-	sdk := filepath.Join(strings.TrimSpace(string(out)), "services")
+	dir := strings.TrimSpace(string(out))
+	if dir == "" {
+		// go list reports no directory when the module isn't downloaded.
+		t.Fatal("the SDK module isn't downloaded: run go mod download, or run with -short to skip")
+	}
+	sdk := filepath.Join(dir, "services")
 
 	files, err := filepath.Glob("*_gen.go")
 	if err != nil {

@@ -30,7 +30,7 @@ docs-check: docs
 # Usage: make update SERVICE=fabricv4
 # This will:
 # 1. Update the SDK package to the latest version
-# 2. Extract SDK descriptions and save to cmd/descriptions/<service>.json
+# 2. Extract SDK descriptions and generate internal/descriptions/<service>_gen.go
 update:
 	@if [ -z "$(SERVICE)" ]; then \
 		echo "Error: SERVICE parameter is required"; \
@@ -43,7 +43,6 @@ update:
 	@go mod tidy
 	@echo ""
 	@echo "Step 2: Extracting SDK descriptions..."
-	@mkdir -p cmd/descriptions
 	@SDK_PATH=$$(go list -f '{{.Dir}}' -m github.com/equinix/equinix-sdk-go)/services/$(SERVICE); \
 	if [ -z "$$SDK_PATH" ] || [ ! -d "$$SDK_PATH" ]; then \
 		echo "Error: Could not find SDK path for $(SERVICE)"; \
@@ -51,16 +50,16 @@ update:
 		exit 1; \
 	fi; \
 	echo "Extracting descriptions from: $$SDK_PATH"; \
-	go run cmd/extract-descriptions/main.go --sdk-path "$$SDK_PATH" --output cmd/descriptions/$(SERVICE).json
+	go run ./cmd/extract-descriptions --sdk-path "$$SDK_PATH" --service $(SERVICE)
 	@echo ""
 	@echo "Service $(SERVICE) updated successfully!"
-	@echo "Description file: cmd/descriptions/$(SERVICE).json"
+	@echo "Descriptions: internal/descriptions/$(SERVICE)_gen.go"
 	@echo ""
 	@echo "Next steps:"
 	@echo "1. Review the updated SDK integration"
 	@echo "2. Run 'make build' to verify the changes"
 	@echo "3. Run 'make docs' to update documentation"
-	@echo "4. Commit the changes including go.mod, go.sum, and cmd/descriptions/$(SERVICE).json"
+	@echo "4. Commit the changes including go.mod, go.sum, and internal/descriptions/$(SERVICE)_gen.go"
 
 # Services the CLI exposes, as listed in internal/services/catalog.go
 CATALOG=internal/services/catalog.go

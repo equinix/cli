@@ -11,13 +11,18 @@ import (
 
 func main() {
 	sdkPath := flag.String("sdk-path", "", "Path to the SDK source directory (required)")
-	outputFile := flag.String("output", "descriptions.json", "Output JSON file path")
+	service := flag.String("service", "", "SDK service package name, such as fabricv4 (required)")
+	outputFile := flag.String("output", "", "Output Go file path (default internal/descriptions/<service>_gen.go)")
 	flag.Parse()
 
-	if *sdkPath == "" {
-		fmt.Fprintln(os.Stderr, "Error: --sdk-path is required")
+	if *sdkPath == "" || *service == "" {
+		fmt.Fprintln(os.Stderr, "Error: --sdk-path and --service are required")
 		flag.Usage()
 		os.Exit(1)
+	}
+
+	if *outputFile == "" {
+		*outputFile = "internal/descriptions/" + *service + "_gen.go"
 	}
 
 	fmt.Printf("Extracting descriptions from SDK at: %s\n", *sdkPath)
@@ -34,7 +39,7 @@ func main() {
 	fmt.Printf("Found %d global types\n", len(descriptions.Types))
 
 	fmt.Printf("Saving descriptions to: %s\n", *outputFile)
-	if err := descriptions.SaveToFile(*outputFile); err != nil {
+	if err := descriptions.WriteGoFile(*service, *outputFile); err != nil {
 		fmt.Fprintf(os.Stderr, "Error saving descriptions: %v\n", err)
 		os.Exit(1)
 	}

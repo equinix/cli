@@ -20,9 +20,18 @@ define("fabricv4", fabricv4.NewConfiguration, fabricv4.NewAPIClient),
 `define` is generic over the SDK package's `Configuration` and `APIClient`
 types, so a mismatched pair fails to compile. `cmd/service_commands.go` builds
 one command per catalog entry with the shared `--debug` and `--format` flags,
-loads `cmd/descriptions/<service>.json` for help text, and registers the
-subcommands from the SDK client. No service has its own `cmd` or `internal`
+and registers the subcommands from the SDK client, with help text from
+`internal/descriptions/<service>_gen.go`. No service has its own `cmd` or `internal`
 file.
+
+### Descriptions
+
+The help text comes from the SDK's doc comments. `cmd/extract-descriptions`
+reads them and generates Go source, one `internal/descriptions/<service>_gen.go`
+per service, made only of sorted slices, structs and strings. The linker lays
+that out in the binary, so nothing is parsed at startup. Don't edit the files
+by hand; run `make update SERVICE=<service>`. `make test` fails if a file no
+longer matches what the SDK in `go.mod` generates.
 
 ## Adding one New Service
 
@@ -32,7 +41,7 @@ To onboard a single new Equinix service (e.g., fabricv5):
 make onboard SERVICE=fabricv5
 ```
 
-This fetches the SDK and writes `cmd/descriptions/<service>.json`. If the
+This fetches the SDK and generates `internal/descriptions/<service>_gen.go`. If the
 service isn't in the catalog yet, it prints the import and `define` line to add
 to `internal/services/catalog.go`. Keep both lists sorted; `make test` checks
 the order and that every service has a descriptions file.
@@ -53,7 +62,7 @@ make generate-all
 It also lists SDK services that aren't in the catalog, without adding them.
 
 After generating, you'll need to:
-1. Review the changes to `go.mod` and `cmd/descriptions/`
+1. Review the changes to `go.mod` and `internal/descriptions/`
 2. Run `make build` and `make docs` to verify the integration
 
 ## Building

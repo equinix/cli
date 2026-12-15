@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"embed"
 	"fmt"
 	"os"
 
@@ -12,12 +11,6 @@ import (
 	"github.com/equinix/cli/internal/services"
 	"github.com/spf13/cobra"
 )
-
-// descriptionFiles holds the SDK descriptions of each service, as written by
-// make update, at descriptions/<name>.json.
-//
-//go:embed descriptions/*.json
-var descriptionFiles embed.FS
 
 func init() {
 	for _, svc := range services.All {
@@ -55,15 +48,10 @@ providing access to all available API services.`, svc.Name),
 	cmd.PersistentFlags().BoolVar(&debug, "debug", false, "Enable debug logging for HTTP requests")
 	format.AddFlag(cmd, cmd.PersistentFlags(), new(format.Flag))
 
-	if descriptions, err := descriptionFiles.ReadFile("descriptions/" + svc.Name + ".json"); err != nil {
-		fmt.Fprintf(os.Stderr, "Warning: Could not read %s descriptions: %v\n", svc.Name, err)
-	} else if err := register.LoadDescriptions(descriptions); err != nil {
-		fmt.Fprintf(os.Stderr, "Warning: Could not load %s descriptions: %v\n", svc.Name, err)
-	}
-
 	// Commands are registered at startup from a client without credentials,
-	// for help and discovery. A failure leaves the service without commands
-	// instead of stopping the CLI.
+	// for help and discovery, with help text from the generated
+	// internal/descriptions data. A failure leaves the service without
+	// commands instead of stopping the CLI.
 	client, err := svc.DiscoveryClient()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Warning: Could not register %s commands: %v\n", svc.Name, err)

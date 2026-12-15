@@ -88,7 +88,7 @@ func TestE2E_APIRejectsUnknownFormat(t *testing.T) {
 	orig := http.DefaultTransport
 	http.DefaultTransport = redirectTransport{target: target, base: orig}
 	t.Cleanup(func() { http.DefaultTransport = orig })
-	t.Cleanup(func() { format = "json" })
+	t.Cleanup(func() { outputFormat = "json" })
 
 	out, err := runCLI(t, "api", "fabric/v4/ports", "--format", "xml")
 	if err == nil {

@@ -14,10 +14,10 @@ import (
 	"strings"
 
 	"github.com/equinix/cli/internal/casing"
+	"github.com/equinix/cli/internal/format"
 	"github.com/equinix/cli/internal/parser"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
-	"go.yaml.in/yaml/v4"
 )
 
 // APIClientInterface represents any API client that can be used for command registration
@@ -481,24 +481,12 @@ func executeMethod(cmd *cobra.Command, serviceName string, _ reflect.Method, bui
 
 	// Format and display the result (first return value)
 	if hasModel && !result[0].IsNil() {
-		var pretty []byte
 		response := result[0].Interface()
-
-		// TODO: move formatting elsewhere, possibly replicating
-		// output package from metal CLI
-		format, err := cmd.InheritedFlags().GetString("format")
+		outputFormat, err := cmd.InheritedFlags().GetString("format")
 		if err != nil {
 			return fmt.Errorf("failed to get format flag: %w", err)
 		}
-
-		switch format {
-		case "json":
-			pretty, err = json.MarshalIndent(response, "", "  ")
-		case "yaml":
-			pretty, err = yaml.Marshal(response)
-		default:
-			return fmt.Errorf("unsupported --format %q: must be json or yaml", format)
-		}
+		pretty, err := format.Marshal(outputFormat, response)
 		if err != nil {
 			return fmt.Errorf("failed to format response: %w", err)
 		}

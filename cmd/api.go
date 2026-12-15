@@ -7,13 +7,13 @@ import (
 	"os"
 
 	"github.com/equinix/cli/internal/api"
+	"github.com/equinix/cli/internal/format"
 	"github.com/spf13/cobra"
-	"go.yaml.in/yaml/v4"
 )
 
 var method string
 var data string
-var format outputFormat
+var outputFormat format.Flag
 var portal bool
 var debug bool
 
@@ -63,16 +63,7 @@ var apiCmd = &cobra.Command{
 			return
 		}
 
-		var pretty []byte
-		// TODO: move formatting elsewhere, possibly replicating
-		// output package from metal CLI
-		switch format {
-		case "json":
-			pretty, err = json.MarshalIndent(raw, "", "  ")
-		case "yaml":
-			pretty, err = yaml.Marshal(raw)
-		}
-
+		pretty, err := format.Marshal(string(outputFormat), raw)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Failed to print response: %v\n", err)
 			os.Exit(1)
@@ -86,7 +77,7 @@ func init() {
 	rootCmd.AddCommand(apiCmd)
 	apiCmd.Flags().StringVarP(&method, "method", "X", "GET", "HTTP method to use")
 	apiCmd.Flags().StringVarP(&data, "data", "d", "", "Data to send with POST/PUT requests")
-	addFormatFlag(apiCmd, apiCmd.Flags(), &format)
+	format.AddFlag(apiCmd, apiCmd.Flags(), &outputFormat)
 	apiCmd.Flags().BoolVar(&portal, "portal", false, "Use Equinix Portal API (cookie auth)")
 	apiCmd.Flags().BoolVar(&debug, "debug", false, "Enable debug logging for HTTP requests and responses")
 }

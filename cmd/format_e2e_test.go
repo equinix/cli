@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/equinix/cli/internal/format"
 	"github.com/spf13/cobra"
 )
 
@@ -46,9 +47,11 @@ func TestE2E_ServiceCommandYAMLFormat(t *testing.T) {
 	}
 }
 
-// Running __complete through rootCmd would add cobra's completion commands
-// to the shared root, so this calls the registered completion function.
-func TestFormatFlagCompletion(t *testing.T) {
+// Both kinds of command register --format through format.AddFlag, which
+// internal/format tests. Running __complete through rootCmd would add cobra's
+// completion commands to the shared root, so this calls the registered
+// completion function.
+func TestE2E_FormatFlagCompletion(t *testing.T) {
 	for _, path := range [][]string{
 		{"api"},
 		{"fabricv4", "ip-blocks", "get-ip-block"},
@@ -62,8 +65,8 @@ func TestFormatFlagCompletion(t *testing.T) {
 			t.Fatalf("%v: no completion registered for --format", path)
 		}
 		got, directive := complete(c, nil, "")
-		if !slices.Equal(got, []string{"json", "yaml"}) || directive != cobra.ShellCompDirectiveNoFileComp {
-			t.Errorf("%v: completions = %v, %v; want [json yaml], no file completion", path, got, directive)
+		if !slices.Equal(got, format.Values) || directive != cobra.ShellCompDirectiveNoFileComp {
+			t.Errorf("%v: completions = %v, %v; want %v, no file completion", path, got, directive, format.Values)
 		}
 	}
 }

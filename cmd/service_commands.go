@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/equinix/cli/internal/api"
+	"github.com/equinix/cli/internal/format"
 	"github.com/equinix/cli/internal/naming"
 	"github.com/equinix/cli/internal/register"
 	"github.com/equinix/cli/internal/services"
@@ -52,7 +53,7 @@ providing access to all available API services.`, svc.Name),
 	}
 
 	cmd.PersistentFlags().BoolVar(&debug, "debug", false, "Enable debug logging for HTTP requests")
-	addFormatFlag(cmd, cmd.PersistentFlags(), new(outputFormat))
+	format.AddFlag(cmd, cmd.PersistentFlags(), new(format.Flag))
 
 	if descriptions, err := descriptionFiles.ReadFile("descriptions/" + svc.Name + ".json"); err != nil {
 		fmt.Fprintf(os.Stderr, "Warning: Could not read %s descriptions: %v\n", svc.Name, err)

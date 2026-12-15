@@ -29,8 +29,8 @@ import (
 	"github.com/equinix/equinix-sdk-go/services/workvisitv1"
 )
 
-// All lists every service the CLI exposes, sorted by name. To onboard a
-// service, add a line here and its descriptions file; see DEVELOPMENT.md.
+// All lists every service the CLI exposes, sorted by name. The sync-catalog
+// command writes this file from the SDK; see DEVELOPMENT.md.
 var All = []Service{
 	define("accesstokenv1", accesstokenv1.NewConfiguration, accesstokenv1.NewAPIClient),
 	define("accessv1", accessv1.NewConfiguration, accessv1.NewAPIClient),

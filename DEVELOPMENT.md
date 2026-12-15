@@ -59,11 +59,24 @@ To update the SDK and the descriptions of every service in the catalog:
 make generate-all
 ```
 
-It also lists SDK services that aren't in the catalog, without adding them.
+It first runs `make sync-catalog`, which rewrites `internal/services/catalog.go` to
+list every service in the SDK. New SDK services are onboarded and services that the
+SDK dropped are removed. Do not edit the catalog by hand for this.
 
 After generating, you'll need to:
-1. Review the changes to `go.mod` and `internal/descriptions/`
+1. Review the changes to `go.mod`, `internal/services/catalog.go` and `internal/descriptions/`
 2. Run `make build` and `make docs` to verify the integration
+
+## Automatic SDK upgrades
+
+The `Upgrade equinix-sdk-go` workflow (`.github/workflows/upgrade_sdk.yaml`) checks for a
+new SDK release every 6 hours. Renovate ignores the SDK. When a release exists, the
+workflow runs `go mod tidy`, `make generate-all`, `make fmt`, `make build`, `make docs`
+and the unit tests, then opens a pull request. A new SDK service is onboarded with no
+manual work, and the pull request description lists it.
+
+If a step fails, the pull request is a draft with a comment that names the failed step.
+Fix the problem, push to the branch and mark the pull request as ready for review.
 
 ## Building
 

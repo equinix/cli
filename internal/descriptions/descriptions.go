@@ -86,7 +86,9 @@ func (p *Package) Method(service, method string) (*Method, bool) {
 }
 
 // FieldDescription returns the description of a model type's field. It looks
-// in the package's types first, then in each service's types.
+// in the package's types first, then in each service's types. The generator
+// leaves out fields with no description, so the first description found is
+// the first non-empty one.
 func (p *Package) FieldDescription(typeName, fieldName string) string {
 	if p == nil {
 		return ""

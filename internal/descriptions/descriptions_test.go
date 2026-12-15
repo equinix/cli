@@ -19,6 +19,7 @@ var testPackage = &Package{
 			{Name: "GetPorts", Short: "List ports", Params: []parser.ParameterDescription{{Name: "limit"}}},
 		}, Types: []Type{
 			{Name: "Local", Fields: []Field{{Name: "Id", Description: "service-level"}}},
+			{Name: "Port", Fields: []Field{{Name: "Vlan", Description: "service-level vlan"}}},
 		}},
 	},
 	Types: []Type{
@@ -47,6 +48,9 @@ func TestFieldDescription(t *testing.T) {
 		{"Port", "Uuid", "port uuid"},
 		{"Port", "Name", "port name"},
 		{"Local", "Id", "service-level"}, // falls back to the service's types
+		// The package's Port has no Vlan field (the generator leaves out
+		// empty ones), so the lookup goes on to the service's Port.
+		{"Port", "Vlan", "service-level vlan"},
 		{"Port", "Missing", ""},
 		{"Missing", "Uuid", ""},
 	} {
@@ -92,6 +96,42 @@ func TestGeneratedDataIsSorted(t *testing.T) {
 				t.Errorf("%s/%s: methods are not sorted", name, s.Name)
 			}
 			typesSorted(name+"/"+s.Name, s.Types)
+		}
+	}
+}
+
+// The generator leaves out what adds nothing: empty field descriptions, types
+// with no described fields, the ...Execute methods and the SDK's plumbing
+// types.
+func TestGeneratedDataHasNoEmptyEntries(t *testing.T) {
+	checkTypes := func(where string, types []Type) {
+		for _, ty := range types {
+			if len(ty.Fields) == 0 {
+				t.Errorf("%s: type %s has no fields", where, ty.Name)
+			}
+			if slices.Contains([]string{"APIClient", "APIResponse", "BasicAuth", "Configuration"}, ty.Name) {
+				t.Errorf("%s: plumbing type %s is kept", where, ty.Name)
+			}
+			for _, f := range ty.Fields {
+				if f.Description == "" {
+					t.Errorf("%s: %s.%s has no description", where, ty.Name, f.Name)
+				}
+			}
+		}
+	}
+	for _, name := range Names() {
+		p := For(name)
+		checkTypes(name, p.Types)
+		for _, s := range p.Services {
+			if len(s.Methods) == 0 && len(s.Types) == 0 {
+				t.Errorf("%s/%s: service is empty", name, s.Name)
+			}
+			for _, m := range s.Methods {
+				if strings.HasSuffix(m.Name, "Execute") {
+					t.Errorf("%s/%s: %s is kept", name, s.Name, m.Name)
+				}
+			}
+			checkTypes(name+"/"+s.Name, s.Types)
 		}
 	}
 }

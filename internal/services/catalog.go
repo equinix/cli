@@ -6,6 +6,7 @@ import (
 	"github.com/equinix/equinix-sdk-go/services/assetsv1"
 	"github.com/equinix/equinix-sdk-go/services/attachmentsv1"
 	"github.com/equinix/equinix-sdk-go/services/basv2"
+	"github.com/equinix/equinix-sdk-go/services/diloav1"
 	"github.com/equinix/equinix-sdk-go/services/eiav2"
 	"github.com/equinix/equinix-sdk-go/services/fabricv4"
 	"github.com/equinix/equinix-sdk-go/services/getprojectsv2"
@@ -37,6 +38,7 @@ var All = []Service{
 	define("assetsv1", assetsv1.NewConfiguration, assetsv1.NewAPIClient),
 	define("attachmentsv1", attachmentsv1.NewConfiguration, attachmentsv1.NewAPIClient),
 	define("basv2", basv2.NewConfiguration, basv2.NewAPIClient),
+	define("diloav1", diloav1.NewConfiguration, diloav1.NewAPIClient),
 	define("eiav2", eiav2.NewConfiguration, eiav2.NewAPIClient),
 	define("fabricv4", fabricv4.NewConfiguration, fabricv4.NewAPIClient),
 	define("getprojectsv2", getprojectsv2.NewConfiguration, getprojectsv2.NewAPIClient),

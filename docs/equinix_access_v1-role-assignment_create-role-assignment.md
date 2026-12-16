@@ -18,9 +18,9 @@ equinix access v1-role-assignment create-role-assignment [flags]
       --create-role-assignment-input-additional-properties string     create-role-assignment-input-additional-properties (JSON)
       --create-role-assignment-input-assignment-scope-id string       create-role-assignment-input-assignment-scope-id
       --create-role-assignment-input-assignment-scope-parent string   create-role-assignment-input-assignment-scope-parent (JSON)
-      --create-role-assignment-input-assignment-scope-type string     Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION).
-      --create-role-assignment-input-principal string                 Globally unique string identifier for a principal formatted like \"principal:...\".
-      --create-role-assignment-input-role-id string                   Uniquely identifies an access policy within a project.
+      --create-role-assignment-input-assignment-scope-type string     Type of object refered to by assignmentScope id; must be one of the types allowed by the Role
+      --create-role-assignment-input-principal string                 The principal to be assigned to a Role.
+      --create-role-assignment-input-role-id string                   Id of the Role to be assigned to the principal.
   -h, --help[=true|false]                                             help for create-role-assignment
       --request string                                                JSON payload for additional optional fields not exposed as flags
 ```

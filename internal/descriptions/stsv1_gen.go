@@ -55,7 +55,7 @@ var stsv1Descriptions = Package{
 			{Name: "GroupMembershipClaim", Description: "Name of the claim in the ID tokens provided by this OIDC issuer whose value the STS should interpret as containing a user's group memberships, for authorization purposes. The value of the group membership claim in an ID token must be an array of strings, where each string is a unique, non-reassignable identifier for a group. When this property is not set, the STS does not interpret any claim from this provider as a group membership claim."},
 			{Name: "IdpId", Description: "Uniquely identifies a trusted Identity Provider within a root project."},
 			{Name: "IssuerLocation", Description: "The OIDC issuer location URL."},
-			{Name: "IssuerUri", Description: "An OIDC Issuer URI"},
+			{Name: "IssuerUri", Description: "The value of the `iss` claim as returned by this provider. Must be unique within the root project."},
 			{Name: "JwksRetrievedAt", Description: "Timestamp string formatted like: \\\"2025-02-13T17:10:00.864707507Z\\\"."},
 			{Name: "Name", Description: "A human-friendly name for the identity provider."},
 			{Name: "Rev", Description: "An opaque string that represents the revision of a given resource. Each time the resource is updated, this value   changes."},

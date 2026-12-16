@@ -1,4 +1,4 @@
-.PHONY: lint fix test build docs docs-check onboard update
+.PHONY: lint fix fmt test build docs docs-check onboard update sync-catalog generate-all
 BINARY=equinix
 
 GOLANGCI_LINT=go tool -modfile=tools/go.mod golangci-lint
@@ -8,6 +8,9 @@ lint:
 
 fix:
 	$(GOLANGCI_LINT) run -v --fix
+
+fmt:
+	$(GOLANGCI_LINT) fmt
 
 test:
 	go test -count=1 ./...
@@ -65,7 +68,8 @@ update:
 CATALOG=internal/services/catalog.go
 CATALOG_SERVICES=$$(sed -n 's/^\tdefine("\([a-z0-9]*\)".*/\1/p' $(CATALOG))
 
-# onboard - Add a new service integration
+# onboard - Add one new service integration by hand. "make generate-all" onboards
+# every new SDK service on its own.
 # Usage: make onboard SERVICE=fabricv5
 # This fetches the SDK and extracts the service's descriptions. The service
 # itself is one line in internal/services/catalog.go, which this prints if it
@@ -90,24 +94,26 @@ onboard:
 	@echo "2. Run 'make docs' to generate documentation"
 	@echo "3. Update README.md with information about the new service"
 
-# generate-all - Update all service integrations by fetching the latest SDK
-# and re-extracting the descriptions of every service in the catalog
+# sync-catalog - Make the catalog list every service in the SDK in go.mod
+# Usage: make sync-catalog
+# New SDK services are added and services that the SDK dropped are removed.
+sync-catalog:
+	@go run ./cmd/sync-catalog --sdk-path "$$(go list -f '{{.Dir}}' -m github.com/equinix/equinix-sdk-go)/services" --catalog $(CATALOG)
+
+# generate-all - Update all service integrations by fetching the latest SDK,
+# syncing the catalog with the SDK services, and re-extracting the
+# descriptions of every service in the catalog
 # Usage: make generate-all
-# SDK services that aren't in the catalog are listed, not added.
 generate-all:
 	@echo "Generating all services"
 	@echo "Step 1: Fetching SDK package..."
 	@go get $$(go list -f '{{.Path}}@{{.Version}}' -m github.com/equinix/equinix-sdk-go)
 	@go mod tidy
 	@echo ""
-	@echo "Step 2: Updating the descriptions of every service in $(CATALOG)..."
+	@echo "Step 2: Syncing $(CATALOG) with the SDK services..."
+	@$(MAKE) --no-print-directory sync-catalog
+	@echo ""
+	@echo "Step 3: Updating the descriptions of every service in $(CATALOG)..."
 	@for SERVICE in $(CATALOG_SERVICES); do \
 	  $(MAKE) update SERVICE=$$SERVICE || exit 1; \
 	done
-	@SDK_PATH=$$(go list -f '{{.Dir}}' -m github.com/equinix/equinix-sdk-go)/services; \
-	MISSING=$$(ls -1 $$SDK_PATH | grep -vxF "$$(echo $(CATALOG_SERVICES) | tr ' ' '\n')"); \
-	if [ -n "$$MISSING" ]; then \
-		echo ""; \
-		echo "SDK services not in $(CATALOG) (run 'make onboard SERVICE=<name>' to add one):"; \
-		echo "$$MISSING" | sed 's/^/  - /'; \
-	fi

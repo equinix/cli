@@ -8,5 +8,15 @@
   "internalChecksFilter": "strict",
   "postUpdateOptions": [
     "gomodTidy"
+  ],
+  "packageRules": [
+    {
+      "description": "The upgrade-sdk workflow upgrades equinix-sdk-go and regenerates code and docs.",
+      "matchPackageNames": [
+        "github.com/equinix/equinix-sdk-go",
+        "github.com/equinix/equinix-sdk-go/**"
+      ],
+      "enabled": false
+    }
   ]
 }

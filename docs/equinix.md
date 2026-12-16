@@ -22,6 +22,7 @@ Command-line interface for Equinix APIs
 * [equinix attachments](equinix_attachments.md)	 - Manage Equinix attachmentsv1 resources
 * [equinix bas](equinix_bas.md)	 - Manage Equinix basv2 resources
 * [equinix completion](equinix_completion.md)	 - Generate the autocompletion script for the specified shell
+* [equinix diloa](equinix_diloa.md)	 - Manage Equinix diloav1 resources
 * [equinix docs](equinix_docs.md)	 - Generate markdown documentation for this CLI
 * [equinix eia](equinix_eia.md)	 - Manage Equinix eiav2 resources
 * [equinix fabric](equinix_fabric.md)	 - Manage Equinix fabricv4 resources

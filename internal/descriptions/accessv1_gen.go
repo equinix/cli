@@ -128,11 +128,11 @@ var accessv1Descriptions = Package{
 			{Name: "Tags", Description: "Additional user-controlled data about this resource."},
 		}},
 		{Name: "CreateRoleAssignmentInput", Fields: []Field{
-			{Name: "Principal", Description: "Globally unique string identifier for a principal formatted like \\\"principal:...\\\"."},
-			{Name: "RoleId", Description: "Uniquely identifies an access policy within a project."},
+			{Name: "Principal", Description: "The principal to be assigned to a Role."},
+			{Name: "RoleId", Description: "Id of the Role to be assigned to the principal."},
 		}},
 		{Name: "CreateRoleAssignmentInputAssignmentScope", Fields: []Field{
-			{Name: "Type", Description: "Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION)."},
+			{Name: "Type", Description: "Type of object refered to by assignmentScope id; must be one of the types allowed by the Role"},
 		}},
 		{Name: "CreateRoleAssignmentInputAssignmentScopeParent", Fields: []Field{
 			{Name: "Id", Description: "Id the project that owns this port"},
@@ -236,14 +236,14 @@ var accessv1Descriptions = Package{
 			{Name: "NextPageToken", Description: "When paging through results, the NextPageToken indicates what page to read next. It is obtained from the previous   call."},
 		}},
 		{Name: "RoleAssignment", Fields: []Field{
-			{Name: "ProjectId", Description: "Globally unique identifier of a project."},
-			{Name: "RoleAssignmentId", Description: "Uniquely identifies an access policy within a project."},
-			{Name: "RoleId", Description: "Uniquely identifies an access policy within a project."},
+			{Name: "ProjectId", Description: "Id of the project that owns this assignment"},
+			{Name: "RoleAssignmentId", Description: "Immutable UUID of this RoleAssignment"},
+			{Name: "RoleId", Description: "Id of the Role assigned to the principal"},
 			{Name: "RoleName", Description: "Name of the Role assigned to the principal"},
 		}},
 		{Name: "RoleAssignmentAssignmentScope", Fields: []Field{
 			{Name: "Name", Description: "Name of object refered to by assignmentScope id"},
-			{Name: "Type", Description: "Type of object that defines the scope of a role assignment (e.g. PROJECT, ORGANIZATION)."},
+			{Name: "Type", Description: "Type of object refered to by assignmentScope id"},
 		}},
 		{Name: "RoleAssignmentAssignmentScopeParent", Fields: []Field{
 			{Name: "Id", Description: "Id the project that owns this port"},
@@ -255,7 +255,7 @@ var accessv1Descriptions = Package{
 		{Name: "RoleDetails", Fields: []Field{
 			{Name: "AssignmentScopeTypes", Description: "This Role may be assigned to a scope of any of these types."},
 			{Name: "Permissions", Description: "List of permissions assigned to this role"},
-			{Name: "RoleId", Description: "Uniquely identifies an access policy within a project."},
+			{Name: "RoleId", Description: "Immutable UUID of this Role"},
 		}},
 		{Name: "RoleDetailsPermissionsInner", Fields: []Field{
 			{Name: "Action", Description: "Fully-qualified name of a Role Action"},

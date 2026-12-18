@@ -30,4 +30,4 @@ Run `equinix init` to create or enter API credentials and save them to
 non-production API can be selected with `EQUINIX_API_ENDPOINT` (or
 `equinix init --api-endpoint`).
 
-The full CLI documentation can be found [in the docs directory](docs/equinix.md).
+The full CLI documentation can be found [in the docs directory](docs/index.md).

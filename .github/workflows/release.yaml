@@ -7,6 +7,7 @@ permissions:
   contents: write # needed to create the GitHub release and upload binary artifacts
   issues: write # needed for "included in release" comments from semantic-release bot
   pull-requests: write # needed for "included in release" comments from semantic-release bot
+  id-token: write # needed for generating a GitHub App token for GoReleaser to update Homebrew tap
 
 jobs:
   release:
@@ -51,6 +52,12 @@ jobs:
         go-version-file: './go.mod'
       id: go
 
+    - name: Generate Homebrew tap publishing token
+      uses: actions/create-github-app-token@v3
+      id: tap-token
+      with:
+        client-id: ${{ vars.TAP_APP_CLIENT_ID }}
+
     - name: Run GoReleaser
       uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
       with:
@@ -58,4 +65,4 @@ jobs:
         args: release --clean
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        TAP_GITHUB_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
+        TAP_GITHUB_TOKEN: ${{ steps.tap-token.outputs.token }}

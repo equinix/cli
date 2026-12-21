@@ -57,6 +57,8 @@ jobs:
       id: tap-token
       with:
         client-id: ${{ vars.TAP_APP_CLIENT_ID }}
+        owner: equinix # Same as default, here for clarity
+        repositories: homebrew-tap
 
     - name: Run GoReleaser
       uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
